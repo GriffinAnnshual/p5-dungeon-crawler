@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Academy.Api.Dungeon;
 using Academy.Rules;
 
 namespace Academy.Api;
@@ -21,13 +22,15 @@ public static class Routes
             : Error(context, 404, "NOT_FOUND", "Board not found");
 
     /// <summary>POST /api/sessions { "boardId": "reference" } -> 201 + Location + envelope.</summary>
-    public static async Task<IResult> Create(HttpContext context, IGameRules rules, ISessionStore store)
+    public static async Task<IResult> Create(HttpContext context, IGameRules rules, ISessionStore store, IDungeonStore dungeons)
     {
         // Supplied board validation.
         var body = await RequestParser.ReadObjectAsync(context);
         if (body is null) return Error(context, 400, "INVALID_REQUEST", "Body must be a JSON object.");
         if (!RequestParser.TryGetString(body.Value, "boardId", out var boardId))
             return Error(context, 400, "INVALID_REQUEST", "boardId must be a string.");
+        // P5: the Emberdeep board has its own handler; the reference board below is unchanged.
+        if (boardId == DungeonBoard.Id) return await DungeonRoutes.Create(context, body.Value, dungeons);
         if (boardId != ReferenceBoard.Id) return Error(context, 404, "NOT_FOUND", "Board not found");
 
         var session = new Session(Guid.NewGuid().ToString("N"), boardId,
@@ -38,8 +41,11 @@ public static class Routes
     }
 
     /// <summary>GET /api/sessions/{id} -> 200 envelope or 404 NOT_FOUND.</summary>
-    public static async Task<IResult> Get(string id, HttpContext context, ISessionStore store)
+    public static async Task<IResult> Get(string id, HttpContext context, ISessionStore store, IDungeonStore dungeons)
     {
+        // P5 dispatch: an Emberdeep session is read only by the dungeon store and the dungeon rules.
+        if (await dungeons.LoadAsync(id) is { } dungeon) return DungeonRoutes.Get(dungeon);
+
         var session = await store.LoadAsync(id);
         return session is null
             ? Error(context, 404, "NOT_FOUND", "Session not found")
@@ -48,8 +54,10 @@ public static class Routes
 
     /// <summary>POST /api/sessions/{id}/actions { "type": "move", "direction": "east" }.</summary>
     public static async Task<IResult> Act(
-        string id, HttpContext context, IGameRules rules, ISessionStore store, TrainingFailures failures)
+        string id, HttpContext context, IGameRules rules, ISessionStore store, TrainingFailures failures, IDungeonStore dungeons)
     {
+        if (await dungeons.LoadAsync(id) is { } dungeon) return await DungeonRoutes.Act(context, dungeon, dungeons, failures);
+
         // Supplied input-shape validation: string type "move" and a known direction.
         var body = await RequestParser.ReadObjectAsync(context);
         if (body is null

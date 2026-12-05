@@ -1,3 +1,4 @@
+using Academy.Api.Dungeon;
 using Microsoft.EntityFrameworkCore;
 
 namespace Academy.Api;
@@ -18,6 +19,9 @@ public static class Registrations
         services.AddSingleton<IGameRules, GameRules>();
         services.AddSingleton<MemoryStore>();
         services.AddSingleton<ISessionStore>(sp => sp.GetRequiredService<MemoryStore>());
+        // P5: Emberdeep sessions use the same STORE choice (memory/traced: in memory; sqlite: Sessions table).
+        services.AddSingleton<MemoryDungeonStore>();
+        services.AddSingleton<IDungeonStore>(sp => sp.GetRequiredService<MemoryDungeonStore>());
 
         // Supplied configuration branch: STORE replaces the interface registration, never a route
         // or rule. The last ISessionStore registration wins.
@@ -37,6 +41,7 @@ public static class Registrations
                 // GameDb and SqliteStore are scoped: one per request.
                 services.AddDbContext<GameDb>(options => options.UseSqlite($"Data Source={path}"));
                 services.AddScoped<ISessionStore, SqliteStore>();
+                services.AddScoped<IDungeonStore, SqliteDungeonStore>();
                 break;
             default:
                 throw new InvalidOperationException($"Unknown STORE '{store}'. Use memory, traced or sqlite.");

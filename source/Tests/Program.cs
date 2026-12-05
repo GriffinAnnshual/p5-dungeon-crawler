@@ -58,5 +58,136 @@ if (Environment.GetEnvironmentVariable("TRAINING_FAILURES") == "1")
     Check(JsonNode.DeepEquals(confirmed, await GetSessionAsync(client, id)), "GET after SAVE_FAILED keeps every confirmed field");
 }
 
+// >>> P5 owned: Emberdeep
+// The dungeon board through the same routes, error contract and storage. The golden route (recorded by
+// Rules.Tests/Dungeon/GoldenRouteTests) is replayed over HTTP and must win with its recorded score.
+var golden = JsonNode.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "fixtures", "emberdeep-golden.json")))!;
+var goldenSeed = golden["seed"]!.GetValue<int>();
+var goldenActions = golden["actions"]!.AsArray().Select(a => a!.DeepClone()).ToList();
+
+Task<HttpResponseMessage> ActAsync(string sessionId, string json) =>
+    client.PostAsync($"/api/sessions/{sessionId}/actions", new StringContent(json, Encoding.UTF8, "application/json"));
+Task<HttpResponseMessage> CreateDungeonAsync(string json) =>
+    client.PostAsync("/api/sessions", new StringContent(json, Encoding.UTF8, "application/json"));
+
+var dungeonCreated = await CreateDungeonAsync($$"""{ "boardId": "emberdeep", "seed": {{goldenSeed}} }""");
+Check((int)dungeonCreated.StatusCode == 201, "emberdeep: create returns 201");
+var dungeon = await ReadJsonAsync(dungeonCreated);
+var did = dungeon["sessionId"]!.GetValue<string>();
+Check(dungeonCreated.Headers.Location?.ToString() == $"/api/sessions/{did}", "emberdeep: Location names the session");
+Check(dungeon["boardId"]!.GetValue<string>() == "emberdeep" && dungeon["id"]!.GetValue<string>() == did, "emberdeep: envelope has boardId and id");
+var view = dungeon["view"]!;
+Check(view["floor"]!.GetValue<int>() == 1 && view["status"]!.GetValue<string>() == "playing"
+      && view["player"]!["hp"]!.GetValue<int>() == 20, "emberdeep: starts on floor 1, playing, 20 HP");
+Check(dungeon["state"] is null && view["monsters"] is JsonArray, "emberdeep: only the view is returned, never the full state");
+Check(JsonNode.DeepEquals(dungeon, await GetSessionAsync(client, did)), "emberdeep: GET equals the created envelope");
+
+var lastConfirmed = dungeon;
+async Task<JsonNode> AcceptAsync(JsonNode action, string what)
+{
+    var response = await ActAsync(did, action.ToJsonString());
+    if ((int)response.StatusCode != 200)
+        Check(false, $"{what}: {action.ToJsonString()} returned {(int)response.StatusCode} {await response.Content.ReadAsStringAsync()}");
+    return await ReadJsonAsync(response);
+}
+async Task RejectedAsync(string json, int status, string code, string what)
+{
+    var response = await ActAsync(did, json);
+    Check((int)response.StatusCode == status, $"{what} returns {status}");
+    var body = await ReadJsonAsync(response);
+    CheckError(body, code, what);
+    Check(JsonNode.DeepEquals(lastConfirmed, await GetSessionAsync(client, did)), $"GET after {what} is unchanged");
+}
+
+lastConfirmed = await AcceptAsync(goldenActions[0], "emberdeep: first golden action");
+Check(JsonNode.DeepEquals(lastConfirmed, await GetSessionAsync(client, did)), "emberdeep: GET equals the first accepted action");
+
+await RejectedAsync("{", 400, "INVALID_REQUEST", "emberdeep: malformed JSON");
+await RejectedAsync("""{ "type": "jump" }""", 400, "INVALID_REQUEST", "emberdeep: unknown type 'jump'");
+await RejectedAsync("""{ "type": "move", "direction": "up" }""", 400, "INVALID_REQUEST", "emberdeep: unknown direction 'up'");
+await RejectedAsync("""{ "type": "use", "item": "sword" }""", 400, "INVALID_REQUEST", "emberdeep: unknown item 'sword'");
+await RejectedAsync("""{ "type": "descend" }""", 409, "ILLEGAL_ACTION", "emberdeep: descend off the stairs");
+
+// Replay the rest of the route; the first time a wall is next to the player, walk into it once.
+var offsets = new Dictionary<string, (int Dx, int Dy)> { ["north"] = (0, -1), ["east"] = (1, 0), ["south"] = (0, 1), ["west"] = (-1, 0) };
+var wallChecked = false;
+foreach (var action in goldenActions.Skip(1))
+{
+    if (!wallChecked)
+    {
+        var v = lastConfirmed["view"]!;
+        var (px, py) = (v["player"]!["pos"]!["x"]!.GetValue<int>(), v["player"]!["pos"]!["y"]!.GetValue<int>());
+        var rows = v["rows"]!.AsArray().Select(r => r!.GetValue<string>()).ToList();
+        foreach (var (dir, (dx, dy)) in offsets)
+        {
+            if (rows[py + dy][px + dx] != '#') continue;
+            var response = await ActAsync(did, $$"""{ "type": "move", "direction": "{{dir}}" }""");
+            Check((int)response.StatusCode == 409, $"emberdeep: move {dir} into a wall returns 409");
+            var body = await ReadJsonAsync(response);
+            CheckError(body, "ILLEGAL_ACTION", "emberdeep: wall");
+            Check(body["message"]!.GetValue<string>().Contains("WALL"), "emberdeep: wall message names WALL");
+            Check(JsonNode.DeepEquals(lastConfirmed, await GetSessionAsync(client, did)), "emberdeep: GET after the wall is unchanged");
+            wallChecked = true;
+            break;
+        }
+    }
+    lastConfirmed = await AcceptAsync(action, "emberdeep: golden route");
+}
+Check(wallChecked, "emberdeep: the wall rejection was exercised");
+var finalView = lastConfirmed["view"]!;
+Check(finalView["status"]!.GetValue<string>() == "won", "emberdeep: the golden route ends won");
+Check(finalView["score"]!.GetValue<int>() == golden["finalScore"]!.GetValue<int>(), $"emberdeep: final score {golden["finalScore"]}");
+Check(finalView["floor"]!.GetValue<int>() == 3 && finalView["bossDefeated"]!.GetValue<bool>(), "emberdeep: won on floor 3 with the boss defeated");
+Check(JsonNode.DeepEquals(lastConfirmed, await GetSessionAsync(client, did)), "emberdeep: GET agrees with the win");
+await RejectedAsync("""{ "type": "wait" }""", 409, "GAME_COMPLETE", "emberdeep: wait after the win");
+await RejectedAsync("""{ "type": "move", "direction": "east" }""", 409, "GAME_COMPLETE", "emberdeep: move after the win");
+
+// Seeds: optional, but when given it must be a JSON integer in int range. Negative seeds are fine.
+foreach (var bad in new[] { "\"abc\"", "1.5", "9999999999", "null", "true" })
+{
+    var response = await CreateDungeonAsync($$"""{ "boardId": "emberdeep", "seed": {{bad}} }""");
+    Check((int)response.StatusCode == 400, $"emberdeep: seed {bad} returns 400");
+    CheckError(await ReadJsonAsync(response), "INVALID_REQUEST", $"emberdeep: seed {bad}");
+}
+var minusA = await ReadJsonAsync(await CreateDungeonAsync("""{ "boardId": "emberdeep", "seed": -5 }"""));
+var minusB = await ReadJsonAsync(await CreateDungeonAsync("""{ "boardId": "emberdeep", "seed": -5 }"""));
+Check(JsonNode.DeepEquals(minusA["view"], minusB["view"]) && minusA["sessionId"]!.GetValue<string>() != minusB["sessionId"]!.GetValue<string>(),
+    "emberdeep: seed -5 twice gives two sessions with equal start views");
+var randomRun = await CreateDungeonAsync("""{ "boardId": "emberdeep" }""");
+Check((int)randomRun.StatusCode == 201, "emberdeep: create without a seed returns 201");
+
+// Review focus 1: both boards in one database, each read with its own rules.
+var refRun = await ReadJsonAsync(await client.PostAsJsonAsync("/api/sessions", new { boardId = "reference" }));
+var refId = refRun["sessionId"]!.GetValue<string>();
+var dunId = minusA["sessionId"]!.GetValue<string>();
+var refGet = await GetSessionAsync(client, refId);
+var dunGet = await GetSessionAsync(client, dunId);
+Check(refGet["state"]?["movesRemaining"] is not null && refGet["view"] is null, "coexist: reference GET has the treasure-hunt state");
+Check(dunGet["view"]?["floor"] is not null && dunGet["state"] is null, "coexist: emberdeep GET has the dungeon view");
+var refEast = await ReadJsonAsync(await MoveAsync(client, refId, "east"));
+Check(refEast["state"]!["movesRemaining"]!.GetValue<int>() == 5, "coexist: East on the reference session still leaves five moves");
+var dunWait = await ActAsync(dunId, """{ "type": "wait" }""");
+Check((int)dunWait.StatusCode == 200 && (await ReadJsonAsync(dunWait))["view"]!["turn"]!.GetValue<int>() == 1, "coexist: wait on the emberdeep session is turn 1");
+var refAsDungeon = await ActAsync(refId, """{ "type": "wait" }""");
+Check((int)refAsDungeon.StatusCode == 400, "coexist: a dungeon action on the reference session is 400, not applied");
+var missing = await client.GetAsync("/api/sessions/no-such-session");
+Check((int)missing.StatusCode == 404, "emberdeep: unknown session returns 404");
+
+if (Environment.GetEnvironmentVariable("TRAINING_FAILURES") == "1")
+{
+    lastConfirmed = await GetSessionAsync(client, dunId);
+    var request = new HttpRequestMessage(HttpMethod.Post, $"/api/sessions/{dunId}/actions")
+    {
+        Content = new StringContent("""{ "type": "wait" }""", Encoding.UTF8, "application/json"),
+    };
+    request.Headers.Add("X-Training-Failure", "after-write");
+    var failed = await client.SendAsync(request);
+    Check((int)failed.StatusCode == 500, "emberdeep: after-write failure returns 500");
+    CheckError(await ReadJsonAsync(failed), "SAVE_FAILED", "emberdeep: after-write failure");
+    Check(JsonNode.DeepEquals(lastConfirmed, await GetSessionAsync(client, dunId)), "emberdeep: GET after SAVE_FAILED keeps every confirmed field");
+}
+Console.WriteLine($"PASS Emberdeep HTTP checks (session {did}, golden seed {goldenSeed})");
+// <<< P5 owned: Emberdeep
+
 Console.WriteLine($"PASS HTTP integration tests (session {id})");
 return 0;
