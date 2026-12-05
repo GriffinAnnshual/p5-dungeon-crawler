@@ -23,6 +23,7 @@ try {
   await p.idle();
   check((await p.page.locator('#hint-text').innerText()).length > 0, 'Space on the focused Hint button shows a hint');
   check((await p.stored(id)).body.view.turn === 0, 'Space on the focused Hint button did not take a turn (stored turn 0)');
+  await p.screenshot('06-hint-panel.png');
 
   // Enter on a focused move button makes that move; it must not be taken as "take the stairs".
   const first = golden.actions[0];
