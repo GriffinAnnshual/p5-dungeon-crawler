@@ -45,11 +45,11 @@ node browser-tests/completed-run.mjs http://127.0.0.1:5055
 | Milestone | Planned end | Actual | Output path | Renegotiated? |
 |---|---|---|---|---|
 | Scope from rehearsal | Thu 30 | 5 Dec: baseline passed (above) | `evidence/project-plan.md` | No |
-| Complete one user flow | Thu 120 | | | |
-| Integrate and review | Thu 180 | | | |
-| Close remaining agreed gaps | Fri 90 | | | |
-| Diagnose and rehearse recovery | Fri 150 | | | |
-| Release through prepared workflow | Fri 210 | | | |
-| Handover and peer replay | Fri 270 | | | |
-| Demonstrate individually | Fri 330 | | | |
-| Repair blockers and reflect | Fri 360 | | | |
+| Complete one user flow | Thu 120 | 5 Dec: rules, API and `/play/` page; the golden route wins with score 285 (`fcb8fa3`..`5c0e3bc`) | `source/Rules/Dungeon/`, `source/Api/Dungeon/`, `source/Api/wwwroot/play/` | Yes: balance tuned (the spec's numbers gave 3/100 wins; now 52/100), spec updated |
+| Integrate and review | Thu 180 | 5 Dec: whole-branch review; 3 findings fixed with tests that failed first; full clean run (`2277a56`..`6de304e`) | `evidence/review-record.md`, `evidence/full-run/` | No |
+| Close remaining agreed gaps | Fri 90 | 5 Dec: G1 completed run, G2 reload and continue, G3 dungeon hints; BEFORE fails, AFTER passes (`b2f2082`, `6175f18`) | `browser-tests/`, `evidence/g1-*.log`, `evidence/g2-*.log` | No |
+| Diagnose and rehearse recovery | Fri 150 | 5 Dec: restart with the retained database, SAVE_FAILED traced by request ID to `api.log` and Grafana (`872d49e`) | `evidence/restart/`, `evidence/telemetry/` | No |
+| Release through prepared workflow | Fri 210 | 5 Dec: candidate released, restored to known-good, re-selected; the first candidate's check caught a hint-image bug (`a89c933`, `3b8047d`) | `evidence/release/` | Yes: LOCAL RECONCILE (no classroom cluster) |
+| Handover and peer replay | Fri 270 | 5 Dec: handover, evidence index and README written. Peer replay: pending | `evidence/handover.md`, `README.md` | Peer replay pending |
+| Demonstrate individually | Fri 330 | Pending | `evidence/handover.md` (demo script) | |
+| Repair blockers and reflect | Fri 360 | Pending | `evidence/evidence-index.md` (revisit plan) | |

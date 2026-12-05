@@ -5,7 +5,7 @@ with a 1-160 character explanation. Whether it is **helpful** is a separate huma
 
 Recorded on 5 Dec 2026 against `runs/review-serve` (`run.py serve --hint-mode success`), after the review fix
 that makes hints explore and collect before the stairs. Golden seed 2, session `6cd731fbb72c4a38a12dd0a581fd3ef1` replayed
-along the golden route. Raw data: [`hint-cases.json`](hint-cases.json). In each case the GET
+along the golden route. Raw data: [`hint-cases.json`](hint-cases.json), collected with [`helpers/collect_hint_cases.py`](helpers/collect_hint_cases.py). In each case the GET
 after the hint equalled the GET before it (the hint changed nothing).
 
 | # | Situation (from the stored run) | Hint shown | Source, request ID | Legal (automatic) | Helpful? (my judgement) | Why |

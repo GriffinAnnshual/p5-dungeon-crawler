@@ -1,22 +1,194 @@
-# Handover: academy game (Week 5 release)
+# Handover: Emberdeep on the academy game service (P5)
 
-1. **Purpose and controls**
-2. **Architecture**
+Emberdeep is a three-floor dungeon crawler. It is added as a second board (`emberdeep`) on the Week 5 integrated
+release, beside the unchanged 3×3 treasure hunt (`reference`). Branch `p5/emberdeep`. Final release:
+`localhost/academy-w5-api:known-good-3fc56e345d42` at configuration `c1f6989` (see section 6).
 
-   ```
-   browser (wwwroot) --HTTP--> ASP.NET Core API --> C# rules
-                                   |        \--> SQLite (GAME_DB, retained /data)
-                                   \--> hint server (simulated model; stored state only)
-   ```
+Setup used by every command below (PowerShell, from the repository root):
 
-3. **API examples** (start, action, get, hint) with representative responses
-4. **Startup and tests** (exact commands and exits)
-5. **Simulated hint modes** (success, validation, timeout) and limitations
-6. **Identities**: source commit, image tag and ID, configuration commit, runtime image ID
-7. **Retained directory and reset semantics** (New game creates a new session; never delete storage to reset)
-8. **Migration assumptions** (explicit `--migrate`, InitialSessions; image restore does not roll back data)
-9. **Restore commands** (select the known-good image, sync, check)
-10. **Request-ID diagnosis** (browser error → `api.log` → Grafana)
-11. **Limitations and follow-up owners**
+```powershell
+$env:W5_PACKAGE = "<path to the Week 5 package>\integrated-release"   # contains run.py and release.py
+$py = "<path to python.exe 3.12+>"                                        # "python" may be the Store stub
+$env:W5_BROWSER_DIR = "$env:W5_PACKAGE\browser"                          # after npm ci in that folder
+```
 
-Exclude credentials, kubeconfig and private environment records.
+## 1. Purpose and controls
+
+- **Purpose.** A really playable game on the course's service: seeded floors, fog of war, monsters that act
+  after every turn, potions, levels, a boss (the Ember Warden) and an exit that opens only after the boss is down.
+- **The server decides everything.** The browser sends one action and draws only what the API confirms. The
+  rules are pure C# (`source/Rules/Dungeon/`), so the same seed and actions always give the same run.
+- **The browser sees only what the player can see.** Responses carry a view (seen tiles, visible monsters, seen
+  items), never the full state. Unseen tiles are sent as spaces.
+- **Refused actions change nothing.** Every rejection returns the error contract (`code`, `message`,
+  `requestId`), and a following GET equals the last accepted state.
+- **Hints are advice only.** They are computed from the stored run, gated against the rules' permitted actions,
+  and never applied.
+- **Storage is never deleted to reset.** "New run" creates a new session; old sessions stay stored.
+
+## 2. Architecture
+
+```
+browser /play/ (wwwroot/play: index.html, game.js, render.js, api.js, play.css)
+   |  POST /api/sessions {"boardId":"emberdeep","seed":2}      GET /api/sessions/{id}
+   |  POST /api/sessions/{id}/actions {"type":"move","direction":"east"}     POST /api/sessions/{id}/hint
+   v
+ASP.NET Core API (Routes.cs: dungeon store checked first, then the supplied treasure-hunt path)
+   |-- Academy.Rules.Dungeon: DungeonRules.Apply / PermittedActions / View   (pure C#, seeded xorshift32)
+   |-- SqliteDungeonStore -> existing Sessions table (BoardId = "emberdeep"), GAME_DB, retained /data
+   \-- HintClient.AskDungeonAsync -> hint server POST /api/hint/dungeon (view + permitted only)
+                                        \-- dungeon-advisor.mjs: simulated model + gate + fallback
+```
+
+No new table and no new migration: Emberdeep rows use the existing `Sessions` table and are told apart by
+`BoardId`.
+
+## 3. API examples
+
+Create a run (the seed is optional, any 32-bit integer):
+
+```
+POST /api/sessions   {"boardId":"emberdeep","seed":2}
+-> 201, Location: /api/sessions/{id}
+   {"sessionId":"…","boardId":"emberdeep","id":"…","view":{…},"permitted":[…]}
+```
+
+A stored run (real GET from the restart evidence, shortened; `rows` and `visible` cut):
+
+```json
+{"sessionId":"c0dbe54315974e84b5f7115ea535d944","boardId":"emberdeep","id":"c0dbe54315974e84b5f7115ea535d944",
+ "view":{"floor":2,"width":21,"height":15,
+   "player":{"pos":{"x":5,"y":10},"hp":16,"maxHp":25,"attack":4,"defence":1,"level":2,"xp":14,"potions":0,"hasBlade":false},
+   "monsters":[{"id":"m2-5","kind":"goblin","pos":{"x":5,"y":11},"hp":7,"maxHp":7,"attack":3,"defence":1,"xp":5}, "…"],
+   "items":[{"id":"i2-1","kind":"gold","pos":{"x":4,"y":12},"amount":6}, "…"],
+   "gold":25,"kills":4,"score":65,"turn":85,"bossDefeated":false,"status":"playing",
+   "log":["…","You descend to floor 2."]},
+ "permitted":[{"type":"move","direction":"north","item":null}, "…", {"type":"wait","direction":null,"item":null}]}
+```
+
+Actions: `{"type":"move","direction":"north|east|south|west"}` (walking into a monster attacks it),
+`{"type":"wait"}`, `{"type":"use","item":"potion"}`, `{"type":"descend"}`.
+
+| Request | Response |
+|---|---|
+| Legal action | 200, the new envelope |
+| Malformed JSON, unknown type, direction or item | 400 `INVALID_REQUEST` |
+| Wall, edge, no potion, full health, not on the stairs | 409 `ILLEGAL_ACTION`, message `Action rejected (WALL); confirmed state is unchanged.` (the code in brackets names the rule) |
+| Any action after the run is won or lost | 409 `GAME_COMPLETE` |
+| Save failure (`X-Training-Failure: after-write`, only with `TRAINING_FAILURES=1`) | 500 `SAVE_FAILED`, e.g. `{"code":"SAVE_FAILED","message":"The session could not be saved; confirmed state is unchanged.","requestId":"req-e56439f28dfe"}` |
+| Unknown session | 404 |
+
+Hint (real, from `hint-cases.json`): `POST /api/sessions/{id}/hint {}` returns
+`{"hint":{"action":{"type":"move","direction":"west"},"explanation":"Simulated model: attack the rat to the west (4 HP left)."},"source":"model","requestId":"req-af58431e86bd"}`.
+A finished run gets `"hint": null`; if the hint server is down the API answers 503 `HINT_UNAVAILABLE` and the
+game stays playable.
+
+## 4. Startup and tests
+
+| Purpose | Command | Expected |
+|---|---|---|
+| Play locally | `& $py -B "$env:W5_PACKAGE\run.py" serve --source source --workspace runs\retained --hint-mode success`, then open `http://127.0.0.1:5055/play/` | `Serving.`; exit 0 on Ctrl+C |
+| HTTP checks | `& $py -B "$env:W5_PACKAGE\run.py" test --source source --workspace runs\<new>` | `PASS run.py test`, exit 0 |
+| Rehearsal (3 modes) | `… run.py rehearse --source source --workspace runs\<new> --hint-mode success` (and `validation`, `timeout`) | `PASS rehearsal`, exit 0 |
+| Rules | `dotnet test source\Rules.Tests` | 3464 passed |
+| Hint advisor | `node --test source\hint-server\` | 16 passed |
+| Browser | `node browser-tests\completed-run.mjs http://127.0.0.1:5055` (also `reload-continue.mjs`, `keyboard-access.mjs`) | `PASS …`, exit 0 |
+
+`test` and `rehearse` need a **new** workspace folder each time. `serve` may reuse one. Last full run:
+[`full-run/exit-codes.txt`](full-run/exit-codes.txt) (all 0).
+
+## 5. Simulated hint modes
+
+| Mode | What the simulated model does | What the player gets |
+|---|---|---|
+| `success` | Drinks at half health or below, attacks an adjacent monster, then heads for the exit (boss down), the nearest monster, the nearest item, unexplored areas, and only then the stairs | `source: model` |
+| `validation` | Answers "move up", which is never permitted | The gate rejects it; `source: fallback`, the first safe permitted action |
+| `timeout` | Answers after 4× the deadline | The deadline wins; `source: fallback` |
+
+Fallback order: potion at 30% health or below, else the first move (N, E, S, W), else descend, else wait.
+Limits: no live provider and no keys. A hint is legal by construction, but helpfulness is a human judgement
+([`hint-judgements.md`](hint-judgements.md)). The released deployment runs hints in `timeout` mode, so it always shows
+the fallback.
+
+## 6. Identities
+
+| What | Value |
+|---|---|
+| Branch / last code commit | `p5/emberdeep` / `a89c933` |
+| Release source commit | `3fc56e345d424d39cbaba48fd4fe84e89e3aea08` (in `runs/release/source`) |
+| Image tag and ID | `localhost/academy-w5-api:known-good-3fc56e345d42`, `834b9f342d4876a71307edb624b67c3981ae9af955984de7b8043c7dfe7950b0` |
+| Configuration commit | `c1f698948bb3ba44004d17e616dce4db7446cc90` |
+| Runtime image ID (after the last sync) | `834b9f342d48…`, the same as the image |
+| Known-good (restore target) | `localhost/academy-w5-api:known-good-3d9f3c06caa2`, `4beeadf5402f…` |
+
+Every passing image is tagged `known-good-<commit>` by `release.py`; the tag alone does not mean "restore
+target". Full record: [`release/release-record.md`](release/release-record.md).
+
+## 7. Retained directory and reset
+
+- Local: `runs\retained\data\game.db`. Released: Podman volume `academy-w5-rel-8c3ce166-data`, mounted at `/data`.
+- Restarting `serve` on the same workspace, or re-syncing, keeps every session: the run continues with the same
+  ID and every field ([`restart/`](restart/)).
+- To start again, press **New run** (or `POST /api/sessions`). This creates a new session and the old run stays
+  stored. **Never delete the database or the volume to reset.**
+- The browser remembers the current run in `localStorage` (`emberdeep.sessionId`). `/play/?seed=N` starts a
+  seeded run, then drops `?seed` from the address so a reload continues it.
+
+## 8. Migration assumptions
+
+- Migrations are applied explicitly (`Api.dll --migrate`, the release's init container). Only
+  `20261010222958_InitialSessions` exists; P5 added none. A second run prints `No pending migrations`.
+- Restoring an older image does **not** roll back data. Both images read the same table, which is why the restore
+  in section 9 worked with the database kept. An older image has no Emberdeep page: `/play/` returns 404, and
+  Emberdeep rows stay stored until the candidate is selected again.
+- The first `select` pins the migration image (`…known-good-cfe4ccd7dfd7`). Later selections change only the app
+  image.
+
+## 9. Restore commands
+
+```powershell
+& $py -B "$env:W5_PACKAGE\release.py" select --workspace runs\release --image localhost/academy-w5-api:known-good-3d9f3c06caa2
+& $py -B "$env:W5_PACKAGE\release.py" sync   --workspace runs\release      # runs check; expect PASS functional check
+# back to the release:
+& $py -B "$env:W5_PACKAGE\release.py" select --workspace runs\release --image localhost/academy-w5-api:known-good-3fc56e345d42
+& $py -B "$env:W5_PACKAGE\release.py" sync   --workspace runs\release
+```
+
+`release.py stop --workspace runs\release` stops the local pod and keeps the volume.
+
+## 10. Request-ID diagnosis
+
+1. The page shows a refused action as `CODE: message (request req-…)`.
+2. Find that ID in the API log: `Select-String req-e56439f28dfe runs\retained\api.log`. You see the warning
+   (`Save failed for req-…`) and the action line (`… completed 500 rejected <traceId>`).
+3. Grafana (`run.py telemetry`): open the dashboard "Hint request evidence" and type the request ID. The
+   data-source check filters by that ID ([`telemetry/`](telemetry/)).
+4. Then GET the session. After any refused action it equals the last accepted state.
+
+## 11. Limitations and follow-up owners
+
+| Limitation | Owner |
+|---|---|
+| No classroom cluster: release ran as LOCAL RECONCILE in Podman, not through Argo CD | Facilitator to provide `W5_GITOPS_REMOTE`, `W5_ARGOCD_APP`, `W5_SERVICE_URL`; learner-01 to re-run select/sync/check |
+| The classroom's prebuilt hint image lacks `dungeon-advisor.mjs`; rebuild it from `hint-server/Containerfile` | Facilitator |
+| Simulated hint model only; helpfulness judged by a person | learner-01 (judgements pending) |
+| Peer replay of this handover not yet done | learner-01 with a teammate |
+| P4 not completed | learner-01 with the instructor |
+| Minor issues deferred from review (wall bump shown as an error box, the log re-read by screen readers, no confirm on New run, no `actionType` span tag, sight not always symmetric) | learner-01; see [`review-record.md`](review-record.md) |
+
+## Demo script (about 10 minutes)
+
+1. **Play.** `http://127.0.0.1:5055/play/?seed=2`: fog of war, a fight in the log, a potion, the stairs. Mention
+   the golden route test (`completed-run.mjs`) that wins with score 285.
+2. **Own diff and its BEFORE failure.** `git diff main --stat`; show `g1-before.log` (`/play/` 404 on `b2f2082`) and
+   `g1-after.log` (PASS).
+3. **Refused request, unchanged storage.** Walk into a wall: the error box shows `ILLEGAL_ACTION` and the request ID.
+   In a terminal, `Invoke-RestMethod http://127.0.0.1:5055/api/sessions/<id>`: the turn has not moved.
+4. **Hints use the stored state.** Press **H**: the suggested button lights up and nothing moves. Point at the HTTP
+   check that sends a fake `view` in the body and still gets a hint for the stored run.
+5. **Image vs database recovery.** Walk through [`release/release-record.md`](release/release-record.md): the first
+   candidate failed its check (hint image), was fixed and re-released, was restored to known-good with the
+   database kept, then re-selected. Optional live step: GET an Emberdeep run on `http://127.0.0.1:52252` that was
+   created before the restore. It is still stored.
+6. **Own review decision.** [`review-record.md`](review-record.md): three findings fixed with tests that failed first;
+   the Task 5 decision about drinking at full health was reversed.
