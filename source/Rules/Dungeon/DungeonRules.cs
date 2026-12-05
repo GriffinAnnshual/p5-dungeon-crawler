@@ -25,9 +25,8 @@ public static class DungeonRules
         var floor = Generator.Generate(seed, 1);
         var player = new Player(floor.Start, Catalog.PlayerHp, Catalog.PlayerHp, Catalog.PlayerAttack, Catalog.PlayerDefence,
             Level: 1, Xp: 0, Potions: 0, HasBlade: false);
-        var seen = floor.Map.Rows.Select(r => new string('0', r.Length)).ToArray();
         return new DungeonState(seed, Rng.FromSeed(seed, 100), 0, floor.Map, player, floor.Monsters.ToArray(),
-            floor.Items.ToArray(), seen, 0, 0, 0, false, "playing", ["You enter Emberdeep."]);
+            floor.Items.ToArray(), Visibility.Visible(floor.Map, floor.Start), 0, 0, 0, false, "playing", ["You enter Emberdeep."]);
     }
 
     public static DungeonResult Apply(DungeonState state, DungeonAction? action)
@@ -68,6 +67,40 @@ public static class DungeonRules
             t.Say($"You fall on floor {t.Floor.Number}.");
         }
         return new DungeonResult(true, null, t.Build());
+    }
+
+    /// <summary>
+    /// Every action Apply would accept right now, in a fixed order: drink (only when hurt and holding a
+    /// potion), moves N/E/S/W (a move into a monster is an attack), descend (on the stairs), wait.
+    /// </summary>
+    public static IReadOnlyList<DungeonAction> PermittedActions(DungeonState s)
+    {
+        if (s.Status != "playing") return [];
+        var actions = new List<DungeonAction>();
+        if (s.Player.Potions > 0 && s.Player.Hp < s.Player.MaxHp) actions.Add(new DungeonAction("use", Item: "potion"));
+        foreach (var d in DirectionOrder)
+        {
+            var p = MonsterTurns.Offset(s.Player.Pos, d);
+            if (p.X >= 0 && p.Y >= 0 && p.X < s.Floor.Width && p.Y < s.Floor.Height && Tile(s.Floor, p) != '#')
+                actions.Add(new DungeonAction("move", d));
+        }
+        if (Tile(s.Floor, s.Player.Pos) == '>') actions.Add(new DungeonAction("descend"));
+        actions.Add(new DungeonAction("wait"));
+        return actions;
+    }
+
+    /// <summary>
+    /// What the browser may see: tiles never seen are ' ', monsters only when visible right now, items
+    /// only on seen tiles. The full map and hidden monsters never leave the server.
+    /// </summary>
+    public static DungeonView View(DungeonState s)
+    {
+        var visible = Visibility.Visible(s.Floor, s.Player.Pos);
+        var rows = s.Floor.Rows.Select((row, y) => new string(row.Select((c, x) => s.Seen[y][x] == '1' ? c : ' ').ToArray())).ToArray();
+        return new DungeonView(s.Floor.Number, s.Floor.Width, s.Floor.Height, rows, visible, s.Player,
+            s.Monsters.Where(m => visible[m.Pos.Y][m.Pos.X] == '1').ToArray(),
+            s.Items.Where(i => s.Seen[i.Pos.Y][i.Pos.X] == '1').ToArray(),
+            s.Gold, s.Kills, s.Score, s.Turn, s.BossDefeated, s.Status, s.Log);
     }
 
     internal static char Tile(FloorMap map, Pos p) => map.Rows[p.Y][p.X];
@@ -130,7 +163,7 @@ public static class DungeonRules
             Player = Player with { Pos = next.Start };
             Monsters = next.Monsters.ToList();
             Items = next.Items.ToList();
-            Seen = next.Map.Rows.Select(r => new string('0', r.Length)).ToArray();
+            Seen = next.Map.Rows.Select(r => new string('0', r.Length)).ToArray();  // merged with the view in Build
             Say($"You descend to floor {Floor.Number}.");
         }
 
@@ -213,7 +246,7 @@ public static class DungeonRules
             Turn = Turn,
             Rng = Rng,
             Floor = Floor,
-            Seen = Seen,
+            Seen = Visibility.MergeSeen(Seen, Visibility.Visible(Floor, Player.Pos)),
             BossDefeated = BossDefeated,
             Status = Status,
             Player = Player,

@@ -43,7 +43,7 @@ public sealed record DungeonAction(string? Type, string? Direction = null, strin
 public sealed record DungeonResult(bool Accepted, string? Reason, DungeonState State);
 
 /// <summary>
-/// What the browser may see: only tiles the player has seen ('?' elsewhere), and only monsters and
+/// What the browser may see: only tiles the player has seen (a space elsewhere), and only monsters and
 /// items on tiles visible right now. Visible has one row of '0'/'1' per map row.
 /// </summary>
 public sealed record DungeonView(
