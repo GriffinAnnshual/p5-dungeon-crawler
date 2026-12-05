@@ -142,6 +142,29 @@ Check(JsonNode.DeepEquals(lastConfirmed, await GetSessionAsync(client, did)), "e
 await RejectedAsync("""{ "type": "wait" }""", 409, "GAME_COMPLETE", "emberdeep: wait after the win");
 await RejectedAsync("""{ "type": "move", "direction": "east" }""", 409, "GAME_COMPLETE", "emberdeep: move after the win");
 
+// Drinking at full health is refused (FULL_HP) and keeps the potion. The golden route never holds a potion at
+// full health, so a short recorded route (Rules.Tests/Dungeon/FullHpRouteTests) is replayed in its own session.
+var fullHp = JsonNode.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "fixtures", "emberdeep-full-hp.json")))!;
+var fullHpRun = await ReadJsonAsync(await CreateDungeonAsync($$"""{ "boardId": "emberdeep", "seed": {{fullHp["seed"]!.GetValue<int>()}} }"""));
+var fullHpId = fullHpRun["sessionId"]!.GetValue<string>();
+var fullHpConfirmed = fullHpRun;
+foreach (var action in fullHp["actions"]!.AsArray())
+{
+    var step = await ActAsync(fullHpId, action!.ToJsonString());
+    Check((int)step.StatusCode == 200, $"emberdeep full-hp route: {action.ToJsonString()} returns 200");
+    fullHpConfirmed = await ReadJsonAsync(step);
+}
+var fullHpPlayer = fullHpConfirmed["view"]!["player"]!;
+Check(fullHpPlayer["potions"]!.GetValue<int>() > 0 && fullHpPlayer["hp"]!.GetValue<int>() == fullHpPlayer["maxHp"]!.GetValue<int>(),
+    "emberdeep full-hp route: ends at full health holding a potion");
+var refusedDrink = await ActAsync(fullHpId, """{ "type": "use", "item": "potion" }""");
+Check((int)refusedDrink.StatusCode == 409, "emberdeep: drinking at full health returns 409");
+var refusedBody = await ReadJsonAsync(refusedDrink);
+CheckError(refusedBody, "ILLEGAL_ACTION", "emberdeep: full health");
+Check(refusedBody["message"]!.GetValue<string>().Contains("FULL_HP"), "emberdeep: full-health message names FULL_HP");
+Check(JsonNode.DeepEquals(fullHpConfirmed, await GetSessionAsync(client, fullHpId)), "emberdeep: GET after the refused drink is unchanged (potion kept)");
+Check(!fullHpConfirmed["permitted"]!.AsArray().Any(p => p?["type"]?.GetValue<string>() == "use"), "emberdeep: drinking is not offered at full health");
+
 // Hints: advice for the STORED run only, never applied. The runner does not know the hint mode (rehearse
 // runs these checks under success, validation and timeout), so only mode-neutral facts are checked here;
 // hint-server/dungeon-advisor.test.mjs covers each mode.

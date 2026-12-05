@@ -38,6 +38,16 @@ public class ProgressionTests
     }
 
     [Fact]
+    public void Drinking_at_full_hp_is_rejected_FULL_HP_and_keeps_the_potion()
+    {
+        var s = Build(["#####", "#@..#", "#####"], player: p => p with { Potions = 2 });
+        var before = Snapshot(s);
+        var r = DungeonRules.Apply(s, Drink);
+        Assert.Equal((false, "FULL_HP"), (r.Accepted, r.Reason));
+        Assert.Equal(before, Snapshot(r.State));
+    }
+
+    [Fact]
     public void Level_up_at_10_and_25_xp()
     {
         var s = Act(WithMonsterHp(Build(["#####", "#@r.#", "#####"], player: p => p with { Xp = 8 }), 1), Move("east"));

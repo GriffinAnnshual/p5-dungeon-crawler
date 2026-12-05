@@ -107,6 +107,7 @@ wins about half of seeds 1-100. A test keeps it at 40 or more, so the game stays
 | Broken JSON, unknown type or direction, missing item | 400 | `INVALID_REQUEST` | unchanged |
 | Move into a wall or off the map | 409 | `ILLEGAL_ACTION` (reason `WALL` / `EDGE` in the message) | unchanged |
 | `use` with no potions, `descend` when not on the stairs | 409 | `ILLEGAL_ACTION` (reason `NO_ITEM` / `NOT_ON_STAIRS`) | unchanged |
+| `use` at full health (added after review: it would waste a potion and a turn) | 409 | `ILLEGAL_ACTION` (reason `FULL_HP`) | unchanged |
 | Any action after the run ended | 409 | `GAME_COMPLETE` | unchanged |
 | Unknown session | 404 | `NOT_FOUND` | — |
 | Injected save failure (`TRAINING_FAILURES=1`) | 500 | `SAVE_FAILED` | unchanged (transaction) |

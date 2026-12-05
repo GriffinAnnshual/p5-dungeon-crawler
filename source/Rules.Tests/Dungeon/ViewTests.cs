@@ -145,6 +145,17 @@ public class ViewTests
         foreach (var a in DungeonRules.PermittedActions(s)) Assert.True(DungeonRules.Apply(s, a).Accepted, $"{a} rejected");
     }
 
+    [Theory]
+    [MemberData(nameof(SeedsAndTurns))]
+    public void Every_accepted_action_is_permitted(int seed, int turns)
+    {
+        var s = Played(seed, turns);
+        s = s with { Player = s.Player with { Potions = 1 } };
+        DungeonAction[] all = [Move("north"), Move("east"), Move("south"), Move("west"), Wait, Drink, Descend];
+        var permitted = DungeonRules.PermittedActions(s);
+        foreach (var a in all.Where(a => DungeonRules.Apply(s, a).Accepted)) Assert.Contains(a, permitted);
+    }
+
     [Fact]
     public void Goblin_behind_a_wall_does_not_chase()
     {

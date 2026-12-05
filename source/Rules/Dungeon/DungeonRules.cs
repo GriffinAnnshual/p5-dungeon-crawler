@@ -49,6 +49,7 @@ public static class DungeonRules
                 break;
             case "use":
                 if (state.Player.Potions == 0) return Reject(state, "NO_ITEM");
+                if (state.Player.Hp >= state.Player.MaxHp) return Reject(state, "FULL_HP");
                 t.Drink();
                 break;
             case "descend":
