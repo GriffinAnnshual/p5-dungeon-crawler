@@ -1,0 +1,198 @@
+/* Emberdeep: a cooled-basalt cavern, lit only by the lantern you carry. */
+:root {
+  --basalt: #231c2f;
+  --basalt-raised: #2d2539;
+  --stone: #43385a;
+  --ash: #8d869a;
+  --parchment: #eadfca;
+  --ember: #f0a043;
+  --ember-hot: #ff6a3d;
+  --moss: #5d9e86;
+  --blood: #b9444b;
+  --void: #000;
+  --cell: clamp(15px, 3.1vw, 32px);
+  --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--basalt); color: var(--parchment); font: 15px/1.5 var(--sans); }
+a { color: var(--ember); }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+
+.game {
+  display: grid;
+  grid-template-columns: auto minmax(260px, 300px);
+  grid-template-areas: "title title" "stage panel";
+  gap: 1rem 1.75rem;
+  justify-content: center;
+  padding: 1.5rem 1rem 2rem;
+}
+
+/* Title: the one place the serif speaks loudly. */
+.title { grid-area: title; display: flex; align-items: baseline; gap: 1.25rem; }
+.title h1 {
+  margin: 0;
+  font: 600 2.6rem/1 var(--serif);
+  letter-spacing: .02em;
+  background: linear-gradient(180deg, #ffd9a0 0%, var(--ember) 55%, #a8461f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.depth { margin: 0; font: italic 1.1rem var(--serif); color: var(--ash); }
+.depth [data-field] { color: var(--parchment); font-style: normal; }
+
+/* The map: the memorable thing. Lit tiles glow, remembered tiles go cold, unexplored is true dark. */
+.stage { grid-area: stage; }
+.map-frame {
+  position: relative;
+  padding: 6px;
+  background: var(--void);
+  border: 1px solid #3a3048;
+  border-radius: 6px;
+  width: max-content;
+}
+.map {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 21), var(--cell));
+  grid-template-rows: repeat(var(--rows, 15), var(--cell));
+}
+.tile {
+  display: grid;
+  place-items: center;
+  font: 700 calc(var(--cell) * .66)/1 var(--serif);
+  background: #1c1724;
+  opacity: .55;
+  filter: saturate(.35);
+}
+.tile.visible { opacity: 1; filter: none; background: #2f2639; }
+.tile.unseen { background: var(--void); opacity: 1; filter: none; }
+.tile.wall { background: #2c2438; box-shadow: inset 0 -2px 0 #1a1522, inset 0 1px 0 #3d3350; }
+.tile.wall.visible { background: var(--stone); box-shadow: inset 0 -3px 0 #2a2236, inset 0 1px 0 #5b4e70; }
+.tile.floor:empty::after { content: ""; width: 2px; height: 2px; border-radius: 50%; background: #4a3f57; }
+.tile.stairs::after { content: ">"; color: var(--parchment); }
+.tile.exit::after { content: "∩"; color: var(--ember); text-shadow: 0 0 8px rgba(240, 160, 67, .8); }
+.tile.stairs:has(.glyph)::after, .tile.exit:has(.glyph)::after { content: none; }
+
+.glyph { display: block; line-height: 1; }
+.glyph.player { color: var(--ember); text-shadow: 0 0 10px rgba(240, 160, 67, .9); }
+.glyph.rat { color: #b8a08b; }
+.glyph.goblin { color: #a7c05e; }
+.glyph.warden { color: var(--ember-hot); font-size: 1.15em; text-shadow: 0 0 12px rgba(255, 106, 61, .9); }
+.glyph.gold { color: #e9c463; }
+.glyph.potion { color: var(--moss); }
+.glyph.blade { color: #d4dbeb; }
+
+.lantern {
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--px, 50%) var(--py, 50%),
+    rgba(255, 190, 110, .20) 0, rgba(240, 160, 67, .08) 14%, transparent 30%);
+  transition: background-position .12s;
+}
+
+.map-frame.hurt { animation: hurt .35s ease-out; }
+@keyframes hurt { from { box-shadow: 0 0 0 3px var(--blood), inset 0 0 40px rgba(185, 68, 75, .6); } to { box-shadow: none; } }
+
+.end-screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, .72);
+  border-radius: 6px;
+}
+.end-screen[hidden] { display: none; }
+.end-card { text-align: center; padding: 1.5rem 2rem; max-width: 26rem; }
+.end-card h2 { margin: 0 0 1rem; font: 600 2rem/1.15 var(--serif); color: var(--ember); }
+.end-stats { display: grid; grid-template-columns: auto auto; gap: .2rem 1.25rem; margin: 0 auto 1.25rem; width: max-content; text-align: left; }
+.end-stats dt { color: var(--ash); }
+.end-stats dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+.log {
+  list-style: none;
+  margin: .75rem 0 0;
+  padding: .6rem .9rem;
+  min-height: 9.5rem;
+  max-width: calc(var(--cell) * 21 + 14px);
+  border-left: 2px solid #3a3048;
+  font: 0.95rem/1.45 var(--serif);
+  color: var(--ash);
+}
+.log li:last-child { color: var(--parchment); }
+
+/* Side panel: quiet and orderly, so the map stays the focus. */
+.panel { grid-area: panel; display: flex; flex-direction: column; gap: 1.1rem; }
+.vital-row { display: flex; justify-content: space-between; color: var(--ash); }
+.vital-row > span:last-child { color: var(--parchment); font-variant-numeric: tabular-nums; }
+.bar { height: 10px; margin-top: .35rem; background: #17121e; border-radius: 5px; overflow: hidden; }
+.bar-fill { height: 100%; width: 100%; background: var(--blood); transition: width .25s; }
+.bar-fill[data-level="high"] { background: linear-gradient(90deg, #8d2f36, var(--blood)); }
+.bar-fill[data-level="mid"] { background: #c76b3b; }
+.bar-fill[data-level="low"] { background: #e0473a; }
+
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem 1rem; margin: 0; }
+.stats div { display: flex; justify-content: space-between; border-bottom: 1px solid #332a40; padding-bottom: .2rem; }
+.stats dt { color: var(--ash); }
+.stats dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+.potions { display: flex; align-items: center; gap: .6rem; color: var(--ash); }
+.flasks { display: inline-flex; gap: .3rem; }
+.flasks i { width: 12px; height: 16px; border: 1.5px solid var(--moss); border-radius: 3px 3px 6px 6px; }
+.flasks i.full { background: var(--moss); box-shadow: 0 0 6px rgba(93, 158, 134, .6); }
+.sr-count { font-size: .85rem; }
+
+button {
+  padding: .5rem .75rem;
+  color: var(--parchment);
+  background: var(--basalt-raised);
+  border: 1px solid #54476a;
+  border-radius: 5px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #3a3049; border-color: #6e5f86; }
+button:disabled { opacity: .35; cursor: default; }
+button.suggested { border-color: var(--ember); box-shadow: 0 0 0 2px rgba(240, 160, 67, .35), 0 0 14px rgba(240, 160, 67, .35); }
+button.primary { background: #6b3a1d; border-color: var(--ember); }
+button.primary:hover { background: #82461f; }
+
+.pad {
+  display: grid;
+  grid-template-columns: repeat(3, 3.2rem);
+  grid-template-areas: ". n ." "w c e" ". s .";
+  gap: .35rem;
+  justify-content: start;
+}
+.pad [data-action="north"] { grid-area: n; }
+.pad [data-action="west"] { grid-area: w; }
+.pad [data-action="wait"] { grid-area: c; font-size: .8rem; padding: .5rem .2rem; }
+.pad [data-action="east"] { grid-area: e; }
+.pad [data-action="south"] { grid-area: s; }
+.pad-extra { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+.hint-box { display: flex; flex-direction: column; gap: .5rem; }
+.hint-box button { align-self: flex-start; }
+.hint-text { margin: 0; min-height: 2.8em; font: italic .95rem/1.45 var(--serif); color: #d9cfb9; }
+.hint-text:empty { min-height: 0; }
+
+.busy { margin: 0; color: var(--ash); font-size: .9rem; }
+.error { margin: 0; padding: .5rem .7rem; color: #ffd6d6; background: #4a1f26; border-left: 3px solid var(--blood); border-radius: 3px; }
+
+.run { display: flex; flex-direction: column; gap: .4rem; margin-top: auto; padding-top: .8rem; border-top: 1px solid #332a40; }
+.run button { align-self: flex-start; }
+.run p { margin: 0; color: var(--ash); font-size: .82rem; }
+.run-id #session-id { color: var(--parchment); word-break: break-all; }
+
+@media (max-width: 960px) {
+  .game { grid-template-columns: 1fr; grid-template-areas: "title" "stage" "panel"; justify-items: center; }
+  .panel { width: min(100%, calc(var(--cell) * 21 + 14px)); }
+  .title { justify-self: stretch; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-frame.hurt { animation: none; }
+  .bar-fill, .lantern { transition: none; }
+}

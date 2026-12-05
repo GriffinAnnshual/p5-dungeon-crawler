@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emberdeep</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="play.css">
+</head>
+<body>
+  <main class="game">
+    <header class="title">
+      <h1>Emberdeep</h1>
+      <p class="depth">Floor <span data-field="floor">1</span> of 3</p>
+    </header>
+
+    <section class="stage" aria-label="Dungeon">
+      <div class="map-frame">
+        <div id="map" class="map" role="img" aria-label="Dungeon map"></div>
+        <div id="lantern" class="lantern" aria-hidden="true"></div>
+        <div id="end-screen" class="end-screen" hidden>
+          <div class="end-card" role="dialog" aria-labelledby="end-title">
+            <h2 id="end-title"></h2>
+            <dl id="end-stats" class="end-stats"></dl>
+            <button id="end-new-run" type="button" class="primary">Start a new run</button>
+          </div>
+        </div>
+      </div>
+      <ol id="log" class="log" aria-live="polite" aria-label="What happened"></ol>
+    </section>
+
+    <aside class="panel" aria-label="Your adventurer">
+      <div class="vital">
+        <div class="vital-row"><span>Health</span><span><span data-field="hp">20</span> / <span data-field="maxHp">20</span></span></div>
+        <div class="bar" aria-hidden="true"><div id="hp-bar" class="bar-fill"></div></div>
+      </div>
+
+      <dl class="stats">
+        <div><dt>Attack</dt><dd data-field="attack">3</dd></div>
+        <div><dt>Defence</dt><dd data-field="defence">1</dd></div>
+        <div><dt>Level</dt><dd data-field="level">1</dd></div>
+        <div><dt>Experience</dt><dd data-field="xp">0</dd></div>
+        <div><dt>Gold</dt><dd data-field="gold">0</dd></div>
+        <div><dt>Score</dt><dd data-field="score">0</dd></div>
+        <div><dt>Turn</dt><dd data-field="turn">0</dd></div>
+        <div><dt>Status</dt><dd data-field="status">playing</dd></div>
+      </dl>
+
+      <div class="potions">
+        <span>Potions</span>
+        <span class="flasks" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="sr-count"><span data-field="potions">0</span> of 3</span>
+      </div>
+
+      <div class="pad" aria-label="Actions">
+        <button data-action="north" type="button" aria-label="Move north" title="Move north (W or ↑)">↑</button>
+        <button data-action="west" type="button" aria-label="Move west" title="Move west (A or ←)">←</button>
+        <button data-action="wait" type="button" aria-label="Wait a turn" title="Wait (Space)">Wait</button>
+        <button data-action="east" type="button" aria-label="Move east" title="Move east (D or →)">→</button>
+        <button data-action="south" type="button" aria-label="Move south" title="Move south (S or ↓)">↓</button>
+      </div>
+      <div class="pad-extra">
+        <button data-action="use" type="button" title="Drink a potion (Q)">Drink potion</button>
+        <button data-action="descend" type="button" title="Take the stairs (Enter or >)">Take the stairs</button>
+      </div>
+
+      <div class="hint-box">
+        <button id="hint" type="button" title="Ask for a hint (H)">Ask for a hint</button>
+        <p id="hint-text" class="hint-text" aria-live="polite"></p>
+      </div>
+
+      <p id="busy" class="busy" hidden>The dungeon answers…</p>
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <footer class="run">
+        <button id="new-run" type="button">New run</button>
+        <p class="run-id">Run <span id="session-id"></span></p>
+        <p class="keys">Move with the arrow keys or WASD, and walk into a monster to attack it. Space waits a turn, Q drinks a potion, Enter takes the stairs and H asks for a hint.</p>
+        <p class="back"><a href="/">The treasure hunt (course reference game)</a></p>
+      </footer>
+    </aside>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
