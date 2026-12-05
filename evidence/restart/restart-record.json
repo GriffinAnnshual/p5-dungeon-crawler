@@ -1,0 +1,184 @@
+{
+  "sessionId": "c0dbe54315974e84b5f7115ea535d944",
+  "actionsPlayed": 85,
+  "saveFailedStatus": 500,
+  "saveFailedBody": {
+    "code": "SAVE_FAILED",
+    "message": "The session could not be saved; confirmed state is unchanged.",
+    "requestId": "req-e56439f28dfe"
+  },
+  "getAfterFailureEqualsLastAccepted": true,
+  "storedBeforeRestart": {
+    "sessionId": "c0dbe54315974e84b5f7115ea535d944",
+    "boardId": "emberdeep",
+    "view": {
+      "floor": 2,
+      "width": 21,
+      "height": 15,
+      "rows": [
+        "                     ",
+        "                     ",
+        "                     ",
+        "                     ",
+        "        .            ",
+        "        .            ",
+        "        .##          ",
+        "######  ..           ",
+        "#.....##.##          ",
+        "#.....#...##         ",
+        "#..>...........      ",
+        "#.....#...#          ",
+        "#.....#...#          ",
+        "#######...#          ",
+        "      #####          "
+      ],
+      "visible": [
+        "000000000000000000000",
+        "000000000000000000000",
+        "000000000000000000000",
+        "000000000000000000000",
+        "000000000000000000000",
+        "000000000000000000000",
+        "000000000000000000000",
+        "111111000000000000000",
+        "111111000000000000000",
+        "111111101110000000000",
+        "111111111111000000000",
+        "111111101110000000000",
+        "111111000010000000000",
+        "111111000000000000000",
+        "000000000000000000000"
+      ],
+      "player": {
+        "pos": {
+          "x": 5,
+          "y": 10
+        },
+        "hp": 16,
+        "maxHp": 25,
+        "attack": 4,
+        "defence": 1,
+        "level": 2,
+        "xp": 14,
+        "potions": 0,
+        "hasBlade": false
+      },
+      "monsters": [
+        {
+          "id": "m2-1",
+          "kind": "rat",
+          "pos": {
+            "x": 2,
+            "y": 10
+          },
+          "hp": 4,
+          "maxHp": 4,
+          "attack": 2,
+          "defence": 0,
+          "xp": 3
+        },
+        {
+          "id": "m2-2",
+          "kind": "rat",
+          "pos": {
+            "x": 1,
+            "y": 9
+          },
+          "hp": 4,
+          "maxHp": 4,
+          "attack": 2,
+          "defence": 0,
+          "xp": 3
+        },
+        {
+          "id": "m2-5",
+          "kind": "goblin",
+          "pos": {
+            "x": 5,
+            "y": 11
+          },
+          "hp": 7,
+          "maxHp": 7,
+          "attack": 3,
+          "defence": 1,
+          "xp": 5
+        }
+      ],
+      "items": [
+        {
+          "id": "i2-1",
+          "kind": "gold",
+          "pos": {
+            "x": 4,
+            "y": 12
+          },
+          "amount": 6
+        },
+        {
+          "id": "i2-4",
+          "kind": "potion",
+          "pos": {
+            "x": 2,
+            "y": 12
+          },
+          "amount": 0
+        },
+        {
+          "id": "i2-5",
+          "kind": "potion",
+          "pos": {
+            "x": 3,
+            "y": 9
+          },
+          "amount": 0
+        }
+      ],
+      "gold": 25,
+      "kills": 4,
+      "score": 65,
+      "turn": 85,
+      "bossDefeated": false,
+      "status": "playing",
+      "log": [
+        "You hit the rat for 3.",
+        "The rat dies.",
+        "You reach level 2!",
+        "You pick up 8 gold.",
+        "You pick up 5 gold.",
+        "You hit the rat for 4.",
+        "The rat dies.",
+        "You descend to floor 2."
+      ]
+    },
+    "permitted": [
+      {
+        "type": "move",
+        "direction": "north",
+        "item": null
+      },
+      {
+        "type": "move",
+        "direction": "east",
+        "item": null
+      },
+      {
+        "type": "move",
+        "direction": "south",
+        "item": null
+      },
+      {
+        "type": "move",
+        "direction": "west",
+        "item": null
+      },
+      {
+        "type": "wait",
+        "direction": null,
+        "item": null
+      }
+    ],
+    "id": "c0dbe54315974e84b5f7115ea535d944"
+  },
+  "getAfterRestartStatus": 200,
+  "getAfterRestartEqualsBefore": true
+}

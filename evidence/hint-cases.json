@@ -1,0 +1,84 @@
+{
+  "sessionId": "41dafaacb0c247ee9912252a3ed1e80c",
+  "cases": {
+    "start": {
+      "turn": 0,
+      "floor": 1,
+      "hp": "20/20",
+      "potions": 0,
+      "adjacent": [],
+      "seen_stairs": true,
+      "permitted": [
+        "move north",
+        "move east",
+        "move south",
+        "move west",
+        "wait"
+      ],
+      "hint": {
+        "action": {
+          "type": "move",
+          "direction": "south"
+        },
+        "explanation": "Simulated model: head south towards the stairs."
+      },
+      "source": "model",
+      "requestId": "req-63021f9ed651",
+      "unchanged": true
+    },
+    "monster": {
+      "turn": 16,
+      "floor": 1,
+      "hp": "19/20",
+      "potions": 0,
+      "adjacent": [
+        "rat (4 HP)"
+      ],
+      "seen_stairs": true,
+      "permitted": [
+        "move north",
+        "move east",
+        "move south",
+        "move west",
+        "descend",
+        "wait"
+      ],
+      "hint": {
+        "action": {
+          "type": "move",
+          "direction": "west"
+        },
+        "explanation": "Simulated model: attack the rat to the west (4 HP left)."
+      },
+      "source": "model",
+      "requestId": "req-6be26d094bbe",
+      "unchanged": true
+    },
+    "lowhp": {
+      "turn": 38,
+      "floor": 1,
+      "hp": "8/20",
+      "potions": 1,
+      "adjacent": [
+        "goblin (1 HP)"
+      ],
+      "seen_stairs": true,
+      "permitted": [
+        "use",
+        "move east",
+        "move west",
+        "wait"
+      ],
+      "hint": {
+        "action": {
+          "type": "use",
+          "item": "potion"
+        },
+        "explanation": "Simulated model: drink a potion; you are at 8/20 HP."
+      },
+      "source": "model",
+      "requestId": "req-65508c5744f5",
+      "unchanged": true
+    }
+  }
+}

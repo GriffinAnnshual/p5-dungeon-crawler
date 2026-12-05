@@ -1,0 +1,10 @@
+$ dotnet C:\Users\6374qe\AppData\Local\Temp\w5b-5jg3lxr2\src\Api\bin\Release\net10.0\Api.dll --migrate
+Applied migrations: 20261010222958_InitialSessions
+Database: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\retained\data\game.db
+
+exit 0
+$ dotnet C:\Users\6374qe\AppData\Local\Temp\w5b-6svjhltk\src\Api\bin\Release\net10.0\Api.dll --migrate
+No pending migrations. Applied: 20261010222958_InitialSessions
+Database: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\retained\data\game.db
+
+exit 0

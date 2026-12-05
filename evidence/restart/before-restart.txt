@@ -1,0 +1,2 @@
+session c0dbe54315974e84b5f7115ea535d944: 85 actions, floor 2, turn 85, hp 16, score 65
+injected failure: 500 SAVE_FAILED request req-e56439f28dfe; GET unchanged: True
