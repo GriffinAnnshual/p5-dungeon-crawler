@@ -1,0 +1,5 @@
+# BEFORE (source at commit b2f2082, Task 9: API + hints, no /play/ page), served on :5065, 2026-12-05T15:37Z
+$ node browser-tests/completed-run.mjs http://127.0.0.1:5065
+  FAIL /play/ loads (HTTP 404)
+FAIL completed-run browser test (1)
+exit 1

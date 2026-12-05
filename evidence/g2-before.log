@@ -1,0 +1,4 @@
+$ node browser-tests/reload-continue.mjs http://127.0.0.1:5065
+  FAIL /play/ loads (HTTP 404)
+FAIL reload-continue browser test (1)
+exit 1
