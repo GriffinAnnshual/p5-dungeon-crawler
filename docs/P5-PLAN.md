@@ -84,7 +84,12 @@ Picking up gold, potions and the weapon upgrade happens automatically when you s
 |---|---|---|---|
 | Rat (floors 1–2) | 4 | 2 | Moves randomly; attacks when next to you |
 | Goblin (floors 1–3) | 7 | 3 | Chases you when it can see you |
-| Ember Warden (boss, floor 3) | 30 | 5 | Chases; every 3rd turn a stronger hit (8) |
+| Ember Warden (boss, floor 3) | 30 | 4 (defence 1) | Chases; every 3rd turn a stronger hit (8) |
+
+**Balance tuning (5 Dec 2026, during the build):** with the first numbers (Warden attack 5, defence 2;
+floor 3 with 3 goblins and 1 potion) a simple automatic player won only 3 of 100 seeds, dying on floor 3
+in 86. Tuned to Warden attack 4, defence 1, and floor 3 with 2 goblins and 2 potions: the same player
+wins about half of seeds 1-100. A test keeps it at 40 or more, so the game stays winnable.
 
 | Item | Effect |
 |---|---|

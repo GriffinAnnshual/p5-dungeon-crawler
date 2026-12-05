@@ -182,7 +182,7 @@ public class CombatTests
             }
             else
             {
-                Assert.Contains(hp - s.Player.Hp, new[] { 4, 8 });
+                Assert.Contains(hp - s.Player.Hp, new[] { 3, 6 });
                 Assert.StartsWith("The Ember Warden hits you", s.Log[^1]);
             }
         }

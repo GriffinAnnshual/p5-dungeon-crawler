@@ -100,14 +100,14 @@ public class GeneratorTests
             Assert.Equal(1, Count(g.Map, 'E'));
             var warden = Assert.Single(g.Monsters, m => m.Kind == "warden");
             Assert.Equal("warden", warden.Id);
-            Assert.Equal((30, 30, 5, 2), (warden.Hp, warden.MaxHp, warden.Attack, warden.Defence));
+            Assert.Equal((30, 30, 4, 1), (warden.Hp, warden.MaxHp, warden.Attack, warden.Defence));
         }
     }
 
     [Theory]
     [InlineData(1, 3, 1, 3, 1, 0)]
     [InlineData(2, 2, 3, 3, 2, 1)]
-    [InlineData(3, 0, 3, 2, 1, 0)]
+    [InlineData(3, 0, 2, 2, 2, 0)]
     public void Counts_match_catalog(int floor, int rats, int goblins, int gold, int potions, int blades)
     {
         foreach (var seed in Enumerable.Range(1, 50))

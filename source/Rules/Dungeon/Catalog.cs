@@ -41,7 +41,7 @@ public static class Catalog
 
     public static readonly MonsterStats Rat = new("rat", "rat", 4, 2, 0, 3);
     public static readonly MonsterStats Goblin = new("goblin", "goblin", 7, 3, 1, 5);
-    public static readonly MonsterStats Warden = new("warden", "Ember Warden", 30, 5, 2, 0);
+    public static readonly MonsterStats Warden = new("warden", "Ember Warden", 30, 4, 1, 0);
 
     public static MonsterStats Stats(string kind) => kind switch
     {
@@ -51,14 +51,14 @@ public static class Catalog
         _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, "unknown monster kind"),
     };
 
-    /// <summary>What each floor holds (spec 4.3; the warden on floor 3 is extra).</summary>
+    /// <summary>What each floor holds (spec 4.3, floor 3 tuned in Task 7; the warden on floor 3 is extra).</summary>
     public sealed record FloorContents(int Rats, int Goblins, int Gold, int Potions, int Blades);
 
     public static FloorContents Contents(int floor) => floor switch
     {
         1 => new(Rats: 3, Goblins: 1, Gold: 3, Potions: 1, Blades: 0),
         2 => new(Rats: 2, Goblins: 3, Gold: 3, Potions: 2, Blades: 1),
-        3 => new(Rats: 0, Goblins: 3, Gold: 2, Potions: 1, Blades: 0),
+        3 => new(Rats: 0, Goblins: 2, Gold: 2, Potions: 2, Blades: 0),
         _ => throw new ArgumentOutOfRangeException(nameof(floor)),
     };
 
