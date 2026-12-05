@@ -89,8 +89,9 @@ public static class Routes
     /// state to the Week 3 hint server. Any client-supplied state in the body is ignored. Advice never
     /// applies an action, so nothing is saved here.
     /// </summary>
-    public static async Task<IResult> Hint(string id, HttpContext context, ISessionStore store, HintClient hints)
+    public static async Task<IResult> Hint(string id, HttpContext context, ISessionStore store, HintClient hints, IDungeonStore dungeons)
     {
+        if (await dungeons.LoadAsync(id) is { } dungeon) return await DungeonRoutes.Hint(context, dungeon, hints);
         var session = await store.LoadAsync(id);
         if (session is null) return Error(context, 404, "NOT_FOUND", "Session not found");
 

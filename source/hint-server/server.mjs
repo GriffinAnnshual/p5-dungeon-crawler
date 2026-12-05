@@ -3,6 +3,8 @@
 //   POST /api/hint  { board, state, stateVersion }
 //     -> 200 { hint: { action: { type: "move", direction }, explanation } | null, source, requestId }
 //   (the Week 3 W3.07 envelope: a Hint is an action plus an explanation)
+//   POST /api/hint/dungeon  { view, permitted, stateVersion }   (P5: Emberdeep, see dungeon-advisor.mjs)
+//     -> 200 { hint: { action, explanation } | null, source, requestId }
 //   GET  /healthz   ->  200 Healthy
 //
 // The .NET API is the only caller: it sends the stored, authoritative board and state.
@@ -13,6 +15,7 @@
 // Fallback: the first permitted direction in N, E, S, W order, or null. Advice never changes state.
 import http from 'node:http';
 import { DIRECTIONS, evaluate } from './treasure-rules.mjs';
+import { adviseDungeon } from './dungeon-advisor.mjs';
 
 const PORT = Number(process.env.HINT_PORT ?? 5056);
 const MODE = process.env.HINT_MODE ?? 'success';
@@ -88,6 +91,10 @@ const server = http.createServer(async (req, res) => {
     res.end('Healthy');
     return;
   }
+  if (req.method === 'POST' && req.url === '/api/hint/dungeon') {
+    await dungeonHint(req, res, requestId);
+    return;
+  }
   if (req.method !== 'POST' || req.url !== '/api/hint') {
     send(res, 404, { code: 'NOT_FOUND', message: 'Unknown route' }, requestId);
     return;
@@ -111,5 +118,27 @@ const server = http.createServer(async (req, res) => {
     direction: result.hint?.action.direction ?? null, stateVersion: body.stateVersion ?? null }));
   send(res, 200, result, requestId);
 });
+
+/** P5: Emberdeep hints. The API sends the stored run's view and the C# rules' permitted actions. */
+async function dungeonHint(req, res, requestId) {
+  let raw = '';
+  for await (const chunk of req) raw += chunk;
+  let body;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    send(res, 400, { code: 'INVALID_REQUEST', message: 'Body must be JSON.' }, requestId);
+    return;
+  }
+  if (!body?.view?.player?.pos || !Array.isArray(body?.permitted)) {
+    send(res, 400, { code: 'INVALID_REQUEST', message: 'Expected { view, permitted, stateVersion }.' }, requestId);
+    return;
+  }
+  const result = await adviseDungeon(body.view, body.permitted, MODE, DEADLINE_MS);
+  // Bounded metadata only: no map or view contents in the log.
+  console.log(JSON.stringify({ ts: new Date().toISOString(), requestId, board: 'emberdeep', mode: MODE, source: result.source,
+    action: result.hint?.action.type ?? null, direction: result.hint?.action.direction ?? null, stateVersion: body.stateVersion ?? null }));
+  send(res, 200, result, requestId);
+}
 
 server.listen(PORT, '127.0.0.1', () => console.log(`Hint server (simulated model mode: ${MODE}) on http://127.0.0.1:${PORT}`));

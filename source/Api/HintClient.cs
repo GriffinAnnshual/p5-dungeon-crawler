@@ -1,6 +1,7 @@
 using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 using Academy.Rules;
+using Academy.Rules.Dungeon;
 
 namespace Academy.Api;
 
@@ -11,13 +12,20 @@ namespace Academy.Api;
 /// </summary>
 public sealed class HintClient(HttpClient http, ILogger<HintClient> log)
 {
-    public async Task<JsonObject?> AskAsync(Board board, GameState state, int stateVersion, string requestId)
+    public Task<JsonObject?> AskAsync(Board board, GameState state, int stateVersion, string requestId) =>
+        PostAsync("/api/hint", new { board, state, stateVersion }, requestId);
+
+    /// <summary>P5: Emberdeep advice for the stored run's view and the rules' permitted actions.</summary>
+    public Task<JsonObject?> AskDungeonAsync(DungeonView view, IReadOnlyList<DungeonAction> permitted, int stateVersion, string requestId) =>
+        PostAsync("/api/hint/dungeon", new { view, permitted, stateVersion }, requestId);
+
+    private async Task<JsonObject?> PostAsync(string path, object payload, string requestId)
     {
         try
         {
-            using var request = new HttpRequestMessage(HttpMethod.Post, "/api/hint")
+            using var request = new HttpRequestMessage(HttpMethod.Post, path)
             {
-                Content = JsonContent.Create(new { board, state, stateVersion }, options: SessionMapping.Json),
+                Content = JsonContent.Create(payload, options: SessionMapping.Json),
             };
             request.Headers.Add("X-Request-Id", requestId);
             using var response = await http.SendAsync(request);

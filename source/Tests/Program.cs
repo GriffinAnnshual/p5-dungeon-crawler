@@ -142,6 +142,32 @@ Check(JsonNode.DeepEquals(lastConfirmed, await GetSessionAsync(client, did)), "e
 await RejectedAsync("""{ "type": "wait" }""", 409, "GAME_COMPLETE", "emberdeep: wait after the win");
 await RejectedAsync("""{ "type": "move", "direction": "east" }""", 409, "GAME_COMPLETE", "emberdeep: move after the win");
 
+// Hints: advice for the STORED run only, never applied. The runner does not know the hint mode (rehearse
+// runs these checks under success, validation and timeout), so only mode-neutral facts are checked here;
+// hint-server/dungeon-advisor.test.mjs covers each mode.
+static bool SameAction(JsonNode? a, JsonNode? b) =>
+    a?["type"]?.GetValue<string>() == b?["type"]?.GetValue<string>()
+    && a?["direction"]?.GetValue<string>() == b?["direction"]?.GetValue<string>()
+    && a?["item"]?.GetValue<string>() == b?["item"]?.GetValue<string>();
+var hintRun = await ReadJsonAsync(await CreateDungeonAsync($$"""{ "boardId": "emberdeep", "seed": {{goldenSeed}} }"""));
+var hintId = hintRun["sessionId"]!.GetValue<string>();
+var beforeHint = await GetSessionAsync(client, hintId);
+var hintResponse = await client.PostAsync($"/api/sessions/{hintId}/hint",
+    new StringContent("""{ "view": { "floor": 3 }, "state": { "player": { "hp": 1 } } }""", Encoding.UTF8, "application/json"));
+Check((int)hintResponse.StatusCode == 200, "emberdeep hint: returns 200");
+var hintBody = await ReadJsonAsync(hintResponse);
+var hintSource = hintBody["source"]?.GetValue<string>();
+Check(hintSource is "model" or "fallback", $"emberdeep hint: source is {hintSource}");
+Check(!string.IsNullOrWhiteSpace(hintBody["requestId"]?.GetValue<string>()), "emberdeep hint: requestId present");
+var hintAction = hintBody["hint"]?["action"];
+Check(beforeHint["permitted"]!.AsArray().Any(p => SameAction(p, hintAction)), $"emberdeep hint: {hintAction?.ToJsonString()} is a permitted action of the stored run");
+var explanation = hintBody["hint"]?["explanation"]?.GetValue<string>() ?? "";
+Check(explanation.Length is >= 1 and <= 160, "emberdeep hint: explanation is 1-160 characters");
+Check(JsonNode.DeepEquals(beforeHint, await GetSessionAsync(client, hintId)), "emberdeep hint: GET after the hint is unchanged (advice is never applied)");
+var wonHint = await client.PostAsync($"/api/sessions/{did}/hint", new StringContent("{}", Encoding.UTF8, "application/json"));
+Check((int)wonHint.StatusCode == 200, "emberdeep hint on the won run: returns 200");
+Check((await ReadJsonAsync(wonHint))["hint"] is null, "emberdeep hint on the won run: hint is null");
+
 // Seeds: optional, but when given it must be a JSON integer in int range. Negative seeds are fine.
 foreach (var bad in new[] { "\"abc\"", "1.5", "9999999999", "null", "true" })
 {

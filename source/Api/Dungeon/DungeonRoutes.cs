@@ -53,6 +53,20 @@ public static class DungeonRoutes
         return Get(updated);
     }
 
+    /// <summary>
+    /// POST /api/sessions/{id}/hint for a dungeon session: sends only the STORED run's view and the rules'
+    /// permitted actions (anything in the request body is ignored). Advice is never applied or saved.
+    /// </summary>
+    public static async Task<IResult> Hint(HttpContext context, DungeonSession session, HintClient hints)
+    {
+        var reply = await hints.AskDungeonAsync(DungeonRules.View(session.State), DungeonRules.PermittedActions(session.State),
+            session.State.Turn, context.TraceIdentifier);
+        if (reply is null)
+            return Routes.Error(context, 503, "HINT_UNAVAILABLE", "The hint service is unavailable; game state is unchanged.");
+        reply["requestId"] = context.TraceIdentifier;
+        return Results.Json(reply);
+    }
+
     /// <summary>A well-shaped action, or null. Unknown extra fields are ignored.</summary>
     public static DungeonAction? Parse(JsonElement body)
     {
