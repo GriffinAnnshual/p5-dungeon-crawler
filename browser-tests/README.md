@@ -1,11 +1,12 @@
 # Emberdeep browser tests
 
-Two Playwright tests that play the real `/play/` page in Chromium. They use the course's pinned
+Three Playwright tests that play the real `/play/` page in Chromium. They use the course's pinned
 Playwright (1.61.0) from the Week 5 package, so nothing new is installed.
 
 | Test | Gap | What it proves |
 |---|---|---|
 | `completed-run.mjs` | G1 | The golden route on the reference seed, played by keyboard, ends with "You escaped Emberdeep!", the recorded score, and every action button disabled. A further action is 409 `GAME_COMPLETE` and the stored run is unchanged. Five key presses with no waiting send only one request (no action is applied twice) |
+| `keyboard-access.mjs` | review fix | Space or Enter on a focused button presses that button (Space on Hint gives a hint and takes no turn; Enter on a move button moves). When a run ends, focus moves to the end screen's New run button, and Enter starts a new run |
 | `reload-continue.mjs` | G2 | After 6 actions a reload shows the same session and every HUD field equal to the stored run. New run starts a different session on floor 1 and the old run is still stored, unchanged |
 
 ## Run them (PowerShell)

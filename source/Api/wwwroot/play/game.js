@@ -67,7 +67,9 @@ function show(envelope) {
     button.disabled = over || !envelope.permitted.some((p) => same(p, BUTTON_ACTION[button.dataset.action]));
   $('#hint').disabled = over;
 
+  const wasOver = !$('#end-screen').hidden;
   $('#end-screen').hidden = !over;
+  if (over && !wasOver) $('#end-new-run').focus(); // the action buttons just went disabled; give keyboard players a way on
   if (over) {
     $('#end-title').textContent = view.status === 'won' ? 'You escaped Emberdeep!' : `You fell on floor ${view.floor}`;
     const stats = [['Score', view.score], ['Floor', view.floor], ['Monsters defeated', view.kills], ['Gold', view.gold], ['Turns', view.turn]];
@@ -152,6 +154,10 @@ async function start() {
 document.addEventListener('keydown', (event) => {
   if (event.ctrlKey || event.metaKey || event.altKey) return;
   if (event.target instanceof HTMLElement && event.target.matches('input, textarea')) return;
+  // Space and Enter on a focused button or link press that control, as anywhere on the web; the
+  // Wait / Take-the-stairs shortcuts apply only when nothing pressable has focus.
+  if ((event.key === ' ' || event.key === 'Enter') && event.target instanceof HTMLElement
+      && event.target.closest('button, a, [role="button"]')) return;
   const isHint = event.key === 'h' || event.key === 'H';
   const action = KEYS[event.key];
   if (!action && !isHint) return;
