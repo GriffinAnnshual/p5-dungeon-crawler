@@ -1,0 +1,9 @@
+test exit 0
+rehearse success exit 0
+rehearse validation exit 0
+rehearse timeout exit 0
+dotnet test exit 0
+node test exit 0
+browser completed-run exit 0
+browser reload-continue exit 0
+browser keyboard-access exit 0

@@ -1,0 +1,22 @@
+  ok   /play/ loads (HTTP 200)
+  ok   after 6 actions the stored run is at turn 6
+  ok   reload continues the same session ID
+  ok   the address no longer starts a new seeded run on reload
+  ok   after reload floor = 1 (stored 1)
+  ok   after reload hp = 20 (stored 20)
+  ok   after reload maxHp = 20 (stored 20)
+  ok   after reload attack = 3 (stored 3)
+  ok   after reload defence = 1 (stored 1)
+  ok   after reload level = 1 (stored 1)
+  ok   after reload xp = 0 (stored 0)
+  ok   after reload gold = 12 (stored 12)
+  ok   after reload score = 12 (stored 12)
+  ok   after reload potions = 0 (stored 0)
+  ok   after reload turn = 6 (stored 6)
+  ok   after reload status = playing (stored playing)
+  ok   after reload the explored map is the same
+  ok   New run creates a different session
+  ok   the new run starts on floor 1 at turn 0
+  ok   the old run is still stored, unchanged (New run deletes nothing)
+  ok   a reload now continues the new run
+PASS reload-continue browser test

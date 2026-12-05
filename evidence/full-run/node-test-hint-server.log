@@ -1,0 +1,23 @@
+✔ success mode: the hint is permitted and comes from the model (4.5005ms)
+✔ success mode: attacks an adjacent visible monster and names it (3.4668ms)
+✔ success mode: drinks at half health or below when a potion is permitted (0.6942ms)
+✔ success mode: takes the stairs when standing on them (0.7145ms)
+✔ success mode: walks towards seen stairs (0.6768ms)
+✔ validation mode: the impossible answer is replaced by the fallback (0.564ms)
+✔ timeout mode: a late answer is replaced by the fallback after the deadline (54.6695ms)
+✔ fallback order: potion at 30% or below, else first move, else descend, else wait, else null (0.9904ms)
+✔ the gate treats a missing field as null (0.4866ms)
+✔ a finished run gets no hint (0.5019ms)
+✔ the advisor never changes the view it was given (0.4725ms)
+✔ success mode: fetches a seen item before walking to seen stairs (0.913ms)
+✔ success mode: explores unseen rooms before taking known stairs (0.6236ms)
+✔ success mode: on the stairs with an item still in sight, fetch it first (0.3134ms)
+✔ success mode: walks towards a visible monster that is not adjacent (0.2969ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 488.4235

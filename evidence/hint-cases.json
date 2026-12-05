@@ -1,5 +1,5 @@
 {
-  "sessionId": "41dafaacb0c247ee9912252a3ed1e80c",
+  "sessionId": "6cd731fbb72c4a38a12dd0a581fd3ef1",
   "cases": {
     "start": {
       "turn": 0,
@@ -8,6 +8,11 @@
       "potions": 0,
       "adjacent": [],
       "seen_stairs": true,
+      "seen_items": [
+        "gold",
+        "potion"
+      ],
+      "unexplored_tiles": 238,
       "permitted": [
         "move north",
         "move east",
@@ -20,10 +25,10 @@
           "type": "move",
           "direction": "south"
         },
-        "explanation": "Simulated model: head south towards the stairs."
+        "explanation": "Simulated model: head south towards the rat."
       },
       "source": "model",
-      "requestId": "req-63021f9ed651",
+      "requestId": "req-3fa84e3d5738",
       "unchanged": true
     },
     "monster": {
@@ -35,6 +40,10 @@
         "rat (4 HP)"
       ],
       "seen_stairs": true,
+      "seen_items": [
+        "potion"
+      ],
+      "unexplored_tiles": 228,
       "permitted": [
         "move north",
         "move east",
@@ -51,7 +60,7 @@
         "explanation": "Simulated model: attack the rat to the west (4 HP left)."
       },
       "source": "model",
-      "requestId": "req-6be26d094bbe",
+      "requestId": "req-af58431e86bd",
       "unchanged": true
     },
     "lowhp": {
@@ -63,6 +72,11 @@
         "goblin (1 HP)"
       ],
       "seen_stairs": true,
+      "seen_items": [
+        "gold",
+        "gold"
+      ],
+      "unexplored_tiles": 170,
       "permitted": [
         "use",
         "move east",
@@ -77,7 +91,7 @@
         "explanation": "Simulated model: drink a potion; you are at 8/20 HP."
       },
       "source": "model",
-      "requestId": "req-65508c5744f5",
+      "requestId": "req-839d1516838b",
       "unchanged": true
     }
   }
