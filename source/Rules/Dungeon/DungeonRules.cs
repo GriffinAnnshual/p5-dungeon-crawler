@@ -50,15 +50,23 @@ public static class DungeonRules
                 break;
             case "use":
                 if (state.Player.Potions == 0) return Reject(state, "NO_ITEM");
+                t.Drink();
                 break;
             case "descend":
                 if (Tile(state.Floor, state.Player.Pos) != '>') return Reject(state, "NOT_ON_STAIRS");
+                t.Descend();
                 break;
             case "wait":
                 t.Say("You wait.");
                 break;
         }
-        if (action.Type != "descend") t.MonstersAct();
+        // Monsters act after every action except arriving on a new floor, and not once the run is won.
+        if (action.Type != "descend" && t.Status == "playing") t.MonstersAct();
+        if (t.Player.Hp <= 0)
+        {
+            t.Status = "lost";
+            t.Say($"You fall on floor {t.Floor.Number}.");
+        }
         return new DungeonResult(true, null, t.Build());
     }
 
@@ -78,13 +86,17 @@ public static class DungeonRules
     private sealed class TurnBuilder(DungeonState s)
     {
         public readonly int Turn = s.Turn + 1;
+        public FloorMap Floor = s.Floor;
+        public IReadOnlyList<string> Seen = s.Seen;
         public Player Player = s.Player;
         public List<Monster> Monsters = s.Monsters.ToList();
-        public readonly List<Item> Items = s.Items.ToList();
+        public List<Item> Items = s.Items.ToList();
         public readonly List<string> Log = s.Log.ToList();
         public uint Rng = s.Rng;
         public int Gold = s.Gold;
         public int Kills = s.Kills;
+        public bool BossDefeated = s.BossDefeated;
+        public string Status = s.Status;
 
         public void Say(string line) => Log.Add(line);
 
@@ -92,6 +104,34 @@ public static class DungeonRules
         {
             Player = Player with { Pos = target };
             foreach (var item in Items.Where(i => i.Pos == target).ToList()) PickUp(item);
+            if (Tile(Floor, target) != 'E') return;
+            if (BossDefeated)
+            {
+                Status = "won";
+                Say("You escaped Emberdeep!");
+            }
+            else
+            {
+                Say("The way out is sealed while the Warden lives.");
+            }
+        }
+
+        public void Drink()
+        {
+            var healed = Math.Min(Catalog.PotionHeal, Player.MaxHp - Player.Hp);
+            Player = Player with { Hp = Player.Hp + healed, Potions = Player.Potions - 1 };
+            Say($"You drink a potion (+{healed} HP).");
+        }
+
+        public void Descend()
+        {
+            var next = Generator.Generate(s.Seed, Floor.Number + 1);
+            Floor = next.Map;
+            Player = Player with { Pos = next.Start };
+            Monsters = next.Monsters.ToList();
+            Items = next.Items.ToList();
+            Seen = next.Map.Rows.Select(r => new string('0', r.Length)).ToArray();
+            Say($"You descend to floor {Floor.Number}.");
         }
 
         public void Attack(Monster monster)
@@ -109,7 +149,26 @@ public static class DungeonRules
             Monsters.RemoveAt(index);
             Kills++;
             Player = Player with { Xp = Player.Xp + monster.Xp };
-            Say($"The {name} dies.");
+            if (monster.Kind == "warden")
+            {
+                BossDefeated = true;
+                Say($"The {name} falls! The way out is open.");
+            }
+            else
+            {
+                Say($"The {name} dies.");
+            }
+            while (Player.Level - 1 < Catalog.LevelThresholds.Count && Player.Xp >= Catalog.LevelThresholds[Player.Level - 1])
+            {
+                Player = Player with
+                {
+                    Level = Player.Level + 1,
+                    MaxHp = Player.MaxHp + Catalog.LevelHp,
+                    Hp = Player.Hp + Catalog.LevelHp,
+                    Attack = Player.Attack + Catalog.LevelAttack,
+                };
+                Say($"You reach level {Player.Level}!");
+            }
         }
 
         public void MonstersAct()
@@ -153,12 +212,16 @@ public static class DungeonRules
         {
             Turn = Turn,
             Rng = Rng,
+            Floor = Floor,
+            Seen = Seen,
+            BossDefeated = BossDefeated,
+            Status = Status,
             Player = Player,
             Monsters = Monsters.ToArray(),
             Items = Items.ToArray(),
             Gold = Gold,
             Kills = Kills,
-            Score = Catalog.Score(Gold, Kills, s.BossDefeated),
+            Score = Catalog.Score(Gold, Kills, BossDefeated),
             Log = Log.TakeLast(Catalog.LogLines).ToArray(),
         };
     }
