@@ -1,0 +1,8 @@
+cfe4ccd P5 Emberdeep: dungeon board, /play/ page, dungeon hints (from p5/emberdeep 6de304e)
+3d9f3c0 Known-good integrated checkpoint
+ hint-server/dungeon-advisor.test.mjs    | 133 ++++++++++++++++
+ hint-server/server.mjs                  |  29 ++++
+ 36 files changed, 3142 insertions(+), 7 deletions(-)
+3fc56e3 P5: hint-server image includes the dungeon advisor (from p5/emberdeep a89c933)
+cfe4ccd P5 Emberdeep: dungeon board, /play/ page, dungeon hints (from p5/emberdeep 6de304e)
+3d9f3c0 Known-good integrated checkpoint

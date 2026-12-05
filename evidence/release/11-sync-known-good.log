@@ -1,0 +1,15 @@
+init container: localhost/academy-w5-api:known-good-cfe4ccd7dfd7 --migrate (volume academy-w5-rel-8c3ce166-data)
+  No pending migrations. Applied: 20261010222958_InitialSessions / Database: /data/game.db
+LOCAL RECONCILE (not Argo CD): Recreate on this machine
+configuration revision 502c2886f99ebbf2bdf276aa2c29d8288e99ecb3; image localhost/academy-w5-api:known-good-3d9f3c06caa2
+runtime image ID 4beeadf5402fa60a69ce223392568680702fe52374181b2c56ea38d21ebf8144; ready True; health release known-good
+deployment record: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\deployments\deployment-003.json
+health release: known-good
+  ok   prior session 8bbfbb7d441a4a50bfc41d71413be605 equals the retained envelope
+  ok   create 201
+  ok   East 200, x=1, five moves
+  ok   GET agrees with East
+  ok   hint 200, legal direction (east, source fallback)
+  ok   hint did not change state
+PASS functional check through http://127.0.0.1:52252 (record C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\checks\check-003.json)
+exit 0

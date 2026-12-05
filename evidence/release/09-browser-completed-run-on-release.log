@@ -1,0 +1,15 @@
+  ok   /play/ loads (HTTP 200)
+  ok   seed 2: a new run starts on floor 1 at turn 0
+  ok   the end screen is shown
+  ok   end title: "You escaped Emberdeep!"
+  ok   final score 285 on screen
+  ok   status won on floor 3
+  ok   every action button is disabled
+  ok   New run stays available
+  ok   GET agrees: the stored run is won
+  ok   a key press after the win changes nothing on screen
+  ok   wait after the win: 409 GAME_COMPLETE with request req-71a2029796a6
+  ok   GET after the rejected action equals the GET before
+  ok   held key: 5 presses sent 1 action request(s)
+  ok   held key: screen turn 1 equals the stored turn
+PASS completed-run browser test

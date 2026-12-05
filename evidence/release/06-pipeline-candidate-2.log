@@ -1,0 +1,154 @@
+stage tests: run.py test --source C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\source
+source: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\source
+build: dotnet build C:\Users\6374qe\AppData\Local\Temp\w5b-1ccz1mf0\src\Academy.slnx -c Release (log: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\p-3fc56e345d42.partial\t\build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\p-3fc56e345d42.partial\t\data\game.db
+hint server: simulated model mode 'success' on port 57396
+api: http://127.0.0.1:57395 (database C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\p-3fc56e345d42.partial\t\data\game.db)
+tests: dotnet Tests/bin/Release/net10.0/Tests.dll
+Testing http://127.0.0.1:57395
+  ok   create returns 201
+  ok   created state equals F01
+  ok   legal East returns 200
+  ok   East moves to x=1
+  ok   East leaves five moves
+  ok   GET /api/sessions/d985c018c88c4c4fbd6946a43fca20b6 returns 200
+  ok   subsequent GET equals the confirmed envelope
+  ok   South into the wall returns 409
+  ok   South into the wall: code ILLEGAL_ACTION
+  ok   South into the wall: non-empty requestId
+  ok   GET /api/sessions/d985c018c88c4c4fbd6946a43fca20b6 returns 200
+  ok   GET after the wall equals the confirmed envelope
+  ok   malformed JSON returns 400
+  ok   malformed JSON: code INVALID_REQUEST
+  ok   malformed JSON: non-empty requestId
+  ok   GET /api/sessions/d985c018c88c4c4fbd6946a43fca20b6 returns 200
+  ok   GET after malformed JSON equals the confirmed envelope
+  ok   unknown direction 'up' returns 400
+  ok   unknown direction: code INVALID_REQUEST
+  ok   unknown direction: non-empty requestId
+  ok   GET /api/sessions/d985c018c88c4c4fbd6946a43fca20b6 returns 200
+  ok   GET after the unknown direction is unchanged
+  ok   after-write failure returns 500
+  ok   after-write failure: code SAVE_FAILED
+  ok   after-write failure: non-empty requestId
+  ok   GET /api/sessions/d985c018c88c4c4fbd6946a43fca20b6 returns 200
+  ok   GET after SAVE_FAILED keeps every confirmed field
+  ok   emberdeep: create returns 201
+  ok   emberdeep: Location names the session
+  ok   emberdeep: envelope has boardId and id
+  ok   emberdeep: starts on floor 1, playing, 20 HP
+  ok   emberdeep: only the view is returned, never the full state
+  ok   GET /api/sessions/c1bf3664fd9c48aba66817cdfc9ab5b5 returns 200
+  ok   emberdeep: GET equals the created envelope
+  ok   GET /api/sessions/c1bf3664fd9c48aba66817cdfc9ab5b5 returns 200
+  ok   emberdeep: GET equals the first accepted action
+  ok   emberdeep: malformed JSON returns 400
+  ok   emberdeep: malformed JSON: code INVALID_REQUEST
+  ok   emberdeep: malformed JSON: non-empty requestId
+  ok   GET /api/sessions/c1bf3664fd9c48aba66817cdfc9ab5b5 returns 200
+  ok   GET after emberdeep: malformed JSON is unchanged
+  ok   emberdeep: unknown type 'jump' returns 400
+  ok   emberdeep: unknown type 'jump': code INVALID_REQUEST
+  ok   emberdeep: unknown type 'jump': non-empty requestId
+  ok   GET /api/sessions/c1bf3664fd9c48aba66817cdfc9ab5b5 returns 200
+  ok   GET after emberdeep: unknown type 'jump' is unchanged
+  ok   emberdeep: unknown direction 'up' returns 400
+  ok   emberdeep: unknown direction 'up': code INVALID_REQUEST
+  ok   emberdeep: unknown direction 'up': non-empty requestId
+  ok   GET /api/sessions/c1bf3664fd9c48aba66817cdfc9ab5b5 returns 200
+  ok   GET after emberdeep: unknown direction 'up' is unchanged
+  ok   emberdeep: unknown item 'sword' returns 400
+  ok   emberdeep: unknown item 'sword': code INVALID_REQUEST
+  ok   emberdeep: unknown item 'sword': non-empty requestId
+  ok   GET /api/sessions/c1bf3664fd9c48aba66817cdfc9ab5b5 returns 200
+  ok   GET after emberdeep: unknown item 'sword' is unchanged
+  ok   emberdeep: descend off the stairs returns 409
+  ok   emberdeep: descend off the stairs: code ILLEGAL_ACTION
+  ok   emberdeep: descend off the stairs: non-empty requestId
+  ok   GET /api/sessions/c1bf3664fd9c48aba66817cdfc9ab5b5 returns 200
+  ok   GET after emberdeep: descend off the stairs is unchanged
+  ok   emberdeep: move south into a wall returns 409
+  ok   emberdeep: wall: code ILLEGAL_ACTION
+  ok   emberdeep: wall: non-empty requestId
+  ok   emberdeep: wall message names WALL
+  ok   GET /api/sessions/c1bf3664fd9c48aba66817cdfc9ab5b5 returns 200
+  ok   emberdeep: GET after the wall is unchanged
+  ok   emberdeep: the wall rejection was exercised
+  ok   emberdeep: the golden route ends won
+  ok   emberdeep: final score 285
+  ok   emberdeep: won on floor 3 with the boss defeated
+  ok   GET /api/sessions/c1bf3664fd9c48aba66817cdfc9ab5b5 returns 200
+  ok   emberdeep: GET agrees with the win
+  ok   emberdeep: wait after the win returns 409
+  ok   emberdeep: wait after the win: code GAME_COMPLETE
+  ok   emberdeep: wait after the win: non-empty requestId
+  ok   GET /api/sessions/c1bf3664fd9c48aba66817cdfc9ab5b5 returns 200
+  ok   GET after emberdeep: wait after the win is unchanged
+  ok   emberdeep: move after the win returns 409
+  ok   emberdeep: move after the win: code GAME_COMPLETE
+  ok   emberdeep: move after the win: non-empty requestId
+  ok   GET /api/sessions/c1bf3664fd9c48aba66817cdfc9ab5b5 returns 200
+  ok   GET after emberdeep: move after the win is unchanged
+  ok   emberdeep full-hp route: {"type":"move","direction":"south"} returns 200
+  ok   emberdeep full-hp route: {"type":"move","direction":"west"} returns 200
+  ok   emberdeep full-hp route: {"type":"move","direction":"west"} returns 200
+  ok   emberdeep full-hp route: ends at full health holding a potion
+  ok   emberdeep: drinking at full health returns 409
+  ok   emberdeep: full health: code ILLEGAL_ACTION
+  ok   emberdeep: full health: non-empty requestId
+  ok   emberdeep: full-health message names FULL_HP
+  ok   GET /api/sessions/cee1e2ffcd2a45a0b839fb9c8716e694 returns 200
+  ok   emberdeep: GET after the refused drink is unchanged (potion kept)
+  ok   emberdeep: drinking is not offered at full health
+  ok   GET /api/sessions/fa0fc58fa4194a1e89616ea7d077d652 returns 200
+  ok   emberdeep hint: returns 200
+  ok   emberdeep hint: source is model
+  ok   emberdeep hint: requestId present
+  ok   emberdeep hint: {"type":"move","direction":"south"} is a permitted action of the stored run
+  ok   emberdeep hint: explanation is 1-160 characters
+  ok   GET /api/sessions/fa0fc58fa4194a1e89616ea7d077d652 returns 200
+  ok   emberdeep hint: GET after the hint is unchanged (advice is never applied)
+  ok   emberdeep hint on the won run: returns 200
+  ok   emberdeep hint on the won run: hint is null
+  ok   emberdeep: seed "abc" returns 400
+  ok   emberdeep: seed "abc": code INVALID_REQUEST
+  ok   emberdeep: seed "abc": non-empty requestId
+  ok   emberdeep: seed 1.5 returns 400
+  ok   emberdeep: seed 1.5: code INVALID_REQUEST
+  ok   emberdeep: seed 1.5: non-empty requestId
+  ok   emberdeep: seed 9999999999 returns 400
+  ok   emberdeep: seed 9999999999: code INVALID_REQUEST
+  ok   emberdeep: seed 9999999999: non-empty requestId
+  ok   emberdeep: seed null returns 400
+  ok   emberdeep: seed null: code INVALID_REQUEST
+  ok   emberdeep: seed null: non-empty requestId
+  ok   emberdeep: seed true returns 400
+  ok   emberdeep: seed true: code INVALID_REQUEST
+  ok   emberdeep: seed true: non-empty requestId
+  ok   emberdeep: seed -5 twice gives two sessions with equal start views
+  ok   emberdeep: create without a seed returns 201
+  ok   GET /api/sessions/a97da50926bc4e8da6eff7befa0565a2 returns 200
+  ok   GET /api/sessions/a282997b697f4233b0a3cd2c77af1d13 returns 200
+  ok   coexist: reference GET has the treasure-hunt state
+  ok   coexist: emberdeep GET has the dungeon view
+  ok   coexist: East on the reference session still leaves five moves
+  ok   coexist: wait on the emberdeep session is turn 1
+  ok   coexist: a dungeon action on the reference session is 400, not applied
+  ok   emberdeep: unknown session returns 404
+  ok   GET /api/sessions/a282997b697f4233b0a3cd2c77af1d13 returns 200
+  ok   emberdeep: after-write failure returns 500
+  ok   emberdeep: after-write failure: code SAVE_FAILED
+  ok   emberdeep: after-write failure: non-empty requestId
+  ok   GET /api/sessions/a282997b697f4233b0a3cd2c77af1d13 returns 200
+  ok   emberdeep: GET after SAVE_FAILED keeps every confirmed field
+PASS Emberdeep HTTP checks (session c1bf3664fd9c48aba66817cdfc9ab5b5, golden seed 2)
+PASS HTTP integration tests (session d985c018c88c4c4fbd6946a43fca20b6)
+tests exit 0
+PASS run.py test (workspace C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\p-3fc56e345d42.partial\t)
+stage publish: dotnet publish Api/Api.csproj -c Release
+stage image: podman build -t localhost/academy-w5-api:known-good-3fc56e345d42
+PASS pipeline for source commit 3fc56e345d424d39cbaba48fd4fe84e89e3aea08
+image:   localhost/academy-w5-api:known-good-3fc56e345d42
+imageId: 834b9f342d4876a71307edb624b67c3981ae9af955984de7b8043c7dfe7950b0
+result:  C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\pipeline-3fc56e345d424d39cbaba48fd4fe84e89e3aea08\result.json
+exit 0

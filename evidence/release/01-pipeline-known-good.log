@@ -1,0 +1,45 @@
+stage tests: run.py test --source C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\source
+source: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\source
+build: dotnet build C:\Users\6374qe\AppData\Local\Temp\w5b-94ph86c7\src\Academy.slnx -c Release (log: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\p-3d9f3c06caa2.partial\t\build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\p-3d9f3c06caa2.partial\t\data\game.db
+hint server: simulated model mode 'success' on port 49311
+api: http://127.0.0.1:49310 (database C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\p-3d9f3c06caa2.partial\t\data\game.db)
+tests: dotnet Tests/bin/Release/net10.0/Tests.dll
+Testing http://127.0.0.1:49310
+  ok   create returns 201
+  ok   created state equals F01
+  ok   legal East returns 200
+  ok   East moves to x=1
+  ok   East leaves five moves
+  ok   GET /api/sessions/d4711ab901714ad88526317f84080838 returns 200
+  ok   subsequent GET equals the confirmed envelope
+  ok   South into the wall returns 409
+  ok   South into the wall: code ILLEGAL_ACTION
+  ok   South into the wall: non-empty requestId
+  ok   GET /api/sessions/d4711ab901714ad88526317f84080838 returns 200
+  ok   GET after the wall equals the confirmed envelope
+  ok   malformed JSON returns 400
+  ok   malformed JSON: code INVALID_REQUEST
+  ok   malformed JSON: non-empty requestId
+  ok   GET /api/sessions/d4711ab901714ad88526317f84080838 returns 200
+  ok   GET after malformed JSON equals the confirmed envelope
+  ok   unknown direction 'up' returns 400
+  ok   unknown direction: code INVALID_REQUEST
+  ok   unknown direction: non-empty requestId
+  ok   GET /api/sessions/d4711ab901714ad88526317f84080838 returns 200
+  ok   GET after the unknown direction is unchanged
+  ok   after-write failure returns 500
+  ok   after-write failure: code SAVE_FAILED
+  ok   after-write failure: non-empty requestId
+  ok   GET /api/sessions/d4711ab901714ad88526317f84080838 returns 200
+  ok   GET after SAVE_FAILED keeps every confirmed field
+PASS HTTP integration tests (session d4711ab901714ad88526317f84080838)
+tests exit 0
+PASS run.py test (workspace C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\p-3d9f3c06caa2.partial\t)
+stage publish: dotnet publish Api/Api.csproj -c Release
+stage image: podman build -t localhost/academy-w5-api:known-good-3d9f3c06caa2
+PASS pipeline for source commit 3d9f3c06caa2f69028ee1abd45129ebb0e896603
+image:   localhost/academy-w5-api:known-good-3d9f3c06caa2
+imageId: 4beeadf5402fa60a69ce223392568680702fe52374181b2c56ea38d21ebf8144
+result:  C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\pipeline-3d9f3c06caa2f69028ee1abd45129ebb0e896603\result.json
+exit 0

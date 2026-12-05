@@ -1,0 +1,10 @@
+  ok   /play/ loads (HTTP 200)
+  ok   Space on the focused Hint button shows a hint
+  ok   Space on the focused Hint button did not take a turn (stored turn 0)
+  ok   Enter on the focused south button moves south (stored turn 1)
+  ok   no error is shown after Enter on a move button
+  ok   the finished run shows the end screen after reload
+  ok   focus is on the end screen New run button
+  ok   Enter on New run starts a new run at turn 0
+  ok   the end screen closes for the new run
+PASS keyboard-access browser test
