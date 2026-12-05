@@ -30,7 +30,7 @@ export function fallbackAction(view, permitted) {
   return chosen ? compact(chosen) : null;
 }
 
-/** First direction of a shortest walk over seen floor to a tile matching `goal`, or null. */
+/** Shortest walk over seen floor to the nearest tile matching `goal`: { direction, x, y }, or null. */
 function firstStep(view, goal) {
   const { width, height, rows, player } = view;
   const start = player.pos;
@@ -45,7 +45,7 @@ function firstStep(view, goal) {
   }
   while (queue.length) {
     const [x, y] = queue.shift();
-    if (goal(x, y)) return first.get(key(x, y));
+    if (goal(x, y)) return { direction: first.get(key(x, y)), x, y };
     for (const d of ORDER) {
       const [dx, dy] = STEP[d];
       const nx = x + dx, ny = y + dy;
@@ -71,25 +71,28 @@ function strategy(view, permitted) {
       return { action: { type: 'move', direction: d }, explanation: `Simulated model: attack the ${NAMES[m.kind] ?? m.kind} to the ${d} (${m.hp} HP left).` };
   }
 
-  if (has({ type: 'descend' }))
-    return { action: { type: 'descend' }, explanation: `Simulated model: take the stairs down to floor ${view.floor + 1}.` };
-
+  // Same order as the AutoPlayer that proves the balance: fight and collect before going down, because a
+  // player who rushes the stairs reaches the Ember Warden under-levelled.
   const tile = (x, y) => view.rows[y][x];
+  const at = (list, x, y) => list.find((o) => o.pos.x === x && o.pos.y === y);
   const goals = [];
-  if (view.bossDefeated) goals.push(['the exit', (x, y) => tile(x, y) === 'E']);
-  const warden = view.monsters.find((m) => m.kind === 'warden');
-  if (warden) goals.push(['the Ember Warden', (x, y) => x === warden.pos.x && y === warden.pos.y]);
-  goals.push(['the stairs', (x, y) => tile(x, y) === '>']);
-  goals.push(['something on the floor', (x, y) => view.items.some((i) => i.pos.x === x && i.pos.y === y)]);
-  goals.push(['unexplored rooms', (x, y) => ORDER.some((d) => {
+  if (view.bossDefeated) goals.push([(x, y) => tile(x, y) === 'E', () => 'the exit']);
+  goals.push([(x, y) => at(view.monsters, x, y), (x, y) => `the ${NAMES[at(view.monsters, x, y).kind] ?? 'monster'}`]);
+  goals.push([(x, y) => at(view.items, x, y), (x, y) => `the ${at(view.items, x, y).kind}`]);
+  goals.push([(x, y) => ORDER.some((d) => {
     const nx = x + STEP[d][0], ny = y + STEP[d][1];
     return nx >= 0 && ny >= 0 && nx < view.width && ny < view.height && tile(nx, ny) === ' ';
-  })]);
-  for (const [name, goal] of goals) {
-    const d = firstStep(view, goal);
-    if (d && has({ type: 'move', direction: d }))
-      return { action: { type: 'move', direction: d }, explanation: `Simulated model: head ${d} towards ${name}.` };
+  }), () => 'unexplored rooms']);
+  for (const [goal, name] of goals) {
+    const step = firstStep(view, goal);
+    if (step && has({ type: 'move', direction: step.direction }))
+      return { action: { type: 'move', direction: step.direction }, explanation: `Simulated model: head ${step.direction} towards ${name(step.x, step.y)}.` };
   }
+  if (has({ type: 'descend' }))
+    return { action: { type: 'descend' }, explanation: `Simulated model: nothing left here; take the stairs down to floor ${view.floor + 1}.` };
+  const stairs = firstStep(view, (x, y) => tile(x, y) === '>');
+  if (stairs && has({ type: 'move', direction: stairs.direction }))
+    return { action: { type: 'move', direction: stairs.direction }, explanation: `Simulated model: head ${stairs.direction} towards the stairs.` };
   return { action: { type: 'wait' }, explanation: 'Simulated model: wait and let the monsters come to you.' };
 }
 

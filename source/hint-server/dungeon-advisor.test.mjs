@@ -100,3 +100,34 @@ test('the advisor never changes the view it was given', async () => {
   await adviseDungeon(v, [move('east'), wait], 'success', 400);
   assert.equal(JSON.stringify(v), before);
 });
+
+// After review: rushing the stairs leaves a player under-levelled for the Ember Warden, so the simulated
+// model explores and collects first, and takes the stairs once nothing else is known (the AutoPlayer order).
+test('success mode: fetches a seen item before walking to seen stairs', async () => {
+  const v = view({ rows: ['#######', '#.....#', '#######'], player: player({ pos: { x: 3, y: 1 } }),
+    items: [{ id: 'i1-1', kind: 'gold', pos: { x: 1, y: 1 }, amount: 9 }] });
+  const withStairs = { ...v, rows: ['#######', '#....>#', '#######'] };
+  const result = await adviseDungeon(withStairs, [move('east'), move('west'), wait], 'success', 400);
+  assert.deepEqual(result.hint.action, { type: 'move', direction: 'west' });
+  assert.match(result.hint.explanation, /gold/);
+});
+
+test('success mode: explores unseen rooms before taking known stairs', async () => {
+  const v = view({ rows: ['#######', ' ....>#', '#######'], player: player({ pos: { x: 3, y: 1 } }) });
+  const result = await adviseDungeon(v, [move('east'), move('west'), wait], 'success', 400);
+  assert.deepEqual(result.hint.action, { type: 'move', direction: 'west' });
+  assert.match(result.hint.explanation, /unexplored/);
+});
+
+test('success mode: on the stairs with an item still in sight, fetch it first', async () => {
+  const v = view({ rows: ['#######', '#.>...#', '#######'], items: [{ id: 'i1-2', kind: 'potion', pos: { x: 5, y: 1 }, amount: 0 }] });
+  const result = await adviseDungeon(v, [move('east'), move('west'), descend, wait], 'success', 400);
+  assert.deepEqual(result.hint.action, { type: 'move', direction: 'east' });
+});
+
+test('success mode: walks towards a visible monster that is not adjacent', async () => {
+  const v = view({ monsters: [goblin(5, 1)] });
+  const result = await adviseDungeon(v, [move('east'), move('west'), wait], 'success', 400);
+  assert.deepEqual(result.hint.action, { type: 'move', direction: 'east' });
+  assert.match(result.hint.explanation, /goblin/);
+});
