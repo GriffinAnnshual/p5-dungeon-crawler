@@ -44,7 +44,9 @@ public static class DungeonRules
                 if (target.X < 0 || target.Y < 0 || target.X >= state.Floor.Width || target.Y >= state.Floor.Height)
                     return Reject(state, "EDGE");
                 if (Tile(state.Floor, target) == '#') return Reject(state, "WALL");
-                t.StepTo(target);
+                var monster = t.Monsters.FirstOrDefault(m => m.Pos == target);
+                if (monster is not null) t.Attack(monster);
+                else t.StepTo(target);
                 break;
             case "use":
                 if (state.Player.Potions == 0) return Reject(state, "NO_ITEM");
@@ -56,6 +58,7 @@ public static class DungeonRules
                 t.Say("You wait.");
                 break;
         }
+        if (action.Type != "descend") t.MonstersAct();
         return new DungeonResult(true, null, t.Build());
     }
 
@@ -74,10 +77,14 @@ public static class DungeonRules
     /// <summary>Working copy for one turn: copies the input's lists so the input is never changed.</summary>
     private sealed class TurnBuilder(DungeonState s)
     {
+        public readonly int Turn = s.Turn + 1;
         public Player Player = s.Player;
+        public List<Monster> Monsters = s.Monsters.ToList();
         public readonly List<Item> Items = s.Items.ToList();
         public readonly List<string> Log = s.Log.ToList();
+        public uint Rng = s.Rng;
         public int Gold = s.Gold;
+        public int Kills = s.Kills;
 
         public void Say(string line) => Log.Add(line);
 
@@ -85,6 +92,33 @@ public static class DungeonRules
         {
             Player = Player with { Pos = target };
             foreach (var item in Items.Where(i => i.Pos == target).ToList()) PickUp(item);
+        }
+
+        public void Attack(Monster monster)
+        {
+            var name = Catalog.Stats(monster.Kind).Name;
+            var hit = Combat.Hit(Player.Attack, monster.Defence, Rng);
+            Rng = hit.Rng;
+            Say(hit.Critical ? $"You land a critical hit on the {name} for {hit.Damage}!" : $"You hit the {name} for {hit.Damage}.");
+            var index = Monsters.IndexOf(monster);
+            if (monster.Hp - hit.Damage > 0)
+            {
+                Monsters[index] = monster with { Hp = monster.Hp - hit.Damage };
+                return;
+            }
+            Monsters.RemoveAt(index);
+            Kills++;
+            Player = Player with { Xp = Player.Xp + monster.Xp };
+            Say($"The {name} dies.");
+        }
+
+        public void MonstersAct()
+        {
+            var result = MonsterTurns.Run(s.Floor, Player, Monsters, Turn, Rng);
+            Player = result.Player;
+            Monsters = result.Monsters.ToList();
+            Rng = result.Rng;
+            Log.AddRange(result.Log);
         }
 
         private void PickUp(Item item)
@@ -117,11 +151,14 @@ public static class DungeonRules
 
         public DungeonState Build() => s with
         {
-            Turn = s.Turn + 1,
+            Turn = Turn,
+            Rng = Rng,
             Player = Player,
+            Monsters = Monsters.ToArray(),
             Items = Items.ToArray(),
             Gold = Gold,
-            Score = Catalog.Score(Gold, s.Kills, s.BossDefeated),
+            Kills = Kills,
+            Score = Catalog.Score(Gold, Kills, s.BossDefeated),
             Log = Log.TakeLast(Catalog.LogLines).ToArray(),
         };
     }
