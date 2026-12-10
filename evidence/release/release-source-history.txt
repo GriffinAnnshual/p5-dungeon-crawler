@@ -1,22 +1,26 @@
-# git -C runs/release/source log --stat (what each released source commit contained)
+﻿# git -C runs/release/source log --stat (what each released source commit contained)
+=== 5c241f0862aaedc64b76be8b5e20ce308c876461 2026-12-11 02:27:25 +0530
+    P5: add optional synthesized sound effects
+ Api/wwwroot/play/game.js    | 35 +++++++++++++++++++++++++++++++
+ Api/wwwroot/play/index.html |  2 ++
+ Api/wwwroot/play/play.css   |  1 +
+ Api/wwwroot/play/sound.js   | 50 +++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 88 insertions(+)
 
 === 49b61b59049a523fa845797f96b9c0cd29ec3b92 2026-12-11 01:04:29 +0530
     P5: emoji avatars on the map (from main b279099)
-
  Api/wwwroot/play/play.css  | 18 ++++++++----------
  Api/wwwroot/play/render.js |  3 ++-
  2 files changed, 10 insertions(+), 11 deletions(-)
 
 === 3fc56e345d424d39cbaba48fd4fe84e89e3aea08 2026-12-05 21:42:54 +0530
     P5: hint-server image includes the dungeon advisor (from p5/emberdeep a89c933)
-
  hint-server/Containerfile          |  2 +-
  hint-server/containerfile.test.mjs | 19 +++++++++++++++++++
  2 files changed, 20 insertions(+), 1 deletion(-)
 
 === cfe4ccd7dfd7714be1746c6d3d2996fa27288c5b 2026-12-05 21:39:33 +0530
     P5 Emberdeep: dungeon board, /play/ page, dungeon hints (from p5/emberdeep 6de304e)
-
  Api/Dungeon/DungeonContracts.cs         |  34 +++++
  Api/Dungeon/DungeonRoutes.cs            | 100 ++++++++++++
  Api/Dungeon/DungeonStores.cs            |  78 ++++++++++
@@ -57,7 +61,6 @@
 
 === 3d9f3c06caa2f69028ee1abd45129ebb0e896603 2026-12-05 21:35:08 +0530
     Known-good integrated checkpoint
-
  .gitignore                                         |   7 ++
  Academy.slnx                                       |   6 +
  Api/Api.csproj                                     |  17 +++

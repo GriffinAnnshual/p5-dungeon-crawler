@@ -15,7 +15,8 @@ Workspace: `runs/release` (`release.py init`, 5 Dec 2026). All commands are
 | Known-good source commit (supplied checkpoint, untouched) | `3d9f3c06caa2f69028ee1abd45129ebb0e896603` |
 | Known-good image | `localhost/academy-w5-api:known-good-3d9f3c06caa2`, imageId `4beeadf5402fa60a69ce223392568680702fe52374181b2c56ea38d21ebf8144` |
 | P5 source commit in the release workspace | `3fc56e345d424d39cbaba48fd4fe84e89e3aea08`, carrying `p5/emberdeep` at `a89c933` (the copy was checked identical with `diff -rq`) |
-| P5 final image (11 Dec, adds emoji avatars) | `localhost/academy-w5-api:known-good-49b61b59049a`, imageId `5044ff1734379bfeb271f2447b460b73c2014b9b8d60c6fb8a65c06822de5b8a`, source `49b61b59049a523fa845797f96b9c0cd29ec3b92` (main `84f40d1`) |
+| P5 final image (11 Dec, optional synthesized sound effects) | `localhost/academy-w5-api:known-good-5c241f0862aa`, imageId `2c4d780548e421b9dba3d5cec1f84b2947b75427ee04bd09bfd1aad6d39938c8`, source `5c241f0862aaedc64b76be8b5e20ce308c876461` |
+| P5 previous image (11 Dec, emoji avatars) | `localhost/academy-w5-api:known-good-49b61b59049a`, imageId `5044ff1734379bfeb271f2447b460b73c2014b9b8d60c6fb8a65c06822de5b8a`, source `49b61b59049a523fa845797f96b9c0cd29ec3b92` (main `84f40d1`) |
 | P5 candidate image (5 Dec) | `localhost/academy-w5-api:known-good-3fc56e345d42`, imageId `834b9f342d4876a71307edb624b67c3981ae9af955984de7b8043c7dfe7950b0` |
 | Migration image (pinned by the first selection; P5 adds no migration) | `localhost/academy-w5-api:known-good-cfe4ccd7dfd7`. Every sync printed `No pending migrations. Applied: 20261010222958_InitialSessions` |
 | Hint image | `localhost/academy-w5-hint:known-good`, built by `sync` from `runs/release/source/hint-server` |
@@ -41,13 +42,20 @@ because it passed the pipeline, not because it is the restore target.
 | 12 | 11 Dec: the emoji avatars commit copied in (`49b61b5`, only `render.js` and `play.css` changed); the first `pipeline` failed at the image stage because the Podman machine was not answering after a laptop restart (machine restarted, nothing removed) | `FAIL pipeline at stage 'image'`, then `PASS pipeline` | [16](16-pipeline-emoji.log), [17](17-pipeline-emoji-retry.log) |
 | 13 | `select` the emoji image (configuration `4f00887`), `sync` | runtime image ID `5044ff17…`; `PASS functional check` (check-005) | [18](18-select-emoji.log), [19](19-sync-emoji.log) |
 | 14 | Browser test on the emoji release | `PASS completed-run`, including the player 🧙, stairs 🪜 and Warden 👹 | [20](20-browser-completed-run-on-emoji-release.log) |
+| 15 | `pipeline` for `5c241f0`, adding optional synthesized sound effects | `PASS pipeline`; image `localhost/academy-w5-api:known-good-5c241f0862aa`, imageId `2c4d7805…` | [21](21-pipeline-sound-effects-result.json) |
+| 16 | Select the sound-effects image (configuration `8078b77`), then `sync` | runtime image ID `2c4d7805…`; `PASS functional check`, check-006 | [22](22-sound-effects-deployment.json), [23](23-sound-effects-check.json) |
+| 17 | Browser tests on the sound-effects release | `PASS completed-run`, `reload-continue`, `keyboard-access` and `sound-effects` | [browser-completed-run-on-sound-release.log](browser-completed-run-on-sound-release.log), [browser-reload-continue-on-sound-release.log](browser-reload-continue-on-sound-release.log), [browser-keyboard-access-on-sound-release.log](browser-keyboard-access-on-sound-release.log), [browser-sound-effects-on-release.log](browser-sound-effects-on-release.log) |
+| 18 | **Restore after the sound-effects candidate:** select the supplied known-good image (configuration `fe32eff`), then `sync` | runtime image ID `4beeadf5…`; `PASS functional check`, prior session still equal (check-007); `/play/` returns 404 as expected on the baseline | [24](24-known-good-restore-deployment.json), [25](25-known-good-restore-check.json) |
+| 19 | Re-select the sound-effects image (configuration `7bc8851`), then `sync` | runtime image ID `2c4d7805…`; `PASS functional check`, check-008; final release restored after the recovery exercise | [26](26-final-sound-effects-deployment.json), [27](27-final-sound-effects-check.json) |
 
 ## Final release choice
 
-**Image `localhost/academy-w5-api:known-good-49b61b59049a`** (imageId `5044ff173437…`, source `49b61b5`, which is `main` `84f40d1`, the emoji avatars
-release), at **configuration revision `4f00887e945bb260427f8bbf0722bd57e1855238`** (deployment record
-`runs/release/deployments/deployment-005.json`, check `check-005.json`: PASS). It replaces the 5 Dec choice
-(`…known-good-3fc56e345d42` at `c1f6989`), which is the same game with letters instead of emoji.
+**Image `localhost/academy-w5-api:known-good-5c241f0862aa`** (imageId
+`2c4d780548e421b9dba3d5cec1f84b2947b75427ee04bd09bfd1aad6d39938c8`, source commit
+`5c241f0862aaedc64b76be8b5e20ce308c876461`), at **configuration revision
+`7bc88512a62ff62a6247f70871740f08485e1ef1`** (deployment record `deployment-008.json`, check
+`check-008.json`: PASS). It adds optional synthesized sound effects to the emoji-avatar image and is the
+selected image after the restore exercise.
 
 The restore target, if this release has to be backed out, is `localhost/academy-w5-api:known-good-3d9f3c06caa2`:
 `select --image` that tag, then `sync`. Step 9 shows this works and keeps the database.

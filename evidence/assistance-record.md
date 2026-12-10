@@ -16,7 +16,7 @@
 
 | Help | From | What it covered |
 |---|---|---|
-| AI coding assistant | Claude Code (in VS Code) | Drafted the design and plan; wrote the code, tests and evidence documents; ran the test and release commands, under my direction |
+| AI coding assistant | Claude Code and Copilot SDK (in VS Code) | Drafted the design and plan; wrote code, tests, evidence documents and telemetry helper; ran tests and release commands, under my direction |
 | Code review | A separate Claude review pass | Whole-branch review; findings and decisions in `review-record.md` |
 | Instructor | Course instructor | Agreement to build my own game |
 

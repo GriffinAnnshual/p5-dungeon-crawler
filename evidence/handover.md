@@ -2,7 +2,7 @@
 
 Emberdeep is a three-floor dungeon crawler. It is added as a second board (`emberdeep`) on the Week 5 integrated
 release, beside the unchanged 3×3 treasure hunt (`reference`). Branch `main` (merged from `p5/emberdeep`). Final release:
-`localhost/academy-w5-api:known-good-49b61b59049a` at configuration `4f00887` (see section 6).
+`localhost/academy-w5-api:known-good-5c241f0862aa` at configuration `7bc8851` (see section 6).
 
 **Install first:** .NET 10 SDK, Python 3.12+, Node 22+, Git, and (for sections 6 and 9) Podman with its machine
 running (`podman machine start`).
@@ -11,8 +11,19 @@ Setup used by every command below. Open PowerShell **in the `p5-dungeon-crawler`
 and set these once per window:
 
 ```powershell
-$env:W5_PACKAGE = "C:\...\SharePoint-Drive\Week 5\Assests\integrated-release"   # the folder with run.py and release.py
-$py = "C:\Users\<you>\AppData\Local\Programs\Python\Python312\python.exe"     # plain "python" may open the Microsoft Store
+$package = Resolve-Path "..\SharePoint-Drive\Week 5\Assests\integrated-release" -ErrorAction SilentlyContinue
+if ($package) { $env:W5_PACKAGE = $package.Path }
+else { $env:W5_PACKAGE = Read-Host "Full path to integrated-release (the folder containing run.py)" }
+if (-not (Test-Path "$env:W5_PACKAGE\run.py")) { throw "W5_PACKAGE must point to the folder containing run.py" }
+$pythonCommand = Get-Command python.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+if (-not $pythonCommand) { throw "Install Python 3.12 or newer, then reopen PowerShell" }
+$py = $pythonCommand.Source
+if ($py.Contains('\WindowsApps\')) { throw "python.exe points to the Microsoft Store alias; install desktop Python 3.12+ and reopen PowerShell" }
+$pythonVersion = & $py --version
+if ($LASTEXITCODE -ne 0 -or [version]($pythonVersion -replace "^Python\s+", "") -lt [version]"3.12") {
+  throw "Python 3.12 or newer is required; found $pythonVersion"
+}
+Write-Output "Using $py ($pythonVersion)"
 $env:W5_BROWSER_DIR = "$env:W5_PACKAGE\browser"
 Push-Location $env:W5_BROWSER_DIR; npm ci; Pop-Location                                    # once: installs the course's pinned Playwright
 ```
@@ -29,12 +40,14 @@ Push-Location $env:W5_BROWSER_DIR; npm ci; Pop-Location                         
   `requestId`), and a following GET equals the last accepted state.
 - **Hints are advice only.** They are computed from the stored run, gated against the rules' permitted actions,
   and never applied.
+- **Sound is optional.** Original, quiet effects are synthesized in the browser, are off by default, and start
+  only after the player enables them.
 - **Storage is never deleted to reset.** "New run" creates a new session; old sessions stay stored.
 
 ## 2. Architecture
 
 ```
-browser /play/ (wwwroot/play: index.html, game.js, render.js, api.js, play.css)
+browser /play/ (wwwroot/play: index.html, game.js, render.js, api.js, sound.js, play.css)
    |  POST /api/sessions {"boardId":"emberdeep","seed":2}      GET /api/sessions/{id}
    |  POST /api/sessions/{id}/actions {"type":"move","direction":"east"}     POST /api/sessions/{id}/hint
    v
@@ -97,7 +110,8 @@ game stays playable.
 | Rehearsal (3 modes) | `… run.py rehearse --source source --workspace runs\<new> --hint-mode success` (and `validation`, `timeout`) | `PASS rehearsal`, exit 0 |
 | Rules | `dotnet test source\Rules.Tests` | 3554 passed (3464 on 5 Dec, plus 90 purity cases added 11 Dec) |
 | Hint advisor | `node --test source\hint-server\` | 16 passed |
-| Browser | `node browser-tests\completed-run.mjs http://127.0.0.1:5055` (also `reload-continue.mjs`, `keyboard-access.mjs`) | `PASS …`, exit 0 |
+| Browser | `node browser-tests\completed-run.mjs http://127.0.0.1:5055` (also `reload-continue.mjs`, `keyboard-access.mjs`, `sound-effects.mjs`) | `PASS …`, exit 0 |
+| Emberdeep telemetry correlation | `& $py -B evidence\helpers\telemetry_emberdeep_check.py --workspace runs\telemetry-emberdeep` | `PASS Emberdeep telemetry correlation`; the same request ID appears in `api.log`, `action-spans.jsonl` and the Grafana data source; GET is unchanged |
 
 `test` and `rehearse` need a **new** workspace folder each time, for example `runs\replay-test-1`, then
 `runs\replay-test-2`. `serve` may reuse one. `serve` keeps the window busy until Ctrl+C, so run the browser
@@ -121,11 +135,11 @@ the fallback.
 
 | What | Value |
 |---|---|
-| Branch / last code commit | `main` / `84f40d1` (emoji avatars) |
-| Release source commit | `49b61b59049a523fa845797f96b9c0cd29ec3b92` (in `runs/release/source`) |
-| Image tag and ID | `localhost/academy-w5-api:known-good-49b61b59049a`, `5044ff1734379bfeb271f2447b460b73c2014b9b8d60c6fb8a65c06822de5b8a` |
-| Configuration commit | `4f00887e945bb260427f8bbf0722bd57e1855238` |
-| Runtime image ID (after the last sync) | `5044ff173437…`, the same as the image |
+| Branch / last code commit | `main` / final P5 changes (commit recorded after evidence updates) |
+| Release source commit | `5c241f0862aaedc64b76be8b5e20ce308c876461` (in `runs/release/source`) |
+| Image tag and ID | `localhost/academy-w5-api:known-good-5c241f0862aa`, `2c4d780548e421b9dba3d5cec1f84b2947b75427ee04bd09bfd1aad6d39938c8` |
+| Configuration commit | `7bc88512a62ff62a6247f70871740f08485e1ef1` |
+| Runtime image ID (after the last sync) | `2c4d780548e4…`, the same as the image |
 | Known-good (restore target) | `localhost/academy-w5-api:known-good-3d9f3c06caa2`, `4beeadf5402f…` |
 
 Every passing image is tagged `known-good-<commit>` by `release.py`; the tag alone does not mean "restore
@@ -164,7 +178,7 @@ On the author's laptop the commands below work as written.
 & $py -B "$env:W5_PACKAGE\release.py" select --workspace runs\release --image localhost/academy-w5-api:known-good-3d9f3c06caa2
 & $py -B "$env:W5_PACKAGE\release.py" sync   --workspace runs\release      # runs check; expect PASS functional check
 # back to the release:
-& $py -B "$env:W5_PACKAGE\release.py" select --workspace runs\release --image localhost/academy-w5-api:known-good-49b61b59049a
+& $py -B "$env:W5_PACKAGE\release.py" select --workspace runs\release --image localhost/academy-w5-api:known-good-5c241f0862aa
 & $py -B "$env:W5_PACKAGE\release.py" sync   --workspace runs\release
 ```
 
@@ -197,12 +211,13 @@ On the author's laptop the commands below work as written.
 
 | Link in the chain | Value | Where to see it |
 |---|---|---|
-| Source commit released | `49b61b59049a523fa845797f96b9c0cd29ec3b92` (= `main` `84f40d1`) | [`release/release-source-history.txt`](release/release-source-history.txt) |
-| Image tag | `localhost/academy-w5-api:known-good-49b61b59049a` | [`release/17-pipeline-emoji-retry.log`](release/17-pipeline-emoji-retry.log) |
-| Image ID (SHA-256) | `sha256:5044ff1734379bfeb271f2447b460b73c2014b9b8d60c6fb8a65c06822de5b8a` | same log; the runtime image ID in [`release/19-sync-emoji.log`](release/19-sync-emoji.log) is identical |
-| Configuration revision bump | `c1f6989` → `4f00887`: the diff changes only the `selected-app-image` line from `…known-good-3fc56e345d42` to `…known-good-49b61b59049a` | [`release/configuration-history.txt`](release/configuration-history.txt) (all 6 selections, with diffs) |
+| Source commit released | `5c241f0862aaedc64b76be8b5e20ce308c876461` | [`release/release-source-history.txt`](release/release-source-history.txt) |
+| Image tag | `localhost/academy-w5-api:known-good-5c241f0862aa` | [`release/21-pipeline-sound-effects-result.json`](release/21-pipeline-sound-effects-result.json) |
+| Image ID (SHA-256) | `sha256:2c4d780548e421b9dba3d5cec1f84b2947b75427ee04bd09bfd1aad6d39938c8` | same result; runtime image ID in [`release/27-final-sound-effects-check.json`](release/27-final-sound-effects-check.json) is identical |
+| Configuration revision bump | `fe32eff` → `7bc8851`: restore to known-good, then reselect the sound-effects image | [`release/configuration-history.txt`](release/configuration-history.txt) (all selections, with diffs) |
 | Failed action's request ID → .NET log | `req-e56439f28dfe` (Emberdeep, 500 `SAVE_FAILED`) → `Save failed for req-e56439f28dfe` and `Game action req-e56439f28dfe completed 500 rejected <traceId>` | [`restart/emberdeep-save-failed-api-log.txt`](restart/emberdeep-save-failed-api-log.txt) |
-| Request ID → Grafana data source | `req-633bd18fa8f2` → `PASS request-filtered data-source check` | [`telemetry/run-telemetry-output.txt`](telemetry/run-telemetry-output.txt), [`telemetry/grafana-query.json`](telemetry/grafana-query.json) |
+| Emberdeep request ID → API log, span and Grafana | `req-825fc5642904` / shared trace ID; failed save, and GET unchanged | [`telemetry/emberdeep-api.log`](telemetry/emberdeep-api.log), [`telemetry/emberdeep-action-spans.jsonl`](telemetry/emberdeep-action-spans.jsonl), [`telemetry/emberdeep-grafana-query.json`](telemetry/emberdeep-grafana-query.json), [`telemetry/emberdeep-result.json`](telemetry/emberdeep-result.json) |
+| Earlier supplied-flow request ID → Grafana data source | `req-633bd18fa8f2` → `PASS request-filtered data-source check` | [`telemetry/run-telemetry-output.txt`](telemetry/run-telemetry-output.txt), [`telemetry/grafana-query.json`](telemetry/grafana-query.json) |
 | Failure caught by the release check | `req-410961ac8094` (503 `HINT_UNAVAILABLE`; the hint container exited with `ERR_MODULE_NOT_FOUND`) | [`release/05-sync-candidate-cfe4ccd-FAIL-hint-image.log`](release/05-sync-candidate-cfe4ccd-FAIL-hint-image.log) |
 
 `run.py telemetry` injects its failure into the supplied treasure-hunt flow. So the Grafana correlation uses that

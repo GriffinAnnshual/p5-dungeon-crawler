@@ -1,6 +1,6 @@
 # P5 plan: "Emberdeep", a playable dungeon crawler on the Week 5 integration
 
-Status: **draft for approval** (5 Dec 2026). Owner: Griffin (solo, no partner assigned).
+Status: **approved by the instructor** (5 Dec 2026; recorded in `evidence/project-plan.md`). Owner: Griffin (solo, no partner assigned).
 Sources: P5 README and learner manual (`SharePoint-Drive/Week 5/04. Projects/p5/`), P5 project slides
 (`SharePoint-Drive/Project Slides/P5-…pptx.txt`, slides 64–82), the supplied package
 (`SharePoint-Drive/Week 5/Assests/integrated-release/`).
@@ -233,7 +233,7 @@ available, start straight away with the one-floor fallback below and record that
 | **6. Reload + restart** | G2 browser test; stop/restart `serve` on the same workspace | 2, 3 | Same session ID continues mid-run | Fri 0–90 |
 | **7. Diagnosis** | `run.py telemetry`; trace the `SAVE_FAILED` requestId to `api.log` and Grafana | 2 | Acceptance item 5 recorded | Fri 90–150 |
 | **8. Release + restore** | `release.py` workflow; known-good first; candidate; select/sync/check; restore known-good, keep the database | 4–7 | Final release choice recorded | Fri 150–210 |
-| **9. Handover + evidence** | `handover.md` (11 sections), `evidence-index.md` (7 rows), README with screenshots | 8 | A peer could follow it (peer replay: pending, solo) | Fri 210–270 |
+| **9. Handover + evidence** | `handover.md` (11 sections), `evidence-index.md`, README with screenshots | 8 | Peer replay completed by Rushwanth on 11 Dec 2026 (`evidence/peer-replay.md`) | Fri 210–270 |
 | **10. Demo + reflect** | Practise the individual demo; revisit plan | 9 | Demo script rehearsed | Fri 270–360 |
 
 **Fallback if time runs short** (the brief: "keep a small playable slice; renegotiate explicitly"): ship
@@ -279,11 +279,11 @@ Risk: package downloads may be blocked or hit certificate errors on the BP netwo
 | `docker.io/library/node:22.23.2-alpine` | Hint server image |
 | `docker.io/grafana/loki:3.5.5`, `docker.io/grafana/grafana:12.1.1` | `run.py telemetry` |
 
-### 9.5 Classroom-only (pending, as in P1)
+### 9.5 Classroom-only (not required for this submission)
 
 Kubernetes cluster, Argo CD and the classroom Git daemon (`W5_GITOPS_REMOTE`, `W5_ARGOCD_APP`,
-`W5_SERVICE_URL`). Without them `release.py sync` runs a **labelled local reconcile** on Podman, and the
-evidence says so.
+`W5_SERVICE_URL`) were not available. The learner chose not to perform a classroom release for this submission
+on 11 Dec 2026. `release.py sync` ran a **labelled local reconcile** on Podman, and the evidence says so.
 
 ### 9.6 If the instructor does not approve Emberdeep
 
@@ -297,7 +297,7 @@ artefact** that is not claimed as integrated.
 * `project-plan.md`, `evidence-index.md`, `handover.md` (course templates, filled).
 * Tests: `Rules.Tests/` (xUnit), `Tests/Program.cs` (HTTP), `browser-tests/*.mjs` (Playwright).
 * Logs and records from `run.py` / `release.py` workspaces, the Grafana query, screenshots, README.
-* Honest records of help received and what remains pending (peer replay, classroom deployment, P4 not done).
+* Honest records of help received and what remains pending (individual demo planned for 16 Dec 2026; P4 not done).
 
 ## 11. Left to the builder
 

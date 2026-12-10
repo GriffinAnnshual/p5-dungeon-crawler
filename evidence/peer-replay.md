@@ -17,7 +17,7 @@ Fill one row per step as it is tried. **Result:** worked / worked after a fix / 
 
 | # | Handover step | Result | Where it was unclear or failed (peer's words) | Time taken |
 |---|---|---|---|---|
-| 1 | Setup block: set `$env:W5_PACKAGE`, `$py`, `npm ci` | Worked | Nothing reported | 5 min |
+| 1 | Setup block: set `$env:W5_PACKAGE`, `$py`, `npm ci` | Worked before clarification; clarification awaits peer re-test | Rushwanth had difficulty finding/filling in the `W5_PACKAGE` and Python paths | 5 min |
 | 2 | Section 4: start the game with `run.py serve`, open `/play/`, play a few turns | Worked | Nothing reported | 3 min |
 | 3 | Section 4: run the rules tests and the hint tests | Worked | Nothing reported | 4 min |
 | 4 | Section 4: run one browser test in a second window | Worked | Nothing reported | 3 min |
@@ -30,9 +30,9 @@ Fill one row per step as it is tried. **Result:** worked / worked after a fix / 
 
 | What the peer hit | Change made | Commit |
 |---|---|---|
-| Nothing reported as unclear | None needed | — |
+| Finding/filling in the `W5_PACKAGE` and Python paths | Resolve the sibling course-package path when available, prompt for it otherwise, and discover and verify the Python 3.12 executable | Recorded in the final P5 commit; Rushwanth has not re-tested this clarification |
 
-Results recorded from Rushwanth's report; the replay was confirmed by the author on 11 Dec 2026.
+Results recorded from Rushwanth's report on 11 Dec 2026. The setup-path clarification was made afterward and has not been peer-retested.
 
 ## Peer's comment (optional)
 

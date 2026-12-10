@@ -2,6 +2,7 @@
 // #busy is shown every key and click is ignored, so a held key can never apply an action twice.
 import { act, askHint, createRun, getRun } from './api.js';
 import { renderView } from './render.js';
+import { playEffect, setSoundEnabled } from './sound.js';
 
 const STORAGE_KEY = 'emberdeep.sessionId';
 const $ = (selector) => document.querySelector(selector);
@@ -90,16 +91,31 @@ async function guarded(work) {
 function send(action) {
   return guarded(async () => {
     if (!page.sessionId || page.envelope?.view.status !== 'playing') return;
+    const before = page.envelope.view;
     const res = await act(page.sessionId, action);
     if (res.status === 200) {
       showError('');
       clearSuggestion();
       $('#hint-text').textContent = '';
+      playActionEffect(before, res.body.view);
       show(res.body);
     } else {
       showError(errorText(res, 'that move'));
+      if (res.status === 409) playEffect('blocked');
     }
   });
+}
+
+function playActionEffect(before, after) {
+  if (after.status === 'won') return playEffect('victory');
+  if (after.status === 'lost') return playEffect('defeat');
+  if (after.floor !== before.floor) return playEffect('stairs');
+  if (after.player.hp < before.player.hp) return playEffect('hurt');
+  if (after.player.hp > before.player.hp) return playEffect('heal');
+  if (after.kills > before.kills || after.gold > before.gold
+      || after.player.potions > before.player.potions
+      || (!before.player.hasBlade && after.player.hasBlade)) return playEffect('pickup');
+  playEffect('step');
 }
 
 function hint() {
@@ -110,6 +126,7 @@ function hint() {
     if (res.status === 200) {
       const h = res.body.hint;
       if (!h) { $('#hint-text').textContent = 'No hint: this run is over.'; return; }
+      playEffect('hint');
       const from = res.body.source === 'model' ? 'Suggested' : 'Safe fallback';
       $('#hint-text').textContent = `${from}: ${describe(h.action)}. ${h.explanation}`;
       const target = Object.entries(BUTTON_ACTION).find(([, a]) => same(a, h.action));
@@ -171,5 +188,23 @@ for (const button of document.querySelectorAll('[data-action]'))
 $('#hint').addEventListener('click', hint);
 $('#new-run').addEventListener('click', () => newRun());
 $('#end-new-run').addEventListener('click', () => newRun());
+$('#sound-toggle').addEventListener('click', async () => {
+  const button = $('#sound-toggle');
+  const requested = button.getAttribute('aria-pressed') !== 'true';
+  try {
+    const enabled = await setSoundEnabled(requested);
+    if (!enabled) {
+      showError('Sound effects are not supported by this browser.');
+      return;
+    }
+    button.setAttribute('aria-pressed', String(requested));
+    button.textContent = `Sound: ${requested ? 'on' : 'off'}`;
+    button.setAttribute('aria-label', `${requested ? 'Disable' : 'Enable'} sound effects`);
+    showError('');
+  } catch (error) {
+    await setSoundEnabled(false);
+    showError(`Could not change sound settings: ${error.message}`);
+  }
+});
 
 start();

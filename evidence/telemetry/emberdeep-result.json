@@ -1,0 +1,313 @@
+{
+  "sessionId": "aca8094b48f947bc868cb5f5f58f4070",
+  "requestId": "req-825fc5642904",
+  "traceId": "eefbe848706b36ecdcd6c9a7c1c2a577",
+  "responseStatus": 500,
+  "response": {
+    "code": "SAVE_FAILED",
+    "message": "The session could not be saved; confirmed state is unchanged.",
+    "requestId": "req-825fc5642904"
+  },
+  "confirmedState": {
+    "sessionId": "aca8094b48f947bc868cb5f5f58f4070",
+    "boardId": "emberdeep",
+    "view": {
+      "floor": 1,
+      "width": 21,
+      "height": 15,
+      "rows": [
+        "                     ",
+        "                     ",
+        "                     ",
+        "                     ",
+        "      #####          ",
+        "  ####....           ",
+        "  #......#           ",
+        "  #......#           ",
+        "  #......#           ",
+        "  #......#           ",
+        "   #.......          ",
+        "   ...#####..        ",
+        "  ..>.               ",
+        " #....               ",
+        " #####               "
+      ],
+      "visible": [
+        "000000000000000000000",
+        "000000000000000000000",
+        "000000000000000000000",
+        "000000000000000000000",
+        "000000111110000000000",
+        "001111111100000000000",
+        "001111111100000000000",
+        "001111111100000000000",
+        "001111111100000000000",
+        "001111111100000000000",
+        "000111111110000000000",
+        "000111111111100000000",
+        "001111000000000000000",
+        "011111000000000000000",
+        "011111000000000000000"
+      ],
+      "player": {
+        "pos": {
+          "x": 6,
+          "y": 8
+        },
+        "hp": 20,
+        "maxHp": 20,
+        "attack": 3,
+        "defence": 1,
+        "level": 1,
+        "xp": 0,
+        "potions": 0,
+        "hasBlade": false
+      },
+      "monsters": [
+        {
+          "id": "m1-3",
+          "kind": "rat",
+          "pos": {
+            "x": 4,
+            "y": 11
+          },
+          "hp": 4,
+          "maxHp": 4,
+          "attack": 2,
+          "defence": 0,
+          "xp": 3
+        }
+      ],
+      "items": [
+        {
+          "id": "i1-3",
+          "kind": "gold",
+          "pos": {
+            "x": 5,
+            "y": 12
+          },
+          "amount": 12
+        },
+        {
+          "id": "i1-4",
+          "kind": "potion",
+          "pos": {
+            "x": 4,
+            "y": 7
+          },
+          "amount": 0
+        }
+      ],
+      "gold": 0,
+      "kills": 0,
+      "score": 0,
+      "turn": 1,
+      "bossDefeated": false,
+      "status": "playing",
+      "log": [
+        "You enter Emberdeep.",
+        "You wait."
+      ]
+    },
+    "permitted": [
+      {
+        "type": "move",
+        "direction": "north",
+        "item": null
+      },
+      {
+        "type": "move",
+        "direction": "east",
+        "item": null
+      },
+      {
+        "type": "move",
+        "direction": "south",
+        "item": null
+      },
+      {
+        "type": "move",
+        "direction": "west",
+        "item": null
+      },
+      {
+        "type": "wait",
+        "direction": null,
+        "item": null
+      }
+    ],
+    "id": "aca8094b48f947bc868cb5f5f58f4070"
+  },
+  "stateAfterFailure": {
+    "sessionId": "aca8094b48f947bc868cb5f5f58f4070",
+    "boardId": "emberdeep",
+    "view": {
+      "floor": 1,
+      "width": 21,
+      "height": 15,
+      "rows": [
+        "                     ",
+        "                     ",
+        "                     ",
+        "                     ",
+        "      #####          ",
+        "  ####....           ",
+        "  #......#           ",
+        "  #......#           ",
+        "  #......#           ",
+        "  #......#           ",
+        "   #.......          ",
+        "   ...#####..        ",
+        "  ..>.               ",
+        " #....               ",
+        " #####               "
+      ],
+      "visible": [
+        "000000000000000000000",
+        "000000000000000000000",
+        "000000000000000000000",
+        "000000000000000000000",
+        "000000111110000000000",
+        "001111111100000000000",
+        "001111111100000000000",
+        "001111111100000000000",
+        "001111111100000000000",
+        "001111111100000000000",
+        "000111111110000000000",
+        "000111111111100000000",
+        "001111000000000000000",
+        "011111000000000000000",
+        "011111000000000000000"
+      ],
+      "player": {
+        "pos": {
+          "x": 6,
+          "y": 8
+        },
+        "hp": 20,
+        "maxHp": 20,
+        "attack": 3,
+        "defence": 1,
+        "level": 1,
+        "xp": 0,
+        "potions": 0,
+        "hasBlade": false
+      },
+      "monsters": [
+        {
+          "id": "m1-3",
+          "kind": "rat",
+          "pos": {
+            "x": 4,
+            "y": 11
+          },
+          "hp": 4,
+          "maxHp": 4,
+          "attack": 2,
+          "defence": 0,
+          "xp": 3
+        }
+      ],
+      "items": [
+        {
+          "id": "i1-3",
+          "kind": "gold",
+          "pos": {
+            "x": 5,
+            "y": 12
+          },
+          "amount": 12
+        },
+        {
+          "id": "i1-4",
+          "kind": "potion",
+          "pos": {
+            "x": 4,
+            "y": 7
+          },
+          "amount": 0
+        }
+      ],
+      "gold": 0,
+      "kills": 0,
+      "score": 0,
+      "turn": 1,
+      "bossDefeated": false,
+      "status": "playing",
+      "log": [
+        "You enter Emberdeep.",
+        "You wait."
+      ]
+    },
+    "permitted": [
+      {
+        "type": "move",
+        "direction": "north",
+        "item": null
+      },
+      {
+        "type": "move",
+        "direction": "east",
+        "item": null
+      },
+      {
+        "type": "move",
+        "direction": "south",
+        "item": null
+      },
+      {
+        "type": "move",
+        "direction": "west",
+        "item": null
+      },
+      {
+        "type": "wait",
+        "direction": null,
+        "item": null
+      }
+    ],
+    "id": "aca8094b48f947bc868cb5f5f58f4070"
+  },
+  "storedStateUnchanged": true,
+  "apiLogMatched": true,
+  "actionSpans": [
+    {
+      "ts": "2026-12-10T20:53:40.2316252Z",
+      "job": "academy-w5-actions",
+      "session": "telemetry-emberdeep-final",
+      "name": "game.action",
+      "spanId": "4faa996d98dd76c4",
+      "spanStatus": "Error",
+      "spanDurationMs": 22.1,
+      "requestId": "req-825fc5642904",
+      "status": 500,
+      "outcome": "rejected",
+      "traceId": "eefbe848706b36ecdcd6c9a7c1c2a577",
+      "durationMs": 21
+    }
+  ],
+  "grafanaRecords": [
+    {
+      "ts": "2026-12-10T20:53:40.2316252Z",
+      "job": "academy-w5-actions",
+      "session": "telemetry-emberdeep-final",
+      "name": "game.action",
+      "spanId": "4faa996d98dd76c4",
+      "spanStatus": "Error",
+      "spanDurationMs": 22.1,
+      "requestId": "req-825fc5642904",
+      "status": 500,
+      "outcome": "rejected",
+      "traceId": "eefbe848706b36ecdcd6c9a7c1c2a577",
+      "durationMs": 21
+    }
+  ],
+  "checks": {
+    "response is 500 SAVE_FAILED with requestId": true,
+    "GET after failure equals the confirmed stored state": true,
+    "api.log contains this requestId": true,
+    "action span contains this requestId and rejection status": true,
+    "Grafana data source contains this requestId and rejection status": true,
+    "API log, action span and Grafana record share a traceId": true
+  }
+}

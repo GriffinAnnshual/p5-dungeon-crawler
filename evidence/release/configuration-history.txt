@@ -1,8 +1,54 @@
-# git -C runs/release/configuration log -p (every select is one commit; the diff shows the image bump)
+﻿# git -C runs/release/configuration log -p (every select is one commit; the diff shows the image bump)
+=== 7bc88512a62ff62a6247f70871740f08485e1ef1 2026-12-11 02:30:00 +0530
+    Select localhost/academy-w5-api:known-good-5c241f0862aa
+diff --git a/apps/academy-w5/deployment.yaml b/apps/academy-w5/deployment.yaml
+index 22adc3e..e8be41b 100644
+--- a/apps/academy-w5/deployment.yaml
++++ b/apps/academy-w5/deployment.yaml
+@@ -31,7 +31,7 @@ spec:
+             - { name: data, mountPath: /data }
+       containers:
+         - name: api
+-          image: localhost/academy-w5-api:known-good-3d9f3c06caa2  # selected-app-image
++          image: localhost/academy-w5-api:known-good-5c241f0862aa  # selected-app-image
+           ports:
+             - containerPort: 8080
+           env:
+
+=== fe32eff4be3741c049ccb7df7c0509541b9c8423 2026-12-11 02:29:18 +0530
+    Select localhost/academy-w5-api:known-good-3d9f3c06caa2
+diff --git a/apps/academy-w5/deployment.yaml b/apps/academy-w5/deployment.yaml
+index e8be41b..22adc3e 100644
+--- a/apps/academy-w5/deployment.yaml
++++ b/apps/academy-w5/deployment.yaml
+@@ -31,7 +31,7 @@ spec:
+             - { name: data, mountPath: /data }
+       containers:
+         - name: api
+-          image: localhost/academy-w5-api:known-good-5c241f0862aa  # selected-app-image
++          image: localhost/academy-w5-api:known-good-3d9f3c06caa2  # selected-app-image
+           ports:
+             - containerPort: 8080
+           env:
+
+=== 8078b77223d1d306a70a3690bdeab11c0f8d6610 2026-12-11 02:28:15 +0530
+    Select localhost/academy-w5-api:known-good-5c241f0862aa
+diff --git a/apps/academy-w5/deployment.yaml b/apps/academy-w5/deployment.yaml
+index d4dd097..e8be41b 100644
+--- a/apps/academy-w5/deployment.yaml
++++ b/apps/academy-w5/deployment.yaml
+@@ -31,7 +31,7 @@ spec:
+             - { name: data, mountPath: /data }
+       containers:
+         - name: api
+-          image: localhost/academy-w5-api:known-good-49b61b59049a  # selected-app-image
++          image: localhost/academy-w5-api:known-good-5c241f0862aa  # selected-app-image
+           ports:
+             - containerPort: 8080
+           env:
 
 === 4f00887e945bb260427f8bbf0722bd57e1855238 2026-12-11 01:12:31 +0530
     Select localhost/academy-w5-api:known-good-49b61b59049a
-
 diff --git a/apps/academy-w5/deployment.yaml b/apps/academy-w5/deployment.yaml
 index 7572bf2..d4dd097 100644
 --- a/apps/academy-w5/deployment.yaml
@@ -19,7 +65,6 @@ index 7572bf2..d4dd097 100644
 
 === c1f698948bb3ba44004d17e616dce4db7446cc90 2026-12-05 21:46:57 +0530
     Select localhost/academy-w5-api:known-good-3fc56e345d42
-
 diff --git a/apps/academy-w5/deployment.yaml b/apps/academy-w5/deployment.yaml
 index 22adc3e..7572bf2 100644
 --- a/apps/academy-w5/deployment.yaml
@@ -36,7 +81,6 @@ index 22adc3e..7572bf2 100644
 
 === 502c2886f99ebbf2bdf276aa2c29d8288e99ecb3 2026-12-05 21:46:13 +0530
     Select localhost/academy-w5-api:known-good-3d9f3c06caa2
-
 diff --git a/apps/academy-w5/deployment.yaml b/apps/academy-w5/deployment.yaml
 index 7572bf2..22adc3e 100644
 --- a/apps/academy-w5/deployment.yaml
@@ -53,7 +97,6 @@ index 7572bf2..22adc3e 100644
 
 === 4ed5429d0b3b768e428831475f15eb1709b10351 2026-12-05 21:44:43 +0530
     Select localhost/academy-w5-api:known-good-3fc56e345d42
-
 diff --git a/apps/academy-w5/deployment.yaml b/apps/academy-w5/deployment.yaml
 index 2e200a1..7572bf2 100644
 --- a/apps/academy-w5/deployment.yaml
@@ -70,7 +113,6 @@ index 2e200a1..7572bf2 100644
 
 === 3480dda83f01f6f4c66dfb924b78ca4806a09f53 2026-12-05 21:40:32 +0530
     Select localhost/academy-w5-api:known-good-cfe4ccd7dfd7
-
 diff --git a/apps/academy-w5/deployment.yaml b/apps/academy-w5/deployment.yaml
 index d4bd3c4..2e200a1 100644
 --- a/apps/academy-w5/deployment.yaml
@@ -96,7 +138,6 @@ index d4bd3c4..2e200a1 100644
 
 === af72f031d708d1e791cd9c1592deef202655acf9 2026-12-05 21:35:09 +0530
     Initial configuration (no image selected)
-
 diff --git a/apps/academy-w5/deployment.yaml b/apps/academy-w5/deployment.yaml
 new file mode 100644
 index 0000000..d4bd3c4

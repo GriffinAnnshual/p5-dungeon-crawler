@@ -1,6 +1,7 @@
 # Review record: Emberdeep (P5)
 
-**What was reviewed.** The whole branch `p5/emberdeep` from the plan commit `5845670` to the browser tests
+**What was reviewed.** This was an AI-assisted simulated review, not a human or peer review. Its scope was
+bounded to the whole branch `p5/emberdeep` from the plan commit `5845670` to the browser tests
 `6175f18`: rules, API, hint advisor, game page and tests (`git diff --stat main`: 63 files). The reviewer was an
 AI code reviewer (Claude) started with a fresh context. It got the diff, the spec (`docs/P5-PLAN.md`), the plan
 and the list of decisions made during the build. It was not given the author's own view of the code.

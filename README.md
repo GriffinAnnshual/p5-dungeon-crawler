@@ -21,6 +21,9 @@ visited stay on your map.
 | Enter | Go down the stairs 🪜 when you're standing on them |
 | H | Ask for a hint. It suggests a move but never makes it for you |
 
+Use the **Sound: off** button to enable optional, quiet sound effects for actions, hints and important events.
+Sound is off by default and starts only after you turn it on.
+
 **The journey**
 - **Floors 1 and 2:** find the stairs down. Rats 🐀 and goblins 👺 roam about. Pick up gold 💰 and potions 🧪.
   Floor 2 hides a blade 🗡️ that makes you hit harder.
@@ -166,6 +169,10 @@ built-in test runner and Playwright.
 ```powershell
 dotnet test source\Rules.Tests     # about 3,500 checks of the game rules
 node --test source\hint-server\    # the hint helper's checks
+# With a running server and the course's pinned Playwright installed:
+node browser-tests\sound-effects.mjs http://127.0.0.1:5055
+# With W5_PACKAGE set, collect a real Emberdeep request trace through Grafana:
+python -B evidence\helpers\telemetry_emberdeep_check.py --workspace runs\telemetry-emberdeep
 ```
 
 The rules tests include a full recorded playthrough that must always win with the same score, and a check that
