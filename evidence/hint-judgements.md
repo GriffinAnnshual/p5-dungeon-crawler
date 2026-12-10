@@ -10,9 +10,9 @@ after the hint equalled the GET before it (the hint changed nothing).
 
 | # | Situation (from the stored run) | Hint shown | Source, request ID | Legal (automatic) | Helpful? (my judgement) | Why |
 |---|---|---|---|---|---|---|
-| 1 | Start of the run, turn 0, 20/20 HP, nothing adjacent; a rat, gold, a potion and the stairs already in view | "Go south. Simulated model: head south towards the rat." | model, `req-3fa84e3d5738` | Yes | | |
-| 2 | Turn 16, 19/20 HP, a rat (4 HP) to the west, a potion in view | "Go west. Simulated model: attack the rat to the west (4 HP left)." | model, `req-af58431e86bd` | Yes | | |
-| 3 | Turn 38, 8/20 HP, 1 potion, a goblin with 1 HP left next to the player | "Drink a potion. Simulated model: drink a potion; you are at 8/20 HP." | model, `req-839d1516838b` | Yes | | |
+| 1 | Start of the run, turn 0, 20/20 HP, nothing adjacent; a rat, gold, a potion and the stairs already in view | "Go south. Simulated model: head south towards the rat." | model, `req-3fa84e3d5738` | Yes | Yes | |
+| 2 | Turn 16, 19/20 HP, a rat (4 HP) to the west, a potion in view | "Go west. Simulated model: attack the rat to the west (4 HP left)." | model, `req-af58431e86bd` | Yes | Yes | |
+| 3 | Turn 38, 8/20 HP, 1 potion, a goblin with 1 HP left next to the player | "Drink a potion. Simulated model: drink a potion; you are at 8/20 HP." | model, `req-839d1516838b` | Yes | Yes | |
 
 Fallback behaviour (validation and timeout modes) is checked separately in `hint-server/dungeon-advisor.test.mjs`
 and in the `run.py rehearse --hint-mode validation|timeout` runs (`emberdeep hint: source is fallback`, logs in

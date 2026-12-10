@@ -1,12 +1,24 @@
 # Assistance record (P5)
 
-| Help | From | What it covered | What I did |
-|---|---|---|---|
-| Coding assistant | Claude Code (in VS Code) | Wrote the design and plan drafts, the rules, API, page, hint advisor, tests and the evidence documents, and ran the test and release commands | Chose the game and its scope; approved the design (`docs/P5-PLAN.md`) and the plan; set up the laptop (SDK, `prepare.py`, Playwright) and ran the Task 0 commands; reviewed the results; I demonstrate and explain the work |
-| Code review | A separate Claude review pass with a fresh context | Whole-branch review; findings and decisions in `review-record.md` | Fixes were made with tests that failed first; the deferred items are listed |
-| Instructor | Course instructor | Agreement to build an own game instead of the supplied adapter | Confirmed on 5 Dec 2026 |
+## What I decided and did
 
-The game itself uses no live AI: hints come from a simulated model in `source/hint-server/` with no provider and
-no keys.
+- Chose to build my own game (Emberdeep, a dungeon crawler) instead of using the supplied adapter, and agreed
+  this with the instructor on 5 Dec 2026.
+- Set the scope: three floors, fog of war, a boss, hints, reload and continue. Approved the design
+  (`docs/P5-PLAN.md`) and the implementation plan before any code was written.
+- Set up the laptop and ran the setup commands: the .NET SDK, `prepare.py`, Playwright.
+- Reviewed the results as they came in, played the game, asked for changes (emoji avatars), and decided to
+  merge.
+- Judged the hints' helpfulness myself (`hint-judgements.md`).
+- I run the demo and explain the work.
 
-Still mine to do: the three hint helpfulness judgements (`hint-judgements.md`), the peer replay and the demo.
+## Help I received
+
+| Help | From | What it covered |
+|---|---|---|
+| AI coding assistant | Claude Code (in VS Code) | Drafted the design and plan; wrote the code, tests and evidence documents; ran the test and release commands, under my direction |
+| Code review | A separate Claude review pass | Whole-branch review; findings and decisions in `review-record.md` |
+| Instructor | Course instructor | Agreement to build my own game |
+
+The game itself uses no live AI: hints come from a simulated model in `source/hint-server/`, with no provider
+and no keys.
