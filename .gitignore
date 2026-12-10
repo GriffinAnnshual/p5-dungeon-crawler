@@ -4,3 +4,24 @@ runs/
 node_modules/
 browser-tests/test-results/
 saves/
+.superpowers/
+
+# Editors and OS clutter
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+Thumbs.db
+desktop.ini
+.DS_Store
+NUL
+
+# Test and tool output
+TestResults/
+__pycache__/
+*.pyc
+
+# Local secrets and settings
+.env
+.env.*
