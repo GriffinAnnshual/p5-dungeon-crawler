@@ -186,7 +186,7 @@ On the author's laptop the commands below work as written.
 |---|---|
 | Release ran as LOCAL RECONCILE in Podman, not through Argo CD | Classroom release not required for this submission (learner's decision, 11 Dec 2026) |
 | Only if a classroom release is ever done: its prebuilt hint image lacks `dungeon-advisor.mjs`; rebuild it from `hint-server/Containerfile` | Facilitator |
-| Simulated hint model only; helpfulness judged by a person | learner-01 (judgements pending) |
+| Simulated hint model only; helpfulness judged by a person | learner-01 (judgements recorded 11 Dec in `hint-judgements.md`) |
 | Peer replay done on 11 Dec 2026 by Rushwanth Balaji; nothing was reported as unclear, and the restore was read but not executed ([`peer-replay.md`](peer-replay.md)) | — |
 | P4 not completed | learner-01 with the instructor |
 | Minor issues deferred from review (wall bump shown as an error box, the log re-read by screen readers, no confirm on New run, no `actionType` span tag, sight not always symmetric) | learner-01; see [`review-record.md`](review-record.md) |
