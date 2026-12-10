@@ -3,3 +3,4 @@ runs/
 **/obj/
 node_modules/
 browser-tests/test-results/
+saves/
