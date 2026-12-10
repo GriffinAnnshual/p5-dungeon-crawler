@@ -1,9 +1,9 @@
-stage tests: run.py test --source C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\source
-source: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\source
-build: dotnet build C:\Users\6374qe\AppData\Local\Temp\w5b-upcsloxa\src\Academy.slnx -c Release (log: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\p-cfe4ccd7dfd7.partial\t\build.log)
-migrate: Applied migrations: 20261010222958_InitialSessions / Database: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\p-cfe4ccd7dfd7.partial\t\data\game.db
+stage tests: run.py test --source C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\source
+source: C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\source
+build: dotnet build C:\Users\<user>\AppData\Local\Temp\w5b-upcsloxa\src\Academy.slnx -c Release (log: C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\p-cfe4ccd7dfd7.partial\t\build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\p-cfe4ccd7dfd7.partial\t\data\game.db
 hint server: simulated model mode 'success' on port 49389
-api: http://127.0.0.1:49388 (database C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\p-cfe4ccd7dfd7.partial\t\data\game.db)
+api: http://127.0.0.1:49388 (database C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\p-cfe4ccd7dfd7.partial\t\data\game.db)
 tests: dotnet Tests/bin/Release/net10.0/Tests.dll
 Testing http://127.0.0.1:49388
   ok   create returns 201
@@ -144,11 +144,11 @@ Testing http://127.0.0.1:49388
 PASS Emberdeep HTTP checks (session 039e4815ab82430ea456fa3e1c30338e, golden seed 2)
 PASS HTTP integration tests (session 7746234bdd0841238e297ecc16f284a3)
 tests exit 0
-PASS run.py test (workspace C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\p-cfe4ccd7dfd7.partial\t)
+PASS run.py test (workspace C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\p-cfe4ccd7dfd7.partial\t)
 stage publish: dotnet publish Api/Api.csproj -c Release
 stage image: podman build -t localhost/academy-w5-api:known-good-cfe4ccd7dfd7
 PASS pipeline for source commit cfe4ccd7dfd7714be1746c6d3d2996fa27288c5b
 image:   localhost/academy-w5-api:known-good-cfe4ccd7dfd7
 imageId: e77279e8b9ce8cd3533c2cd181f9ba722cb4c24e3917fcdead20d82bb7b7d73a
-result:  C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\pipeline-cfe4ccd7dfd7714be1746c6d3d2996fa27288c5b\result.json
+result:  C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\release\pipeline-cfe4ccd7dfd7714be1746c6d3d2996fa27288c5b\result.json
 exit 0

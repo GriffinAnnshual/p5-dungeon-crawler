@@ -1,8 +1,8 @@
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Rules -> C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\source\Rules\bin\Debug\net10.0\Rules.dll
-  Rules.Tests -> C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\source\Rules.Tests\bin\Debug\net10.0\Rules.Tests.dll
-Test run for C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\source\Rules.Tests\bin\Debug\net10.0\Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+  Rules -> C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\source\Rules\bin\Debug\net10.0\Rules.dll
+  Rules.Tests -> C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\source\Rules.Tests\bin\Debug\net10.0\Rules.Tests.dll
+Test run for C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\source\Rules.Tests\bin\Debug\net10.0\Rules.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 
 Passed!  - Failed:     0, Passed:  3464, Skipped:     0, Total:  3464, Duration: 7 s - Rules.Tests.dll (net10.0)

@@ -271,7 +271,7 @@ Record the renegotiation in `project-plan.md`.
 Risk: package downloads may be blocked or hit certificate errors on the BP network. Check with the first
 `dotnet build`; if it fails, record the error and ask IT/the facilitator for the approved package source.
 
-### 9.4 Container images (pulled through the BP mirror `dml.bpglobal.com/container-images-remote-virtual/…` and tagged)
+### 9.4 Container images (pulled through the BP mirror `<internal-mirror>/container-images-remote-virtual/…` and tagged)
 
 | Image | Used by |
 |---|---|

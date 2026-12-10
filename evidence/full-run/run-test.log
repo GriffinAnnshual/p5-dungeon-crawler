@@ -1,8 +1,8 @@
-source: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\source
-build: dotnet build C:\Users\6374qe\AppData\Local\Temp\w5b-80eg3dky\src\Academy.slnx -c Release (log: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-test\build.log)
-migrate: Applied migrations: 20261010222958_InitialSessions / Database: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-test\data\game.db
+source: C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\source
+build: dotnet build C:\Users\<user>\AppData\Local\Temp\w5b-80eg3dky\src\Academy.slnx -c Release (log: C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-test\build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-test\data\game.db
 hint server: simulated model mode 'success' on port 55831
-api: http://127.0.0.1:55830 (database C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-test\data\game.db)
+api: http://127.0.0.1:55830 (database C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-test\data\game.db)
 tests: dotnet Tests/bin/Release/net10.0/Tests.dll
 Testing http://127.0.0.1:55830
   ok   create returns 201
@@ -143,4 +143,4 @@ Testing http://127.0.0.1:55830
 PASS Emberdeep HTTP checks (session afc9535b00434d76b74bf770912b882d, golden seed 2)
 PASS HTTP integration tests (session de7c7eed412348828263a99e9d633c22)
 tests exit 0
-PASS run.py test (workspace C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-test)
+PASS run.py test (workspace C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-test)

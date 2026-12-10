@@ -1,8 +1,8 @@
-source: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\source
-build: dotnet build C:\Users\6374qe\AppData\Local\Temp\w5b-x40jit7h\src\Academy.slnx -c Release (log: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-timeout\build.log)
-migrate: Applied migrations: 20261010222958_InitialSessions / Database: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-timeout\data\game.db
+source: C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\source
+build: dotnet build C:\Users\<user>\AppData\Local\Temp\w5b-x40jit7h\src\Academy.slnx -c Release (log: C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-timeout\build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-timeout\data\game.db
 hint server: simulated model mode 'timeout' on port 63322
-api: http://127.0.0.1:63321 (database C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-timeout\data\game.db)
+api: http://127.0.0.1:63321 (database C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-timeout\data\game.db)
 tests: dotnet Tests/bin/Release/net10.0/Tests.dll
 Testing http://127.0.0.1:63321
   ok   create returns 201
@@ -160,6 +160,6 @@ tests exit 0
   ok   browser: subsequent GET agrees: won, score 10
   ok   browser: Load session shows the same confirmed state
 PASS browser checks
-api: http://127.0.0.1:63321 (database C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-timeout\data\game.db)
+api: http://127.0.0.1:63321 (database C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-timeout\data\game.db)
   ok   restart: GET c0e8bc6c063f4066986ad0b9c8af835e equals the last confirmed state
-PASS rehearsal, hint mode timeout; summary C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-timeout/rehearsal.json
+PASS rehearsal, hint mode timeout; summary C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-timeout/rehearsal.json

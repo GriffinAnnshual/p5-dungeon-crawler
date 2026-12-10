@@ -1,8 +1,8 @@
-source: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\source
-build: dotnet build C:\Users\6374qe\AppData\Local\Temp\w5b-0lu2rk8p\src\Academy.slnx -c Release (log: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-serve\build.log)
-migrate: Applied migrations: 20261010222958_InitialSessions / Database: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-serve\data\game.db
+source: C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\source
+build: dotnet build C:\Users\<user>\AppData\Local\Temp\w5b-0lu2rk8p\src\Academy.slnx -c Release (log: C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-serve\build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-serve\data\game.db
 hint server: simulated model mode 'success' on port 52284
-api: http://127.0.0.1:5055 (database C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-serve\data\game.db)
-Created new database C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-serve\data\game.db
+api: http://127.0.0.1:5055 (database C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-serve\data\game.db)
+Created new database C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-serve\data\game.db
 Open http://127.0.0.1:5055/ in the browser (hint mode success; TRAINING_FAILURES=1).
 Serving. Stop with Ctrl+C, then repeat the same command to reload a retained session.

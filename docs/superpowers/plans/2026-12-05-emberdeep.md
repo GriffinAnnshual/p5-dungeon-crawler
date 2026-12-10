@@ -21,7 +21,7 @@
 - Same seed + same actions ⇒ identical states (determinism is tested).
 - Hints are display-only: the hint route never saves state.
 - No authentication, multiplayer, new database, live model or new deploy platform.
-- Commands on this laptop: `python` is the Store stub, so use `$PY` = `C:\Users\6374qe\AppData\Local\Programs\Python\Python314\python.exe`; `W5_PACKAGE` = `…\SWE Training\SharePoint-Drive\Week 5\Assests\integrated-release` (read-only).
+- Commands on this laptop: `python` is the Store stub, so use `$PY` = `C:\Users\<user>\AppData\Local\Programs\Python\Python314\python.exe`; `W5_PACKAGE` = `…\SWE Training\SharePoint-Drive\Week 5\Assests\integrated-release` (read-only).
 
 ## Review Focus
 
@@ -73,7 +73,7 @@
 - [ ] **Step 2: Copy the checkpoint.** From `p5-dungeon-crawler/`: `& $PY "$env:W5_PACKAGE\prepare.py" 10 source`. Expected: `source/` with `Api/`, `Rules/`, `Tests/`, `hint-server/`.
 - [ ] **Step 3: Baseline HTTP test.** `& $PY "$env:W5_PACKAGE\run.py" test --source source --workspace runs\baseline-http`. Expected: exit 0, all `ok` lines. If NuGet restore fails, record the error in `evidence/project-plan.md` and ask IT/the facilitator for the approved package source (do not change package sources yourself).
 - [ ] **Step 4: Browser checker.** In `$env:W5_PACKAGE\browser`: `npm ci`, then `npx playwright install chromium`. Then `run.py rehearse --source source --workspace runs\baseline-rehearse --hint-mode timeout`. Expected: exit 0; browser lines `ok` (not `SKIP browser`).
-- [ ] **Step 5: Known-good image.** `release.py init --workspace runs\release-baseline`, then `pipeline`. Record the image tag/ID from `result.json` as **known-good** in `project-plan.md`. If images fail to pull, pull them through `dml.bpglobal.com/container-images-remote-virtual/…` and tag with the original names (spec 9.4).
+- [ ] **Step 5: Known-good image.** `release.py init --workspace runs\release-baseline`, then `pipeline`. Record the image tag/ID from `result.json` as **known-good** in `project-plan.md`. If images fail to pull, pull them through `<internal-mirror>/container-images-remote-virtual/…` and tag with the original names (spec 9.4).
 - [ ] **Step 6: Git.** `git init -b main`, add `.gitignore` + `source/` + `docs/` + `evidence/`, commit `"Supplied Week 5 checkpoint 10 (baseline)"`, then `git switch -c p5/emberdeep`. Fill `project-plan.md`: team `solo`, starting revision = this commit, known-good image, adapter = "own Emberdeep adapter (instructor agreement: record date)", gaps G1–G3 with their BEFORE observations (spec section 5).
 - [ ] **Step 7: Commit** `"P5 plan: scope, gaps and baseline evidence"`.
 

@@ -1,8 +1,8 @@
-source: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\source
-build: dotnet build C:\Users\6374qe\AppData\Local\Temp\w5b-obh79ptt\src\Academy.slnx -c Release (log: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-validation\build.log)
-migrate: Applied migrations: 20261010222958_InitialSessions / Database: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-validation\data\game.db
+source: C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\source
+build: dotnet build C:\Users\<user>\AppData\Local\Temp\w5b-obh79ptt\src\Academy.slnx -c Release (log: C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-validation\build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-validation\data\game.db
 hint server: simulated model mode 'validation' on port 57954
-api: http://127.0.0.1:57953 (database C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-validation\data\game.db)
+api: http://127.0.0.1:57953 (database C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-validation\data\game.db)
 tests: dotnet Tests/bin/Release/net10.0/Tests.dll
 Testing http://127.0.0.1:57953
   ok   create returns 201
@@ -160,6 +160,6 @@ tests exit 0
   ok   browser: subsequent GET agrees: won, score 10
   ok   browser: Load session shows the same confirmed state
 PASS browser checks
-api: http://127.0.0.1:57953 (database C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-validation\data\game.db)
+api: http://127.0.0.1:57953 (database C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-validation\data\game.db)
   ok   restart: GET 304937b81c704464b8d644882f6e759c equals the last confirmed state
-PASS rehearsal, hint mode validation; summary C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-validation/rehearsal.json
+PASS rehearsal, hint mode validation; summary C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-validation/rehearsal.json

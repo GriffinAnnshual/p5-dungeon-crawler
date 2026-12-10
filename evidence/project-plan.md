@@ -20,7 +20,7 @@ agreement: confirmed by the learner on 5 Dec 2026. Design: `docs/P5-PLAN.md`.
 | .NET SDK | `dotnet --list-sdks` | `10.0.404` (global.json asks 10.0.100, rollForward latestFeature) |
 | HTTP tests | `run.py test --source source --workspace runs\baseline-http` | 27 `ok`, `PASS HTTP integration tests`, exit 0 |
 | Rehearsal + browser | `run.py rehearse --source source --workspace runs\baseline-rehearse --hint-mode timeout` | `PASS browser checks`, restart check `ok`, `PASS rehearsal, hint mode timeout` |
-| Known-good image | `release.py init` + `pipeline --workspace runs\release-baseline` | `PASS pipeline`, image above. Base image `mcr.microsoft.com/dotnet/aspnet:10.0.2` pulled through the BP mirror `dml.bpglobal.com/container-images-remote-virtual/dotnet/aspnet:10.0.2` and tagged with its original name |
+| Known-good image | `release.py init` + `pipeline --workspace runs\release-baseline` | `PASS pipeline`, image above. Base image `mcr.microsoft.com/dotnet/aspnet:10.0.2` pulled through the BP mirror `<internal-mirror>/container-images-remote-virtual/dotnet/aspnet:10.0.2` and tagged with its original name |
 
 ## Agreed gaps (at most three)
 

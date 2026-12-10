@@ -1,8 +1,8 @@
-source: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\source
-build: dotnet build C:\Users\6374qe\AppData\Local\Temp\w5b-iccne5vf\src\Academy.slnx -c Release (log: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-success\build.log)
-migrate: Applied migrations: 20261010222958_InitialSessions / Database: C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-success\data\game.db
+source: C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\source
+build: dotnet build C:\Users\<user>\AppData\Local\Temp\w5b-iccne5vf\src\Academy.slnx -c Release (log: C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-success\build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-success\data\game.db
 hint server: simulated model mode 'success' on port 55848
-api: http://127.0.0.1:55847 (database C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-success\data\game.db)
+api: http://127.0.0.1:55847 (database C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-success\data\game.db)
 tests: dotnet Tests/bin/Release/net10.0/Tests.dll
 Testing http://127.0.0.1:55847
   ok   create returns 201
@@ -160,6 +160,6 @@ tests exit 0
   ok   browser: subsequent GET agrees: won, score 10
   ok   browser: Load session shows the same confirmed state
 PASS browser checks
-api: http://127.0.0.1:55847 (database C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-success\data\game.db)
+api: http://127.0.0.1:55847 (database C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-success\data\game.db)
   ok   restart: GET ecf35e85bd0944a9b1dc7aca9bf2787e equals the last confirmed state
-PASS rehearsal, hint mode success; summary C:\Users\6374qe\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-success/rehearsal.json
+PASS rehearsal, hint mode success; summary C:\Users\<user>\Downloads\SWE Training\SWE Training\p5-dungeon-crawler\runs\review-rehearse-success/rehearsal.json
