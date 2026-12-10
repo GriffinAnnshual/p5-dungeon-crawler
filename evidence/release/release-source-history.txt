@@ -1,0 +1,111 @@
+# git -C runs/release/source log --stat (what each released source commit contained)
+
+=== 49b61b59049a523fa845797f96b9c0cd29ec3b92 2026-12-11 01:04:29 +0530
+    P5: emoji avatars on the map (from main b279099)
+
+ Api/wwwroot/play/play.css  | 18 ++++++++----------
+ Api/wwwroot/play/render.js |  3 ++-
+ 2 files changed, 10 insertions(+), 11 deletions(-)
+
+=== 3fc56e345d424d39cbaba48fd4fe84e89e3aea08 2026-12-05 21:42:54 +0530
+    P5: hint-server image includes the dungeon advisor (from p5/emberdeep a89c933)
+
+ hint-server/Containerfile          |  2 +-
+ hint-server/containerfile.test.mjs | 19 +++++++++++++++++++
+ 2 files changed, 20 insertions(+), 1 deletion(-)
+
+=== cfe4ccd7dfd7714be1746c6d3d2996fa27288c5b 2026-12-05 21:39:33 +0530
+    P5 Emberdeep: dungeon board, /play/ page, dungeon hints (from p5/emberdeep 6de304e)
+
+ Api/Dungeon/DungeonContracts.cs         |  34 +++++
+ Api/Dungeon/DungeonRoutes.cs            | 100 ++++++++++++
+ Api/Dungeon/DungeonStores.cs            |  78 ++++++++++
+ Api/HintClient.cs                       |  14 +-
+ Api/Registrations.cs                    |   5 +
+ Api/Routes.cs                           |  17 ++-
+ Api/wwwroot/index.html                  |   1 +
+ Api/wwwroot/play/api.js                 |  22 +++
+ Api/wwwroot/play/game.js                | 175 +++++++++++++++++++++
+ Api/wwwroot/play/index.html             |  85 +++++++++++
+ Api/wwwroot/play/play.css               | 198 ++++++++++++++++++++++++
+ Api/wwwroot/play/render.js              |  77 ++++++++++
+ Rules.Tests/Dungeon/AutoPlayer.cs       | 104 +++++++++++++
+ Rules.Tests/Dungeon/CombatTests.cs      | 190 +++++++++++++++++++++++
+ Rules.Tests/Dungeon/FullHpRouteTests.cs |  66 ++++++++
+ Rules.Tests/Dungeon/GeneratorTests.cs   | 160 +++++++++++++++++++
+ Rules.Tests/Dungeon/GoldenRouteTests.cs |  72 +++++++++
+ Rules.Tests/Dungeon/MovementTests.cs    | 155 +++++++++++++++++++
+ Rules.Tests/Dungeon/ProgressionTests.cs | 161 ++++++++++++++++++++
+ Rules.Tests/Dungeon/RngTests.cs         |  44 ++++++
+ Rules.Tests/Dungeon/TestDungeons.cs     |  64 ++++++++
+ Rules.Tests/Dungeon/ViewTests.cs        | 166 ++++++++++++++++++++
+ Rules/Dungeon/Catalog.cs                |  67 ++++++++
+ Rules/Dungeon/Combat.cs                 |  13 ++
+ Rules/Dungeon/DungeonRules.cs           | 262 ++++++++++++++++++++++++++++++++
+ Rules/Dungeon/Generator.cs              | 131 ++++++++++++++++
+ Rules/Dungeon/Models.cs                 |  64 ++++++++
+ Rules/Dungeon/MonsterTurns.cs           |  76 +++++++++
+ Rules/Dungeon/Rng.cs                    |  34 +++++
+ Rules/Dungeon/Visibility.cs             |  42 +++++
+ Tests/Program.cs                        | 180 ++++++++++++++++++++++
+ fixtures/emberdeep-full-hp.json         |   1 +
+ fixtures/emberdeep-golden.json          |   1 +
+ hint-server/dungeon-advisor.mjs         | 128 ++++++++++++++++
+ hint-server/dungeon-advisor.test.mjs    | 133 ++++++++++++++++
+ hint-server/server.mjs                  |  29 ++++
+ 36 files changed, 3142 insertions(+), 7 deletions(-)
+
+=== 3d9f3c06caa2f69028ee1abd45129ebb0e896603 2026-12-05 21:35:08 +0530
+    Known-good integrated checkpoint
+
+ .gitignore                                         |   7 ++
+ Academy.slnx                                       |   6 +
+ Api/Api.csproj                                     |  17 +++
+ Api/Contracts.cs                                   |  75 ++++++++++++
+ Api/GameDb.cs                                      |  63 ++++++++++
+ Api/HintClient.cs                                  |  52 ++++++++
+ Api/MemoryStore.cs                                 |  29 +++++
+ .../20261010222958_InitialSessions.Designer.cs     |  42 +++++++
+ Api/Migrations/20261010222958_InitialSessions.cs   |  34 ++++++
+ Api/Migrations/GameDbModelSnapshot.cs              |  39 ++++++
+ Api/Plumbing.cs                                    | 136 +++++++++++++++++++++
+ Api/Program.cs                                     |  71 +++++++++++
+ Api/Registrations.cs                               |  47 +++++++
+ Api/Routes.cs                                      | 126 +++++++++++++++++++
+ Api/SqliteStore.cs                                 |  38 ++++++
+ Api/Telemetry.cs                                   |  77 ++++++++++++
+ Api/TracedMemoryStore.cs                           |  20 +++
+ Api/appsettings.json                               |  10 ++
+ Api/wwwroot/app.js                                 | 101 +++++++++++++++
+ Api/wwwroot/client.js                              |  48 ++++++++
+ Api/wwwroot/index.html                             |  46 +++++++
+ Api/wwwroot/styles.css                             |  18 +++
+ Containerfile                                      |  16 +++
+ Rules.Tests/FixtureParityTests.cs                  |  52 ++++++++
+ Rules.Tests/Rules.Tests.csproj                     |  18 +++
+ Rules/Models.cs                                    |  32 +++++
+ Rules/Rules.cs                                     |  60 +++++++++
+ Rules/Rules.csproj                                 |   9 ++
+ Tests/FixtureSupport.cs                            |  51 ++++++++
+ Tests/Program.cs                                   |  62 ++++++++++
+ Tests/Tests.csproj                                 |  13 ++
+ fixtures/F01.json                                  |  21 ++++
+ fixtures/F02.json                                  |  33 +++++
+ fixtures/F03.json                                  |  33 +++++
+ fixtures/F04.json                                  |  33 +++++
+ fixtures/F05.json                                  |  35 ++++++
+ fixtures/F06.json                                  |  37 ++++++
+ fixtures/F07.json                                  |  37 ++++++
+ fixtures/F08.json                                  |  33 +++++
+ fixtures/F09A.json                                 |  37 ++++++
+ fixtures/F09B.json                                 |  33 +++++
+ fixtures/F10A.json                                 |  33 +++++
+ fixtures/F10B.json                                 |  32 +++++
+ fixtures/F11.json                                  |  33 +++++
+ fixtures/board-reference.json                      |  11 ++
+ global.json                                        |   1 +
+ hint-server/Containerfile                          |   9 ++
+ hint-server/package.json                           |   8 ++
+ hint-server/server.mjs                             | 115 +++++++++++++++++
+ hint-server/treasure-rules.mjs                     |  62 ++++++++++
+ 50 files changed, 2051 insertions(+)

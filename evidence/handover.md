@@ -95,7 +95,7 @@ game stays playable.
 | Play locally | `& $py -B "$env:W5_PACKAGE\run.py" serve --source source --workspace runs\retained --hint-mode success`, then open `http://127.0.0.1:5055/play/` | `Serving.`; exit 0 on Ctrl+C |
 | HTTP checks | `& $py -B "$env:W5_PACKAGE\run.py" test --source source --workspace runs\<new>` | `PASS run.py test`, exit 0 |
 | Rehearsal (3 modes) | `… run.py rehearse --source source --workspace runs\<new> --hint-mode success` (and `validation`, `timeout`) | `PASS rehearsal`, exit 0 |
-| Rules | `dotnet test source\Rules.Tests` | 3464 passed |
+| Rules | `dotnet test source\Rules.Tests` | 3554 passed (3464 on 5 Dec, plus 90 purity cases added 11 Dec) |
 | Hint advisor | `node --test source\hint-server\` | 16 passed |
 | Browser | `node browser-tests\completed-run.mjs http://127.0.0.1:5055` (also `reload-continue.mjs`, `keyboard-access.mjs`) | `PASS …`, exit 0 |
 
@@ -190,6 +190,66 @@ On the author's laptop the commands below work as written.
 | Peer replay of this handover not yet done | learner-01 with a teammate |
 | P4 not completed | learner-01 with the instructor |
 | Minor issues deferred from review (wall bump shown as an error box, the log re-read by screen readers, no confirm on New run, no `actionType` span tag, sight not always symmetric) | learner-01; see [`review-record.md`](review-record.md) |
+
+## Reviewer quick reference
+
+### The trace at a glance
+
+| Link in the chain | Value | Where to see it |
+|---|---|---|
+| Source commit released | `49b61b59049a523fa845797f96b9c0cd29ec3b92` (= `main` `84f40d1`) | [`release/release-source-history.txt`](release/release-source-history.txt) |
+| Image tag | `localhost/academy-w5-api:known-good-49b61b59049a` | [`release/17-pipeline-emoji-retry.log`](release/17-pipeline-emoji-retry.log) |
+| Image ID (SHA-256) | `sha256:5044ff1734379bfeb271f2447b460b73c2014b9b8d60c6fb8a65c06822de5b8a` | same log; the runtime image ID in [`release/19-sync-emoji.log`](release/19-sync-emoji.log) is identical |
+| Configuration revision bump | `c1f6989` → `4f00887`: the diff changes only the `selected-app-image` line from `…known-good-3fc56e345d42` to `…known-good-49b61b59049a` | [`release/configuration-history.txt`](release/configuration-history.txt) (all 6 selections, with diffs) |
+| Failed action's request ID → .NET log | `req-e56439f28dfe` (Emberdeep, 500 `SAVE_FAILED`) → `Save failed for req-e56439f28dfe` and `Game action req-e56439f28dfe completed 500 rejected <traceId>` | [`restart/emberdeep-save-failed-api-log.txt`](restart/emberdeep-save-failed-api-log.txt) |
+| Request ID → Grafana data source | `req-633bd18fa8f2` → `PASS request-filtered data-source check` | [`telemetry/run-telemetry-output.txt`](telemetry/run-telemetry-output.txt), [`telemetry/grafana-query.json`](telemetry/grafana-query.json) |
+| Failure caught by the release check | `req-410961ac8094` (503 `HINT_UNAVAILABLE`; the hint container exited with `ERR_MODULE_NOT_FOUND`) | [`release/05-sync-candidate-cfe4ccd-FAIL-hint-image.log`](release/05-sync-candidate-cfe4ccd-FAIL-hint-image.log) |
+
+`run.py telemetry` injects its failure into the supplied treasure-hunt flow. So the Grafana correlation uses that
+request ID, and the Emberdeep failure is correlated through the .NET log. Both go through the same middleware and
+log pipeline.
+
+### Rules purity and regression tests
+
+The rules never change the state they are given. `Rules.Tests/Dungeon/PurityTests.cs` applies every action
+(legal, illegal and malformed) to 90 played states and checks that the input is byte-for-byte unchanged. It was
+shown to fail when `Apply` was temporarily made to edit the monster list in place.
+
+| Regression test | The bug it prevents |
+|---|---|
+| `ProgressionTests.Drinking_at_full_hp_is_rejected_FULL_HP_and_keeps_the_potion`, and the HTTP check "drinking at full health returns 409" | Wasting a potion at full health (accepted before the review) |
+| `ViewTests.Every_accepted_action_is_permitted` | The rules accepting an action the page never offers (how the FULL_HP bug hid) |
+| `hint-server/containerfile.test.mjs` | A hint module missing from the image, so released hints return 503 (found by the first release check) |
+| `browser-tests/keyboard-access.mjs` | Space or Enter on a focused button being taken as Wait / Take-the-stairs |
+| `hint-server/dungeon-advisor.test.mjs`, "explores unseen rooms before taking known stairs" | Hints rushing the stairs and leaving the player under-levelled for the Warden |
+| `PurityTests.Apply_never_changes_the_state_it_is_given` | A rule editing stored state in place, which would break "a refused action leaves the stored run unchanged" |
+
+### Tested against the packed release, not only the dev server
+
+`run.py serve` builds from `source/` (the dev route). The same browser test was also run against the **released
+image** in the Podman pod (`http://127.0.0.1:52252`): [`release/20-browser-completed-run-on-emoji-release.log`](release/20-browser-completed-run-on-emoji-release.log)
+(`PASS`, including the emoji checks) and [`release/09-browser-completed-run-on-release.log`](release/09-browser-completed-run-on-release.log).
+The old image was tested too: [`release/12-browser-completed-run-on-known-good.log`](release/12-browser-completed-run-on-known-good.log)
+(`/play/` 404, as expected).
+
+### What each screenshot shows
+
+| Screenshot | Check it supports |
+|---|---|
+| `01-start-floor-1.png` | Acceptance 1: a seeded new run (seed 2), turn 0, fog of war, only the start room seen |
+| `02-exploring.png` | Acceptance 1: turn 40 of the golden route; seen rooms stay on the map, the log shows fights and pickups |
+| `03-ember-warden.png` | Acceptance 1: floor 3, the Warden in view |
+| `04-escaped.png` | Acceptance 1: "You escaped Emberdeep!", score 285, every action button disabled, focus on "Start a new run" |
+| `05-continued-after-restart.png` | Acceptance 3: the same run (floor 2, turn 85) after the API restart |
+| `06-hint-panel.png` | Acceptance 4: a hint shown, the suggested button lit, turn still 0 (nothing applied) |
+
+### Secret hygiene and scope
+
+- Checked on 11 Dec 2026: `git ls-files | xargs grep -n -i -E "token|password|secret|apikey|kubeconfig"` finds only
+  comments and course text, with no credentials. `runs\` (databases, logs, workspaces) is git-ignored, and no
+  kubeconfig or environment file is tracked.
+- **Local versus classroom:** everything here ran locally (`run.py`, and `release.py` LOCAL RECONCILE in Podman). The
+  classroom (Argo CD) route is not part of this submission (section 11).
 
 ## Demo script (about 10 minutes)
 

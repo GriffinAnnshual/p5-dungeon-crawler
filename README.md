@@ -34,7 +34,7 @@ Needs the Week 5 package (`$env:W5_PACKAGE`), the .NET 10 SDK, Python 3.12+ and 
 ## Test it
 
 ```powershell
-dotnet test source\Rules.Tests                                        # 3464 rules tests
+dotnet test source\Rules.Tests                                        # 3554 rules tests
 node --test source\hint-server\                                       # 16 hint advisor tests
 & $py -B "$env:W5_PACKAGE\run.py" test --source source --workspace runs\<new folder>      # HTTP checks
 & $py -B "$env:W5_PACKAGE\run.py" rehearse --source source --workspace runs\<new folder> --hint-mode timeout

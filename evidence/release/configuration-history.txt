@@ -1,0 +1,226 @@
+# git -C runs/release/configuration log -p (every select is one commit; the diff shows the image bump)
+
+=== 4f00887e945bb260427f8bbf0722bd57e1855238 2026-12-11 01:12:31 +0530
+    Select localhost/academy-w5-api:known-good-49b61b59049a
+
+diff --git a/apps/academy-w5/deployment.yaml b/apps/academy-w5/deployment.yaml
+index 7572bf2..d4dd097 100644
+--- a/apps/academy-w5/deployment.yaml
++++ b/apps/academy-w5/deployment.yaml
+@@ -31,7 +31,7 @@ spec:
+             - { name: data, mountPath: /data }
+       containers:
+         - name: api
+-          image: localhost/academy-w5-api:known-good-3fc56e345d42  # selected-app-image
++          image: localhost/academy-w5-api:known-good-49b61b59049a  # selected-app-image
+           ports:
+             - containerPort: 8080
+           env:
+
+=== c1f698948bb3ba44004d17e616dce4db7446cc90 2026-12-05 21:46:57 +0530
+    Select localhost/academy-w5-api:known-good-3fc56e345d42
+
+diff --git a/apps/academy-w5/deployment.yaml b/apps/academy-w5/deployment.yaml
+index 22adc3e..7572bf2 100644
+--- a/apps/academy-w5/deployment.yaml
++++ b/apps/academy-w5/deployment.yaml
+@@ -31,7 +31,7 @@ spec:
+             - { name: data, mountPath: /data }
+       containers:
+         - name: api
+-          image: localhost/academy-w5-api:known-good-3d9f3c06caa2  # selected-app-image
++          image: localhost/academy-w5-api:known-good-3fc56e345d42  # selected-app-image
+           ports:
+             - containerPort: 8080
+           env:
+
+=== 502c2886f99ebbf2bdf276aa2c29d8288e99ecb3 2026-12-05 21:46:13 +0530
+    Select localhost/academy-w5-api:known-good-3d9f3c06caa2
+
+diff --git a/apps/academy-w5/deployment.yaml b/apps/academy-w5/deployment.yaml
+index 7572bf2..22adc3e 100644
+--- a/apps/academy-w5/deployment.yaml
++++ b/apps/academy-w5/deployment.yaml
+@@ -31,7 +31,7 @@ spec:
+             - { name: data, mountPath: /data }
+       containers:
+         - name: api
+-          image: localhost/academy-w5-api:known-good-3fc56e345d42  # selected-app-image
++          image: localhost/academy-w5-api:known-good-3d9f3c06caa2  # selected-app-image
+           ports:
+             - containerPort: 8080
+           env:
+
+=== 4ed5429d0b3b768e428831475f15eb1709b10351 2026-12-05 21:44:43 +0530
+    Select localhost/academy-w5-api:known-good-3fc56e345d42
+
+diff --git a/apps/academy-w5/deployment.yaml b/apps/academy-w5/deployment.yaml
+index 2e200a1..7572bf2 100644
+--- a/apps/academy-w5/deployment.yaml
++++ b/apps/academy-w5/deployment.yaml
+@@ -31,7 +31,7 @@ spec:
+             - { name: data, mountPath: /data }
+       containers:
+         - name: api
+-          image: localhost/academy-w5-api:known-good-cfe4ccd7dfd7  # selected-app-image
++          image: localhost/academy-w5-api:known-good-3fc56e345d42  # selected-app-image
+           ports:
+             - containerPort: 8080
+           env:
+
+=== 3480dda83f01f6f4c66dfb924b78ca4806a09f53 2026-12-05 21:40:32 +0530
+    Select localhost/academy-w5-api:known-good-cfe4ccd7dfd7
+
+diff --git a/apps/academy-w5/deployment.yaml b/apps/academy-w5/deployment.yaml
+index d4bd3c4..2e200a1 100644
+--- a/apps/academy-w5/deployment.yaml
++++ b/apps/academy-w5/deployment.yaml
+@@ -22,7 +22,7 @@ spec:
+     spec:
+       initContainers:
+         - name: migrate       # explicit InitialSessions migration (MigrateAsync, never EnsureCreated)
+-          image: localhost/academy-w5-api:unselected  # known-good-migration-image
++          image: localhost/academy-w5-api:known-good-cfe4ccd7dfd7  # known-good-migration-image
+           args: ["--migrate"]
+           env:
+             - { name: STORE, value: sqlite }
+@@ -31,7 +31,7 @@ spec:
+             - { name: data, mountPath: /data }
+       containers:
+         - name: api
+-          image: localhost/academy-w5-api:unselected  # selected-app-image
++          image: localhost/academy-w5-api:known-good-cfe4ccd7dfd7  # selected-app-image
+           ports:
+             - containerPort: 8080
+           env:
+
+=== af72f031d708d1e791cd9c1592deef202655acf9 2026-12-05 21:35:09 +0530
+    Initial configuration (no image selected)
+
+diff --git a/apps/academy-w5/deployment.yaml b/apps/academy-w5/deployment.yaml
+new file mode 100644
+index 0000000..d4bd3c4
+--- /dev/null
++++ b/apps/academy-w5/deployment.yaml
+@@ -0,0 +1,56 @@
++# Desired state for the Week 5 classroom deployment. release.py select edits ONLY the line marked
++# "selected-app-image" (and, on the very first selection, the "known-good-migration-image" line).
++# Schema, migration init step and retained volume are fixed: restoring an image never rolls back data.
++apiVersion: apps/v1
++kind: Deployment
++metadata:
++  name: academy-w5-api
++  namespace: academy-w5
++  labels:
++    app: academy-w5-api
++spec:
++  replicas: 1
++  strategy:
++    type: Recreate            # one SQLite writer: stop the old Pod before the new one starts
++  selector:
++    matchLabels:
++      app: academy-w5-api
++  template:
++    metadata:
++      labels:
++        app: academy-w5-api
++    spec:
++      initContainers:
++        - name: migrate       # explicit InitialSessions migration (MigrateAsync, never EnsureCreated)
++          image: localhost/academy-w5-api:unselected  # known-good-migration-image
++          args: ["--migrate"]
++          env:
++            - { name: STORE, value: sqlite }
++            - { name: GAME_DB, value: /data/game.db }
++          volumeMounts:
++            - { name: data, mountPath: /data }
++      containers:
++        - name: api
++          image: localhost/academy-w5-api:unselected  # selected-app-image
++          ports:
++            - containerPort: 8080
++          env:
++            - { name: STORE, value: sqlite }
++            - { name: GAME_DB, value: /data/game.db }
++            - { name: HINT_URL, value: "http://127.0.0.1:5056" }
++            - { name: LAB_ENV, value: workshop-blue }
++          readinessProbe:     # /health queries the Sessions table: 503 when the schema is missing
++            httpGet: { path: /health, port: 8080 }
++            periodSeconds: 5
++          volumeMounts:
++            - { name: data, mountPath: /data }   # game.db plus SQLite -wal/-shm sidecars
++        - name: hint          # Week 3 hint server, simulated model only (no keys)
++          image: localhost/academy-w5-hint:known-good
++          env:
++            - { name: HINT_MODE, value: timeout }
++            - { name: HINT_PORT, value: "5056" }
++      volumes:
++        - name: data
++          hostPath:           # single-node training retention, not replicated storage
++            path: /var/lib/academy-w5/data
++            type: DirectoryOrCreate
+diff --git a/apps/academy-w5/kustomization.yaml b/apps/academy-w5/kustomization.yaml
+new file mode 100644
+index 0000000..4e78622
+--- /dev/null
++++ b/apps/academy-w5/kustomization.yaml
+@@ -0,0 +1,6 @@
++apiVersion: kustomize.config.k8s.io/v1beta1
++kind: Kustomization
++resources:
++  - namespace.yaml
++  - deployment.yaml
++  - service.yaml
+diff --git a/apps/academy-w5/namespace.yaml b/apps/academy-w5/namespace.yaml
+new file mode 100644
+index 0000000..9c31dbd
+--- /dev/null
++++ b/apps/academy-w5/namespace.yaml
+@@ -0,0 +1,4 @@
++apiVersion: v1
++kind: Namespace
++metadata:
++  name: academy-w5
+diff --git a/apps/academy-w5/service.yaml b/apps/academy-w5/service.yaml
+new file mode 100644
+index 0000000..1ea5611
+--- /dev/null
++++ b/apps/academy-w5/service.yaml
+@@ -0,0 +1,12 @@
++apiVersion: v1
++kind: Service
++metadata:
++  name: academy-w5-api
++  namespace: academy-w5
++spec:
++  selector:
++    app: academy-w5-api
++  ports:
++    - name: http
++      port: 80
++      targetPort: 8080
+diff --git a/argocd/application.yaml b/argocd/application.yaml
+new file mode 100644
+index 0000000..5a063f0
+--- /dev/null
++++ b/argocd/application.yaml
+@@ -0,0 +1,19 @@
++# Template for the facilitator. repoURL is the prepared classroom Git daemon from W1.08
++# (pending / facilitator-supplied). Learners never edit this file or copy kubeconfig into their work.
++apiVersion: argoproj.io/v1alpha1
++kind: Application
++metadata:
++  name: academy-w5
++  namespace: argocd
++spec:
++  project: default
++  source:
++    repoURL: FACILITATOR-SUPPLIED-GIT-URL
++    targetRevision: main
++    path: apps/academy-w5
++  destination:
++    server: https://kubernetes.default.svc
++    namespace: academy-w5
++  syncPolicy:
++    syncOptions:
++      - CreateNamespace=true
