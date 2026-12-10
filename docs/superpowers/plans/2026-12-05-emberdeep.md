@@ -343,7 +343,7 @@
 - Modify: `evidence/handover.md` (all 11 sections), `evidence/evidence-index.md` (rows 1–7, final release choice, revisit plan), `evidence/project-plan.md` (milestone log, contributions, help received)
 - Create: `README.md` (project at a glance, screenshots from `/play/`, run/test commands, structure, evidence links, limitations), `screenshots/`
 
-- [ ] **Step 1:** Write the handover from the real runs (commands with exits, sample responses, identities, retained-directory and reset semantics, restore commands, request-ID diagnosis, limitations: classroom cluster/Argo pending, peer replay pending, P4 not completed, simulated model only).
+- [ ] **Step 1:** Write the handover from the real runs (commands with exits, sample responses, identities, retained-directory and reset semantics, restore commands, request-ID diagnosis, limitations: classroom cluster/Argo pending, peer replay pending, simulated model only).
 - [ ] **Step 2:** Screenshots: start of floor 1 (fog), a fight with the log, floor 3 boss, end screen, hint panel.
 - [ ] **Step 3:** Demo rehearsal from the spec's demo row (playthrough, own diff and its BEFORE failure, rejected request → unchanged GET, authoritative hint state, image vs database recovery, own review decision).
 - [ ] **Step 4: Commit** `"Handover, evidence index and README"`; merge `p5/emberdeep` into `main` with `--ff-only`.

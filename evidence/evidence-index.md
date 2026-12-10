@@ -21,8 +21,7 @@ Final release choice after recovery: **image `localhost/academy-w5-api:known-goo
 2. Classroom (Argo CD) release: not required for this submission (learner's decision, 11 Dec 2026). If it is ever done, also rebuild the classroom hint image from `hint-server/Containerfile`.
 3. **Peer replay: done on 11 Dec 2026 by Rushwanth Balaji** from a fresh copy, with no help from me. All 8 steps worked (the restore was read and judged followable, not executed). Rushwanth reported difficulty finding/filling in the setup paths; the handover was clarified afterward, but Rushwanth has not yet re-tested that clarification ([`peer-replay.md`](peer-replay.md)). Before that, a **separate AI reader, not a teammate**, rehearsed `handover.md` without prior context. That rehearsal found six gaps (restore only works on the author's laptop, setup placeholders, `npm ci`, a second window, own request ID, author-only demo step), which were fixed in the handover.
 4. **Individual demo: planned for Wednesday 16 Dec 2026 during the project demo; not yet performed.** Add the actual date and evidence after presenting.
-5. P4 was not completed; agree with the instructor whether to revisit it.
-6. Practise tracing a failed request using its request ID (my next practice need, below).
+5. Practise tracing a failed request using its request ID (my next practice need, below).
 
 ## Individual reflection (learner-01, 11 Dec 2026)
 

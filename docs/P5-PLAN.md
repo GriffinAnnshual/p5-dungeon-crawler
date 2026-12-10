@@ -297,7 +297,7 @@ artefact** that is not claimed as integrated.
 * `project-plan.md`, `evidence-index.md`, `handover.md` (course templates, filled).
 * Tests: `Rules.Tests/` (xUnit), `Tests/Program.cs` (HTTP), `browser-tests/*.mjs` (Playwright).
 * Logs and records from `run.py` / `release.py` workspaces, the Grafana query, screenshots, README.
-* Honest records of help received and what remains pending (individual demo planned for 16 Dec 2026; P4 not done).
+* Honest records of help received and what remains pending (individual demo planned for 16 Dec 2026).
 
 ## 11. Left to the builder
 
