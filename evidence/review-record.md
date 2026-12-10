@@ -56,3 +56,11 @@ Fresh workspaces, all from the commit after the last fix. Logs are in [`full-run
 
 Every exit code is in [`full-run/exit-codes.txt`](full-run/exit-codes.txt). The three hint cases were collected
 again after fix 3 ([`hint-judgements.md`](hint-judgements.md)).
+
+## My review decision (learner-01, 11 Dec 2026)
+
+Yes, I agree with all three fixes. They prevent keyboard controls from doing the wrong thing, stop players wasting
+a potion, and make the hints more useful.
+
+I'd fix asymmetric sight first (deferred minor 8). It could let a monster see the player before the player sees the
+monster, which feels unfair.

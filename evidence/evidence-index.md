@@ -20,3 +20,11 @@ Final release choice after recovery: **image `localhost/academy-w5-api:known-goo
 2. Classroom (Argo CD) release: not required for this submission (learner's decision, 11 Dec 2026). If it is ever done, also rebuild the classroom hint image from `hint-server/Containerfile`.
 3. **Peer replay remains pending.** On 11 Dec 2026, a **separate AI reader, not a teammate**, rehearsed `handover.md` without prior context. This AI-assisted rehearsal identified six gaps (restore only works on the author's laptop, setup placeholders, `npm ci`, a second window, own request ID, author-only demo step), which were fixed in the handover. This was a documentation check, **not a human peer replay or peer approval**. A teammate still needs to follow `handover.md` from a clean checkout and record any unclear steps.
 4. P4 was not completed; agree with the instructor whether to revisit it.
+5. Practise tracing a failed request using its request ID (my next practice need, below).
+
+## Individual reflection (learner-01, 11 Dec 2026)
+
+- **What I can do independently:** I can now release an image and restore or restart it without losing the saved run.
+- **Help I received:** I needed the most help debugging and understanding failures. All help received is recorded in
+  [`assistance-record.md`](assistance-record.md).
+- **My next specific practice need:** I want to practise tracing a failed request using its request ID.
