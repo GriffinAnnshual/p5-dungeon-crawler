@@ -1,5 +1,6 @@
 /* Emberdeep: a cooled-basalt cavern, lit only by the lantern you carry. */
 :root {
+  --emoji: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
   --basalt: #231c2f;
   --basalt-raised: #2d2539;
   --stone: #43385a;
@@ -73,18 +74,15 @@ button { font: inherit; }
 .tile.wall { background: #2c2438; box-shadow: inset 0 -2px 0 #1a1522, inset 0 1px 0 #3d3350; }
 .tile.wall.visible { background: var(--stone); box-shadow: inset 0 -3px 0 #2a2236, inset 0 1px 0 #5b4e70; }
 .tile.floor:empty::after { content: ""; width: 2px; height: 2px; border-radius: 50%; background: #4a3f57; }
-.tile.stairs::after { content: ">"; color: var(--parchment); }
-.tile.exit::after { content: "∩"; color: var(--ember); text-shadow: 0 0 8px rgba(240, 160, 67, .8); }
+.tile.stairs::after { content: "🪜"; font: calc(var(--cell) * .7)/1 var(--emoji); }
+.tile.exit::after { content: "🚪"; font: calc(var(--cell) * .7)/1 var(--emoji); filter: drop-shadow(0 0 6px rgba(240, 160, 67, .9)); }
 .tile.stairs:has(.glyph)::after, .tile.exit:has(.glyph)::after { content: none; }
 
-.glyph { display: block; line-height: 1; }
-.glyph.player { color: var(--ember); text-shadow: 0 0 10px rgba(240, 160, 67, .9); }
-.glyph.rat { color: #b8a08b; }
-.glyph.goblin { color: #a7c05e; }
-.glyph.warden { color: var(--ember-hot); font-size: 1.15em; text-shadow: 0 0 12px rgba(255, 106, 61, .9); }
-.glyph.gold { color: #e9c463; }
-.glyph.potion { color: var(--moss); }
-.glyph.blade { color: #d4dbeb; }
+/* Emoji avatars: the system emoji font, sized to the cell. Glows mark the player and the boss. */
+.glyph { display: block; line-height: 1; font: calc(var(--cell) * .74)/1 var(--emoji); }
+.glyph.player { filter: drop-shadow(0 0 5px rgba(240, 160, 67, .95)); }
+.glyph.warden { font-size: calc(var(--cell) * .9); filter: drop-shadow(0 0 7px rgba(255, 106, 61, .95)); }
+.glyph.gold, .glyph.potion, .glyph.blade { font-size: calc(var(--cell) * .62); }
 
 .lantern {
   position: absolute;

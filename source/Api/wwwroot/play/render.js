@@ -2,7 +2,7 @@
 // nothing here decides what is legal (the rules live in C# on the server).
 
 const TILE = { '#': 'wall', '.': 'floor', '>': 'stairs', 'E': 'exit', ' ': 'unseen' };
-const GLYPH = { player: '@', rat: 'r', goblin: 'g', warden: 'W', gold: '$', potion: '!', blade: '/' };
+const GLYPH = { player: '🧙', rat: '🐀', goblin: '👺', warden: '👹', gold: '💰', potion: '🧪', blade: '🗡️' };
 const NAME = { rat: 'Rat', goblin: 'Goblin', warden: 'Ember Warden', gold: 'Gold', potion: 'Potion', blade: 'Ember blade' };
 
 function ensureGrid(map, width, height) {
@@ -26,6 +26,7 @@ function glyph(kind, title) {
   span.className = `glyph ${kind}`;
   span.textContent = GLYPH[kind];
   span.title = title;
+  span.setAttribute('aria-hidden', 'true'); // the map's label names what is in sight
   return span;
 }
 

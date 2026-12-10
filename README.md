@@ -13,12 +13,12 @@ The server runs every rule; the browser only draws what the server confirms.
 
 ## How to play
 
-Arrow keys or WASD move. Walk into a monster to attack it. Space waits a turn, Q drinks a potion, Enter takes the
+You are 🧙. Rats 🐀 and goblins 👺 roam the floors; gold 💰, potions 🧪 and a blade 🗡️ lie about. Arrow keys or WASD move. Walk into a monster to attack it. Space waits a turn, Q drinks a potion, Enter takes the
 stairs and H asks for a hint. You see only what your lantern reaches (6 tiles, blocked by walls); rooms you have
 seen stay on the map. Every run is seeded: `/play/?seed=2` always gives the same dungeon.
 
-- **Floors 1 and 2:** find the stairs (`>`). Monsters get tougher; floor 2 hides a blade (+2 attack).
-- **Floor 3:** the Ember Warden (`W`) guards the way out, which stays sealed until it falls. It hits hard every third turn.
+- **Floors 1 and 2:** find the stairs (🪜). Monsters get tougher; floor 2 hides a blade (+2 attack).
+- **Floor 3:** the Ember Warden (👹) guards the way out, which stays sealed until it falls. It hits hard every third turn.
 - **Score:** gold, plus 10 per monster defeated, plus 100 for the Warden.
 - **Levels:** at 10 and 25 experience you gain 5 health and 1 attack.
 

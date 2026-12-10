@@ -16,6 +16,9 @@ try {
   await p.ready();
   check((await p.field('floor')) === '1' && (await p.field('turn')) === '0', `seed ${golden.seed}: a new run starts on floor 1 at turn 0`);
   await p.screenshot('01-start-floor-1.png');
+  check((await p.page.locator('#map .glyph.player').innerText()) === '🧙', 'the player is drawn as 🧙');
+  const stairs = await p.page.locator('#map .tile.stairs').first().evaluate((t) => getComputedStyle(t, '::after').content).catch(() => 'none');
+  check(stairs.includes('🪜'), `seen stairs are drawn as 🪜 (${stairs})`);
 
   let bossShot = false;
   for (const [i, action] of golden.actions.entries()) {
@@ -23,6 +26,7 @@ try {
     if (i + 1 === 40) await p.screenshot('02-exploring.png');
     if (!bossShot && await p.page.locator('#map .glyph.warden').count() > 0) {
       await p.screenshot('03-ember-warden.png');
+      check((await p.page.locator('#map .glyph.warden').innerText()) === '👹', 'the Ember Warden is drawn as 👹');
       bossShot = true;
     }
   }
