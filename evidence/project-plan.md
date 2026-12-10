@@ -4,7 +4,11 @@ Team (synthetic IDs, e.g. `p5-team-a`, `learner-01`): `solo` (learner-01, Griffi
 Starting source revision: `a245c5f` (supplied Week 5 checkpoint 10, `prepare.py 10 source`)
 Known-good image (from a passing result.json): `localhost/academy-w5-api:known-good-9f1997053d7f`
 (imageId `4c76639aabdf…`, `runs/release-baseline/pipeline-9f1997053d7f…/result.json`; built from the
-package's own checkpoint, release-workspace commit `9f19970`)
+package's own checkpoint, release-workspace commit `9f19970`). This was the baseline check on day one.
+The **restore target used in the release** is the same supplied checkpoint, rebuilt in the release workspace:
+`localhost/academy-w5-api:known-good-3d9f3c06caa2` (imageId `4beeadf5402f…`, `runs/release/pipeline-3d9f3c06…/result.json`).
+It had to be rebuilt there because `release.py select` only accepts images that passed in the same workspace
+(see `release/release-record.md`).
 Alternative-game adapter available from the facilitator? [ ] yes [x] no: own **Emberdeep** adapter
 (a 3-floor dungeon crawler) on board id `emberdeep`, beside the unchanged `reference` board. Instructor
 agreement: confirmed by the learner on 5 Dec 2026. Design: `docs/P5-PLAN.md`.
