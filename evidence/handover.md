@@ -4,12 +4,17 @@ Emberdeep is a three-floor dungeon crawler. It is added as a second board (`embe
 release, beside the unchanged 3×3 treasure hunt (`reference`). Branch `p5/emberdeep`. Final release:
 `localhost/academy-w5-api:known-good-3fc56e345d42` at configuration `c1f6989` (see section 6).
 
-Setup used by every command below (PowerShell, from the repository root):
+**Install first:** .NET 10 SDK, Python 3.12+, Node 22+, Git, and (for sections 6 and 9) Podman with its machine
+running (`podman machine start`).
+
+Setup used by every command below. Open PowerShell **in the `p5-dungeon-crawler` folder** (the repository root)
+and set these once per window:
 
 ```powershell
-$env:W5_PACKAGE = "<path to the Week 5 package>\integrated-release"   # contains run.py and release.py
-$py = "<path to python.exe 3.12+>"                                        # "python" may be the Store stub
-$env:W5_BROWSER_DIR = "$env:W5_PACKAGE\browser"                          # after npm ci in that folder
+$env:W5_PACKAGE = "C:\...\SharePoint-Drive\Week 5\Assests\integrated-release"   # the folder with run.py and release.py
+$py = "C:\Users\<you>\AppData\Local\Programs\Python\Python312\python.exe"     # plain "python" may open the Microsoft Store
+$env:W5_BROWSER_DIR = "$env:W5_PACKAGE\browser"
+Push-Location $env:W5_BROWSER_DIR; npm ci; Pop-Location                                    # once: installs the course's pinned Playwright
 ```
 
 ## 1. Purpose and controls
@@ -94,7 +99,9 @@ game stays playable.
 | Hint advisor | `node --test source\hint-server\` | 16 passed |
 | Browser | `node browser-tests\completed-run.mjs http://127.0.0.1:5055` (also `reload-continue.mjs`, `keyboard-access.mjs`) | `PASS …`, exit 0 |
 
-`test` and `rehearse` need a **new** workspace folder each time. `serve` may reuse one. Last full run:
+`test` and `rehearse` need a **new** workspace folder each time, for example `runs\replay-test-1`, then
+`runs\replay-test-2`. `serve` may reuse one. `serve` keeps the window busy until Ctrl+C, so run the browser
+tests in a **second** PowerShell window (with the same setup lines). Last full run:
 [`full-run/exit-codes.txt`](full-run/exit-codes.txt) (all 0).
 
 ## 5. Simulated hint modes
@@ -146,6 +153,13 @@ target". Full record: [`release/release-record.md`](release/release-record.md).
 
 ## 9. Restore commands
 
+**Where this works.** `runs\` is not in git, so the release workspace, its passing pipeline records, the images
+and the Podman volume exist **only on the author's laptop**. On another machine, `select` fails with "has no
+passing pipeline result in this workspace". To practise the restore there, build a fresh release workspace
+first: `release.py init --workspace runs\release2` (a new folder), copy in this repository's `source\` and
+commit it in `runs\release2\source`, run `pipeline`, then use `select` / `sync` with the image tags it prints.
+On the author's laptop the commands below work as written.
+
 ```powershell
 & $py -B "$env:W5_PACKAGE\release.py" select --workspace runs\release --image localhost/academy-w5-api:known-good-3d9f3c06caa2
 & $py -B "$env:W5_PACKAGE\release.py" sync   --workspace runs\release      # runs check; expect PASS functional check
@@ -159,7 +173,8 @@ target". Full record: [`release/release-record.md`](release/release-record.md).
 ## 10. Request-ID diagnosis
 
 1. The page shows a refused action as `CODE: message (request req-…)`.
-2. Find that ID in the API log: `Select-String req-e56439f28dfe runs\retained\api.log`. You see the warning
+2. Find **the ID from your own error box** in the API log, which `serve` writes into its workspace:
+   `Select-String req-xxxxxxxxxxxx runs\retained\api.log` (the recorded example is `req-e56439f28dfe`). You see the warning
    (`Save failed for req-…`) and the action line (`… completed 500 rejected <traceId>`).
 3. Grafana (`run.py telemetry`): open the dashboard "Hint request evidence" and type the request ID. The
    data-source check filters by that ID ([`telemetry/`](telemetry/)).
@@ -188,7 +203,7 @@ target". Full record: [`release/release-record.md`](release/release-record.md).
    check that sends a fake `view` in the body and still gets a hint for the stored run.
 5. **Image vs database recovery.** Walk through [`release/release-record.md`](release/release-record.md): the first
    candidate failed its check (hint image), was fixed and re-released, was restored to known-good with the
-   database kept, then re-selected. Optional live step: GET an Emberdeep run on `http://127.0.0.1:52252` that was
+   database kept, then re-selected. Optional live step (author's laptop only, with the release pod running): GET an Emberdeep run on `http://127.0.0.1:52252` that was
    created before the restore. It is still stored.
 6. **Own review decision.** [`review-record.md`](review-record.md): three findings fixed with tests that failed first;
    the Task 5 decision about drinking at full health was reversed.

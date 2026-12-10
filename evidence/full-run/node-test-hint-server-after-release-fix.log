@@ -1,0 +1,24 @@
+✔ the Containerfile copies every local module that server.mjs imports (1.8632ms)
+✔ success mode: the hint is permitted and comes from the model (3.4824ms)
+✔ success mode: attacks an adjacent visible monster and names it (3.4225ms)
+✔ success mode: drinks at half health or below when a potion is permitted (0.2411ms)
+✔ success mode: takes the stairs when standing on them (0.2368ms)
+✔ success mode: walks towards seen stairs (1.2242ms)
+✔ validation mode: the impossible answer is replaced by the fallback (0.6167ms)
+✔ timeout mode: a late answer is replaced by the fallback after the deadline (55.729ms)
+✔ fallback order: potion at 30% or below, else first move, else descend, else wait, else null (0.3231ms)
+✔ the gate treats a missing field as null (0.4181ms)
+✔ a finished run gets no hint (0.3886ms)
+✔ the advisor never changes the view it was given (0.2448ms)
+✔ success mode: fetches a seen item before walking to seen stairs (0.4662ms)
+✔ success mode: explores unseen rooms before taking known stairs (0.2498ms)
+✔ success mode: on the stairs with an item still in sight, fetch it first (0.2605ms)
+✔ success mode: walks towards a visible monster that is not adjacent (0.2056ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 445.2101

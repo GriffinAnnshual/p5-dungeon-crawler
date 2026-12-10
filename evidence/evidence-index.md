@@ -24,5 +24,8 @@ Individual revisit plan (draft, for the learner to confirm or change):
 1. Write the three hint helpfulness judgements in `hint-judgements.md`.
 2. Classroom (Argo CD) release: not required for this submission (learner's decision, 11 Dec 2026). If it is ever done, also rebuild the classroom hint image from
    `hint-server/Containerfile`.
-3. Peer replay: a teammate follows `handover.md` from a clean checkout and records where it was unclear.
+3. Peer replay: a teammate follows `handover.md` from a clean checkout and records where it was unclear. A rehearsal
+   was done on 11 Dec 2026 by a separate AI reader with no prior context (not a substitute for the peer). It
+   found 6 gaps (restore only works on the author's laptop, setup placeholders, `npm ci`, a second window,
+   own request ID, author-only demo step), all fixed in the handover.
 4. P4 was not completed; agree with the instructor whether to revisit it.

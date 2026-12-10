@@ -49,7 +49,7 @@ Fresh workspaces, all from the commit after the last fix. Logs are in [`full-run
 | Rehearsal, validation | `run.py rehearse --hint-mode validation` | exit 0, 152 ok, hint source `fallback` ([log](full-run/rehearse-validation.log)) |
 | Rehearsal, timeout | `run.py rehearse --hint-mode timeout` | exit 0, 152 ok, hint source `fallback` ([log](full-run/rehearse-timeout.log)) |
 | Rules | `dotnet test source/Rules.Tests` | 3464 / 3464 passed ([log](full-run/dotnet-test-rules.log)) |
-| Hint advisor | `node --test hint-server/` | 15 / 15 passed ([log](full-run/node-test-hint-server.log)) |
+| Hint advisor | `node --test hint-server/` | 15 / 15 passed ([log](full-run/node-test-hint-server.log)); 16 / 16 after the release added the Containerfile test ([log](full-run/node-test-hint-server-after-release-fix.log)) |
 | Browser: completed run | `node browser-tests/completed-run.mjs` on `runs/review-serve` | `PASS`; screenshots 01–04 re-taken ([log](full-run/browser-completed-run.log)) |
 | Browser: reload and continue | `node browser-tests/reload-continue.mjs` | `PASS` ([log](full-run/browser-reload-continue.log)) |
 | Browser: keyboard access | `node browser-tests/keyboard-access.mjs` | `PASS` ([log](full-run/browser-keyboard-access.log)) |
