@@ -54,6 +54,6 @@ node browser-tests/completed-run.mjs http://127.0.0.1:5055
 | Close remaining agreed gaps | Fri 90 | 5 Dec: G1 completed run, G2 reload and continue, G3 dungeon hints; BEFORE fails, AFTER passes (`b2f2082`, `6175f18`) | `browser-tests/`, `evidence/g1-*.log`, `evidence/g2-*.log` | No |
 | Diagnose and rehearse recovery | Fri 150 | 5 Dec: restart with the retained database, SAVE_FAILED traced by request ID to `api.log` and Grafana (`872d49e`) | `evidence/restart/`, `evidence/telemetry/` | No |
 | Release through prepared workflow | Fri 210 | 5 Dec: candidate released, restored to known-good, re-selected; the first candidate's check caught a hint-image bug (`a89c933`, `3b8047d`). 11 Dec: emoji release `49b61b5`, check PASS | `evidence/release/` | Yes: LOCAL RECONCILE; classroom release not required for this submission (learner's decision, 11 Dec 2026) |
-| Handover and peer replay | Fri 270 | 5 Dec: handover, evidence index and README written. Peer replay: pending | `evidence/handover.md`, `README.md` | Peer replay pending |
+| Handover and peer replay | Fri 270 | 5 Dec: handover, evidence index and README written. Peer replay: 11 Dec, Rushwanth Balaji, all steps worked (`evidence/peer-replay.md`) | `evidence/handover.md`, `README.md` | Peer replay pending |
 | Demonstrate individually | Fri 330 | Pending | `evidence/handover.md` (demo script) | |
 | Repair blockers and reflect | Fri 360 | Pending | `evidence/evidence-index.md` (revisit plan) | |

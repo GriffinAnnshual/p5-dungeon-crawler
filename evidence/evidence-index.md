@@ -18,7 +18,7 @@ Final release choice after recovery: **image `localhost/academy-w5-api:known-goo
 
 1. Confirm that the three human hint helpfulness judgements and their AI-assisted explanations are accurately recorded in `hint-judgements.md`.
 2. Classroom (Argo CD) release: not required for this submission (learner's decision, 11 Dec 2026). If it is ever done, also rebuild the classroom hint image from `hint-server/Containerfile`.
-3. **Peer replay remains pending.** On 11 Dec 2026, a **separate AI reader, not a teammate**, rehearsed `handover.md` without prior context. This AI-assisted rehearsal identified six gaps (restore only works on the author's laptop, setup placeholders, `npm ci`, a second window, own request ID, author-only demo step), which were fixed in the handover. This was a documentation check, **not a human peer replay or peer approval**. A teammate still needs to follow `handover.md` from a clean checkout and record any unclear steps.
+3. **Peer replay: done on 11 Dec 2026 by Rushwanth Balaji** from a fresh copy, with no help from me. All 8 steps worked (the restore was read and judged followable, not executed). Nothing was reported as unclear ([`peer-replay.md`](peer-replay.md)). Before that, a **separate AI reader, not a teammate**, rehearsed `handover.md` without prior context. That rehearsal found six gaps (restore only works on the author's laptop, setup placeholders, `npm ci`, a second window, own request ID, author-only demo step), which were fixed in the handover.
 4. P4 was not completed; agree with the instructor whether to revisit it.
 5. Practise tracing a failed request using its request ID (my next practice need, below).
 
