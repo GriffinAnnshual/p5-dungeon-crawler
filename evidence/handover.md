@@ -1,8 +1,8 @@
 # Handover: Emberdeep on the academy game service (P5)
 
 Emberdeep is a three-floor dungeon crawler. It is added as a second board (`emberdeep`) on the Week 5 integrated
-release, beside the unchanged 3×3 treasure hunt (`reference`). Branch `p5/emberdeep`. Final release:
-`localhost/academy-w5-api:known-good-3fc56e345d42` at configuration `c1f6989` (see section 6).
+release, beside the unchanged 3×3 treasure hunt (`reference`). Branch `main` (merged from `p5/emberdeep`). Final release:
+`localhost/academy-w5-api:known-good-49b61b59049a` at configuration `4f00887` (see section 6).
 
 **Install first:** .NET 10 SDK, Python 3.12+, Node 22+, Git, and (for sections 6 and 9) Podman with its machine
 running (`podman machine start`).
@@ -121,11 +121,11 @@ the fallback.
 
 | What | Value |
 |---|---|
-| Branch / last code commit | `p5/emberdeep` / `a89c933` |
-| Release source commit | `3fc56e345d424d39cbaba48fd4fe84e89e3aea08` (in `runs/release/source`) |
-| Image tag and ID | `localhost/academy-w5-api:known-good-3fc56e345d42`, `834b9f342d4876a71307edb624b67c3981ae9af955984de7b8043c7dfe7950b0` |
-| Configuration commit | `c1f698948bb3ba44004d17e616dce4db7446cc90` |
-| Runtime image ID (after the last sync) | `834b9f342d48…`, the same as the image |
+| Branch / last code commit | `main` / `84f40d1` (emoji avatars) |
+| Release source commit | `49b61b59049a523fa845797f96b9c0cd29ec3b92` (in `runs/release/source`) |
+| Image tag and ID | `localhost/academy-w5-api:known-good-49b61b59049a`, `5044ff1734379bfeb271f2447b460b73c2014b9b8d60c6fb8a65c06822de5b8a` |
+| Configuration commit | `4f00887e945bb260427f8bbf0722bd57e1855238` |
+| Runtime image ID (after the last sync) | `5044ff173437…`, the same as the image |
 | Known-good (restore target) | `localhost/academy-w5-api:known-good-3d9f3c06caa2`, `4beeadf5402f…` |
 
 Every passing image is tagged `known-good-<commit>` by `release.py`; the tag alone does not mean "restore
@@ -164,7 +164,7 @@ On the author's laptop the commands below work as written.
 & $py -B "$env:W5_PACKAGE\release.py" select --workspace runs\release --image localhost/academy-w5-api:known-good-3d9f3c06caa2
 & $py -B "$env:W5_PACKAGE\release.py" sync   --workspace runs\release      # runs check; expect PASS functional check
 # back to the release:
-& $py -B "$env:W5_PACKAGE\release.py" select --workspace runs\release --image localhost/academy-w5-api:known-good-3fc56e345d42
+& $py -B "$env:W5_PACKAGE\release.py" select --workspace runs\release --image localhost/academy-w5-api:known-good-49b61b59049a
 & $py -B "$env:W5_PACKAGE\release.py" sync   --workspace runs\release
 ```
 

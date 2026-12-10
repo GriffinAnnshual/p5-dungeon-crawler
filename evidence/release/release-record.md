@@ -15,7 +15,8 @@ Workspace: `runs/release` (`release.py init`, 5 Dec 2026). All commands are
 | Known-good source commit (supplied checkpoint, untouched) | `3d9f3c06caa2f69028ee1abd45129ebb0e896603` |
 | Known-good image | `localhost/academy-w5-api:known-good-3d9f3c06caa2`, imageId `4beeadf5402fa60a69ce223392568680702fe52374181b2c56ea38d21ebf8144` |
 | P5 source commit in the release workspace | `3fc56e345d424d39cbaba48fd4fe84e89e3aea08`, carrying `p5/emberdeep` at `a89c933` (the copy was checked identical with `diff -rq`) |
-| P5 candidate image | `localhost/academy-w5-api:known-good-3fc56e345d42`, imageId `834b9f342d4876a71307edb624b67c3981ae9af955984de7b8043c7dfe7950b0` |
+| P5 final image (11 Dec, adds emoji avatars) | `localhost/academy-w5-api:known-good-49b61b59049a`, imageId `5044ff1734379bfeb271f2447b460b73c2014b9b8d60c6fb8a65c06822de5b8a`, source `49b61b59049a523fa845797f96b9c0cd29ec3b92` (main `84f40d1`) |
+| P5 candidate image (5 Dec) | `localhost/academy-w5-api:known-good-3fc56e345d42`, imageId `834b9f342d4876a71307edb624b67c3981ae9af955984de7b8043c7dfe7950b0` |
 | Migration image (pinned by the first selection; P5 adds no migration) | `localhost/academy-w5-api:known-good-cfe4ccd7dfd7`. Every sync printed `No pending migrations. Applied: 20261010222958_InitialSessions` |
 | Hint image | `localhost/academy-w5-hint:known-good`, built by `sync` from `runs/release/source/hint-server` |
 
@@ -37,12 +38,16 @@ because it passed the pipeline, not because it is the restore target.
 | 9 | **Restore:** `select` the known-good image (configuration `502c288`), `sync` | runtime image ID `4beeadf5…`; `PASS functional check`; the retained session `8bbfbb7d…` is still equal. The database was kept | [10](10-select-known-good.log), [11](11-sync-known-good.log) |
 | 10 | Browser test against the restored image | `FAIL /play/ loads (HTTP 404)`, as expected: the known-good image has no Emberdeep | [12](12-browser-completed-run-on-known-good.log) |
 | 11 | Re-`select` the candidate (configuration `c1f6989`), `sync` | runtime image ID `834b9f34…`; `PASS functional check` | [13](13-select-final-candidate.log), [14](14-sync-final-candidate.log) |
+| 12 | 11 Dec: the emoji avatars commit copied in (`49b61b5`, only `render.js` and `play.css` changed); the first `pipeline` failed at the image stage because the Podman machine was not answering after a laptop restart (machine restarted, nothing removed) | `FAIL pipeline at stage 'image'`, then `PASS pipeline` | [16](16-pipeline-emoji.log), [17](17-pipeline-emoji-retry.log) |
+| 13 | `select` the emoji image (configuration `4f00887`), `sync` | runtime image ID `5044ff17…`; `PASS functional check` (check-005) | [18](18-select-emoji.log), [19](19-sync-emoji.log) |
+| 14 | Browser test on the emoji release | `PASS completed-run`, including the player 🧙, stairs 🪜 and Warden 👹 | [20](20-browser-completed-run-on-emoji-release.log) |
 
 ## Final release choice
 
-**Image `localhost/academy-w5-api:known-good-3fc56e345d42`** (imageId `834b9f342d48…`, source `3fc56e3`, which is
-`p5/emberdeep` `a89c933`), at **configuration revision `c1f698948bb3ba44004d17e616dce4db7446cc90`**
-(deployment record `runs/release/deployments/deployment-004.json`, check `check-004.json`: PASS).
+**Image `localhost/academy-w5-api:known-good-49b61b59049a`** (imageId `5044ff173437…`, source `49b61b5`, which is `main` `84f40d1`, the emoji avatars
+release), at **configuration revision `4f00887e945bb260427f8bbf0722bd57e1855238`** (deployment record
+`runs/release/deployments/deployment-005.json`, check `check-005.json`: PASS). It replaces the 5 Dec choice
+(`…known-good-3fc56e345d42` at `c1f6989`), which is the same game with letters instead of emoji.
 
 The restore target, if this release has to be backed out, is `localhost/academy-w5-api:known-good-3d9f3c06caa2`:
 `select --image` that tag, then `sync`. Step 9 shows this works and keeps the database.
