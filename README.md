@@ -61,7 +61,7 @@ Everything else in `source/` is the supplied Week 5 checkpoint. The treasure hun
 
 ## Limitations
 
-- The release ran as a **local reconcile** in Podman; the classroom cluster (Argo CD) was not available.
+- The release ran as a **local reconcile** in Podman. A classroom (Argo CD) release is not required for this submission (learner's decision, 11 Dec 2026).
 - Hints come from a **simulated** model (no live AI provider, no keys). They are always legal, but not always the
   best move.
 - Minor issues deferred from review are listed in [`evidence/review-record.md`](evidence/review-record.md).

@@ -6,3 +6,7 @@ cfe4ccd P5 Emberdeep: dungeon board, /play/ page, dungeon hints (from p5/emberde
 3fc56e3 P5: hint-server image includes the dungeon advisor (from p5/emberdeep a89c933)
 cfe4ccd P5 Emberdeep: dungeon board, /play/ page, dungeon hints (from p5/emberdeep 6de304e)
 3d9f3c0 Known-good integrated checkpoint
+49b61b5 P5: emoji avatars on the map (from main b279099)
+ Api/wwwroot/play/play.css  | 18 ++++++++----------
+ Api/wwwroot/play/render.js |  3 ++-
+ 2 files changed, 10 insertions(+), 11 deletions(-)

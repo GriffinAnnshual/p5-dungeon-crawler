@@ -22,7 +22,7 @@ Final release choice after recovery: **image `localhost/academy-w5-api:known-goo
 Individual revisit plan (draft, for the learner to confirm or change):
 
 1. Write the three hint helpfulness judgements in `hint-judgements.md`.
-2. When the facilitator provides the classroom cluster, run `select` / `sync` / `check` on the classroom route
-   and rebuild the classroom hint image from `hint-server/Containerfile`.
+2. Classroom (Argo CD) release: not required for this submission (learner's decision, 11 Dec 2026). If it is ever done, also rebuild the classroom hint image from
+   `hint-server/Containerfile`.
 3. Peer replay: a teammate follows `handover.md` from a clean checkout and records where it was unclear.
 4. P4 was not completed; agree with the instructor whether to revisit it.

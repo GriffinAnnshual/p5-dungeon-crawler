@@ -169,8 +169,8 @@ target". Full record: [`release/release-record.md`](release/release-record.md).
 
 | Limitation | Owner |
 |---|---|
-| No classroom cluster: release ran as LOCAL RECONCILE in Podman, not through Argo CD | Facilitator to provide `W5_GITOPS_REMOTE`, `W5_ARGOCD_APP`, `W5_SERVICE_URL`; learner-01 to re-run select/sync/check |
-| The classroom's prebuilt hint image lacks `dungeon-advisor.mjs`; rebuild it from `hint-server/Containerfile` | Facilitator |
+| Release ran as LOCAL RECONCILE in Podman, not through Argo CD | Classroom release not required for this submission (learner's decision, 11 Dec 2026) |
+| Only if a classroom release is ever done: its prebuilt hint image lacks `dungeon-advisor.mjs`; rebuild it from `hint-server/Containerfile` | Facilitator |
 | Simulated hint model only; helpfulness judged by a person | learner-01 (judgements pending) |
 | Peer replay of this handover not yet done | learner-01 with a teammate |
 | P4 not completed | learner-01 with the instructor |
@@ -180,7 +180,7 @@ target". Full record: [`release/release-record.md`](release/release-record.md).
 
 1. **Play.** `http://127.0.0.1:5055/play/?seed=2`: fog of war, a fight in the log, a potion, the stairs. Mention
    the golden route test (`completed-run.mjs`) that wins with score 285.
-2. **Own diff and its BEFORE failure.** `git diff main --stat`; show `g1-before.log` (`/play/` 404 on `b2f2082`) and
+2. **Own diff and its BEFORE failure.** `git diff a245c5f --stat` (a245c5f is the supplied starting checkpoint); show `g1-before.log` (`/play/` 404 on `b2f2082`) and
    `g1-after.log` (PASS).
 3. **Refused request, unchanged storage.** Walk into a wall: the error box shows `ILLEGAL_ACTION` and the request ID.
    In a terminal, `Invoke-RestMethod http://127.0.0.1:5055/api/sessions/<id>`: the turn has not moved.

@@ -54,7 +54,7 @@ The restore target, if this release has to be backed out, is `localhost/academy-
 - **The local test route did not catch a packaging bug.** `run.py` starts node from the source folder, so a
   module the image never copied still passed every test. Only the release check, which runs the real
   images, showed it. The new Containerfile test now catches this class of bug before a release.
-- **Facilitator follow-up:** the classroom's prebuilt `academy-w5-hint` image must be rebuilt from this
+- **Classroom route:** not required for this submission (learner's decision, 11 Dec 2026). If it is ever used, the classroom's prebuilt `academy-w5-hint` image must be rebuilt from this
   source (`hint-server/Containerfile`), or Emberdeep hints will return 503 there.
 
 Not shown here: a GET of an Emberdeep run created before the restore and fetched after it. This is part of
