@@ -135,7 +135,7 @@ the fallback.
 
 | What | Value |
 |---|---|
-| Branch / last code commit | `main` / final P5 changes (commit recorded after evidence updates) |
+| Branch / last code commit | `main` / `172cde048b84bd32f1a81700b4853381ad94df74` (sound effects and Emberdeep trace evidence) |
 | Release source commit | `5c241f0862aaedc64b76be8b5e20ce308c876461` (in `runs/release/source`) |
 | Image tag and ID | `localhost/academy-w5-api:known-good-5c241f0862aa`, `2c4d780548e421b9dba3d5cec1f84b2947b75427ee04bd09bfd1aad6d39938c8` |
 | Configuration commit | `7bc88512a62ff62a6247f70871740f08485e1ef1` |

@@ -30,7 +30,7 @@ Fill one row per step as it is tried. **Result:** worked / worked after a fix / 
 
 | What the peer hit | Change made | Commit |
 |---|---|---|
-| Finding/filling in the `W5_PACKAGE` and Python paths | Resolve the sibling course-package path when available, prompt for it otherwise, and discover and verify the Python 3.12 executable | Recorded in the final P5 commit; Rushwanth has not re-tested this clarification |
+| Finding/filling in the `W5_PACKAGE` and Python paths | Resolve the sibling course-package path when available, prompt for it otherwise, and discover and verify the Python 3.12 executable | `172cde0`; Rushwanth has not re-tested this clarification |
 
 Results recorded from Rushwanth's report on 11 Dec 2026. The setup-path clarification was made afterward and has not been peer-retested.
 
