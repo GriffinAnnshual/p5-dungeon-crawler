@@ -179,6 +179,23 @@ The rules tests include a full recorded playthrough that must always win with th
 the rules never change a saved game by mistake. The browser tests in `browser-tests/` play the real page in a
 browser; see [`browser-tests/README.md`](browser-tests/README.md).
 
+## Grafana and deployment evidence
+
+Grafana and Loki run locally in Podman. The screenshot below was captured on 11 December 2026 after
+an injected Emberdeep save failure. Filtering by request ID `req-6c704d8f35bb` shows the action's
+HTTP status `500`, outcome `rejected` and trace ID. A separate GET confirmed the saved state was unchanged.
+The supplied dashboard is titled "Hint request evidence", but this record is an Emberdeep game action.
+
+![Local Grafana showing the failed Emberdeep action filtered by request ID](screenshots/07-grafana-failed-action.png)
+
+The [evidence index](evidence/evidence-index.md) links the previously recorded API logs, action spans and
+[Grafana query result](evidence/telemetry/emberdeep-grafana-query.json).
+The [release and restore record](evidence/release/release-record.md) documents the local Podman deployment
+and recovery with retained storage. A separate [local Kubernetes and Argo CD attempt](evidence/local-kubernetes.md)
+created a ready kind cluster, but Argo CD image downloads failed certificate verification.
+Setup is paused pending facilitator/IT guidance, with Argo CD workloads scaled to zero.
+**Emberdeep has not been deployed through Kubernetes/Argo CD**; the Podman release is not evidence of that.
+
 ## What's in this repository
 
 | Folder | What's inside |

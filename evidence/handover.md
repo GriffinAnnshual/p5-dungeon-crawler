@@ -198,7 +198,7 @@ On the author's laptop the commands below work as written.
 
 | Limitation | Owner |
 |---|---|
-| Release ran as LOCAL RECONCILE in Podman, not through Argo CD | Classroom release not required for this submission (learner's decision, 11 Dec 2026) |
+| Release ran as LOCAL RECONCILE in Podman, not through Argo CD | learner-01: local kind cluster created; Argo CD paused after image certificate failure, pending facilitator/IT guidance. See [`local-kubernetes.md`](local-kubernetes.md). Trainer confirmation of the Podman route is still needed. |
 | Only if a classroom release is ever done: its prebuilt hint image lacks `dungeon-advisor.mjs`; rebuild it from `hint-server/Containerfile` | Facilitator |
 | Simulated hint model only; helpfulness judged by a person | learner-01 (judgements recorded 11 Dec in `hint-judgements.md`) |
 | Peer replay done on 11 Dec 2026 by Rushwanth Balaji; nothing was reported as unclear, and the restore was read but not executed ([`peer-replay.md`](peer-replay.md)) | — |
@@ -256,14 +256,16 @@ The old image was tested too: [`release/12-browser-completed-run-on-known-good.l
 | `04-escaped.png` | Acceptance 1: "You escaped Emberdeep!", score 285, every action button disabled, focus on "Start a new run" |
 | `05-continued-after-restart.png` | Acceptance 3: the same run (floor 2, turn 85) after the API restart |
 | `06-hint-panel.png` | Acceptance 4: a hint shown, the suggested button lit, turn still 0 (nothing applied) |
+| `07-grafana-failed-action.png` | Acceptance 5: real local Grafana query for Emberdeep request `req-6c704d8f35bb`, status 500, outcome rejected and trace ID (11 Dec 2026) |
 
 ### Secret hygiene and scope
 
 - Checked on 11 Dec 2026: `git ls-files | xargs grep -n -i -E "token|password|secret|apikey|kubeconfig"` finds only
   comments and course text, with no credentials. `runs\` (databases, logs, workspaces) is git-ignored, and no
   kubeconfig or environment file is tracked.
-- **Local versus classroom:** everything here ran locally (`run.py`, and `release.py` LOCAL RECONCILE in Podman). The
-  classroom (Argo CD) route is not part of this submission (section 11).
+- **Local versus classroom:** the verified game release ran locally (`run.py`, and `release.py` LOCAL RECONCILE
+  in Podman). The separate local Kubernetes/Argo CD setup is paused and is not successful deployment evidence
+  (section 11).
 
 ## Demo script (about 10 minutes)
 
